@@ -1,74 +1,143 @@
 <!doctype html>
 <html lang="id">
+
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Analisis Kontras Hilal–Syafaq</title>
 
 <style>
-* { box-sizing: border-box; }
+/* ============================================================
+   DASAR
+============================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f2f6f6;
+  --panel: #ffffff;
+  --text: #193540;
+  --muted: #405b66;
+  --border: #d2dfe1;
+  --border-soft: #dce5e6;
+  --accent: #125d63;
+  --viewer: #15222a;
+
+  --hilal: #ad521e;
+  --sky: #145a78;
+  --grid: #dce4e6;
+  --axis: #182c34;
+}
 
 body {
   margin: 0;
-  background: #f2f6f6;
-  color: #193540;
+  background: var(--bg);
+  color: var(--text);
   font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 main {
-  max-width: 1060px;
+  max-width: 1100px;
   margin: auto;
   padding: 24px 16px 48px;
 }
 
 h1 {
-  font-size: clamp(26px, 4vw, 40px);
   margin: 0;
+  font-size: clamp(27px, 4vw, 40px);
+  line-height: 1.2;
 }
 
 h2 {
+  margin: 0 0 14px;
   font-size: 20px;
-  margin: 0 0 12px;
+}
+
+p {
+  margin-top: 10px;
 }
 
 section {
-  background: #fff;
-  border: 1px solid #d2dfe1;
-  border-radius: 12px;
-  padding: 20px;
   margin: 16px 0;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
 }
+
+small {
+  color: var(--muted);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* ============================================================
+   FORM
+============================================================ */
 
 .controls {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
   align-items: end;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.field-wide {
+  min-width: 235px;
 }
 
 label {
-  display: grid;
-  gap: 4px;
+  font-weight: 500;
 }
 
 input,
 select,
 button {
-  font: inherit;
-  padding: 7px 9px;
+  min-height: 40px;
   max-width: 100%;
+  padding: 7px 10px;
+  font: inherit;
   border: 1px solid #9cabad;
   border-radius: 6px;
 }
 
 input[type="number"] {
-  width: 100px;
+  width: 110px;
+}
+
+input[type="text"] {
+  width: 145px;
+}
+
+input[type="datetime-local"] {
+  width: 220px;
+}
+
+select {
+  background: white;
 }
 
 button {
-  background: #125d63;
+  background: var(--accent);
   color: white;
+  border-color: var(--accent);
   cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(.96);
 }
 
 button:disabled {
@@ -76,14 +145,39 @@ button:disabled {
   cursor: default;
 }
 
-[hidden] {
-  display: none !important;
+.actions {
+  margin-top: 14px;
 }
+
+
+/* ============================================================
+   STATUS
+============================================================ */
+
+#result {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.info-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: #f6f9f9;
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  color: var(--muted);
+}
+
+
+/* ============================================================
+   VIEWER CITRA
+============================================================ */
 
 #viewer {
   overflow: auto;
   max-height: 68vh;
-  background: #15222a;
+  background: var(--viewer);
+  border-radius: 6px;
 }
 
 #image {
@@ -93,27 +187,31 @@ button:disabled {
   image-rendering: pixelated;
 }
 
-.chart {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+
+/* ============================================================
+   TABEL
+============================================================ */
 
 .scroll {
   overflow-x: auto;
 }
 
 table {
-  border-collapse: collapse;
   width: 100%;
+  border-collapse: collapse;
 }
 
 th,
 td {
+  padding: 8px 9px;
   text-align: right;
-  padding: 7px 9px;
-  border-bottom: 1px solid #dce5e6;
   white-space: nowrap;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+th {
+  color: var(--text);
+  font-weight: 650;
 }
 
 th:first-child,
@@ -121,310 +219,342 @@ td:first-child {
   text-align: left;
 }
 
-small {
-  color: #405b66;
+
+/* ============================================================
+   GRAFIK
+============================================================ */
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-#result {
-  color: #125d63;
-  font-weight: 700;
-}
+@media (max-width: 640px) {
+  section {
+    padding: 15px;
+  }
 
-.actions {
-  margin-top: 12px;
-}
+  .field,
+  .field-wide {
+    width: 100%;
+  }
 
-.notice {
-  margin: 10px 0 0;
-  padding: 10px 12px;
-  background: #f4f8f8;
-  border-left: 4px solid #125d63;
-  border-radius: 4px;
-  color: #405b66;
-  font-size: 14px;
+  input,
+  select {
+    width: 100% !important;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <main>
 
-<h1>Analisis Kontras Hilal–Syafaq</h1>
-<p>Fotometri apertur pada JPG, PNG 8-bit, dan FITS 16-bit.</p>
+<header>
+  <h1>Analisis Kontras Hilal–Syafaq</h1>
+  <p>
+    Fotometri apertur untuk citra JPG, PNG 8-bit, dan FITS 16-bit.
+  </p>
+</header>
 
-<!-- =========================================================
-     CITRA OBSERVASI
-========================================================= -->
+
+<!-- ==========================================================
+     1. CITRA OBSERVASI
+=========================================================== -->
 
 <section>
-  <h2>Citra observasi</h2>
 
-  <div class="controls">
+<h2>Citra observasi</h2>
 
-    <label>
-      Berkas citra
-      <input
-        id="file"
-        type="file"
-        accept=".jpg,.jpeg,.png,.fit,.fits,.fts,image/jpeg,image/png">
-    </label>
+<div class="controls">
 
-    <label>
-      Waktu observasi dan zona waktu
-      <input
-        id="time"
-        placeholder="2026-06-16 18:25 WIB">
-    </label>
-
-    <label>
-      Ketinggian hilal (°)
-      <input
-        id="alt"
-        type="text"
-        inputmode="decimal"
-        placeholder="Misalnya 5,25">
-    </label>
-
+  <div class="field field-wide">
+    <label for="file">Berkas citra</label>
+    <input
+      id="file"
+      type="file"
+      accept=".jpg,.jpeg,.png,.fit,.fits,.fts,image/jpeg,image/png">
   </div>
 
-  <p>
-    <small>
-      Isi ketinggian Bulan dari efemeris sesuai lokasi dan waktu pemotretan.
-      Gunakan definisi ketinggian yang sama dalam satu seri observasi.
-    </small>
-  </p>
-
-  <p id="info">
-    Pilih citra dari perangkat Anda.
-  </p>
-
-  <div
-    class="controls"
-    id="colourControls"
-    hidden>
-
-    <label>
-      Tampilan citra
-      <select id="display">
-        <option value="rgb">RGB (warna)</option>
-        <option value="gray">Abu-abu (kanal pengukuran)</option>
-      </select>
-    </label>
-
-    <label>
-      Kanal pengukuran
-      <select id="channel">
-        <option value="1">Hijau</option>
-        <option value="0">Merah</option>
-        <option value="2">Biru</option>
-      </select>
-    </label>
-
+  <div class="field">
+    <label for="obsTime">Waktu observasi</label>
+    <input
+      id="obsTime"
+      type="datetime-local"
+      step="60">
   </div>
+
+  <div class="field">
+    <label for="timezone">Zona waktu</label>
+    <select id="timezone">
+      <option value="WIB" selected>WIB (UTC+7)</option>
+      <option value="WITA">WITA (UTC+8)</option>
+      <option value="WIT">WIT (UTC+9)</option>
+      <option value="UTC">UTC (UTC+0)</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="alt">Ketinggian hilal (°)</label>
+    <input
+      id="alt"
+      type="text"
+      inputmode="decimal"
+      placeholder="5,25">
+  </div>
+
+</div>
+
+<p>
+  <small>
+    Masukkan tanggal dan jam sesuai waktu pemotretan citra, lalu pilih zona waktunya.
+    Ketinggian hilal diisi berdasarkan efemeris untuk lokasi dan waktu observasi yang sama.
+  </small>
+</p>
+
+<div id="info" class="info-box">
+  Pilih citra dari perangkat Anda.
+</div>
+
+<div
+  class="controls actions"
+  id="colourControls"
+  hidden>
+
+  <div class="field">
+    <label for="display">Tampilan citra</label>
+    <select id="display">
+      <option value="rgb">RGB (warna)</option>
+      <option value="gray">Abu-abu (kanal pengukuran)</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="channel">Kanal pengukuran</label>
+    <select id="channel">
+      <option value="1">Hijau</option>
+      <option value="0">Merah</option>
+      <option value="2">Biru</option>
+    </select>
+  </div>
+
+</div>
+
 </section>
 
-<!-- =========================================================
-     PENGUKURAN APERTUR
-========================================================= -->
+
+<!-- ==========================================================
+     2. PENGUKURAN APERTUR
+=========================================================== -->
 
 <section>
-  <h2>Pengukuran apertur</h2>
 
-  <div class="controls">
+<h2>Pengukuran apertur</h2>
 
-    <label>
-      Ukuran (piksel)
-      <input
-        id="size"
-        type="number"
-        min="1"
-        max="500"
-        step="1"
-        value="8">
-    </label>
+<div class="controls">
 
-    <label>
-      Definisi ukuran
-      <select id="kind">
-        <option value="">Pilih sesuai IRIS</option>
-        <option value="radius">Radius</option>
-        <option value="diameter">Diameter</option>
-      </select>
-    </label>
-
-    <label>
-      Perbesaran
-      <select id="zoom">
-        <option value="fit">Muat lebar citra</option>
-        <option value="1">100%</option>
-        <option value="2">200%</option>
-        <option value="4">400%</option>
-      </select>
-    </label>
-
-    <button id="undo" disabled>
-      Batalkan titik terakhir
-    </button>
-
+  <div class="field">
+    <label for="size">Ukuran (piksel)</label>
+    <input
+      id="size"
+      type="number"
+      min="1"
+      max="500"
+      step="1"
+      value="8">
   </div>
 
-  <p id="status" role="status">
-    Pilih citra untuk memulai.
-  </p>
-
-  <div id="viewer">
-    <canvas id="image" hidden></canvas>
+  <div class="field">
+    <label for="kind">Definisi ukuran</label>
+    <select id="kind">
+      <option value="">Pilih sesuai IRIS</option>
+      <option value="radius">Radius</option>
+      <option value="diameter">Diameter</option>
+    </select>
   </div>
 
-  <p>
-    <small>
-      Klik H1–H3 pada sabit, kemudian S1–S3 pada latar langit terdekat.
-      S1 adalah pembanding H1, S2 pembanding H2, dan S3 pembanding H3.
-    </small>
-  </p>
-</section>
-
-<!-- =========================================================
-     HASIL PENGUKURAN
-========================================================= -->
-
-<section>
-  <h2>Hasil pengukuran</h2>
-
-  <div class="scroll">
-    <table>
-      <thead>
-        <tr>
-          <th>Sampel</th>
-          <th>X</th>
-          <th>Y</th>
-          <th>Piksel</th>
-          <th>Rerata intensitas</th>
-        </tr>
-      </thead>
-
-      <tbody id="rows"></tbody>
-    </table>
+  <div class="field">
+    <label for="zoom">Perbesaran</label>
+    <select id="zoom">
+      <option value="fit">Muat lebar citra</option>
+      <option value="1">100%</option>
+      <option value="2">200%</option>
+      <option value="4">400%</option>
+    </select>
   </div>
 
-  <p id="result">
-    Menunggu enam sampel.
-  </p>
-
-  <button id="csv" disabled>
-    Unduh CSV pengukuran
+  <button id="undo" disabled>
+    Batalkan titik terakhir
   </button>
 
-  <p>
-    <small>
-      Koordinat (1, 1) berada di kiri bawah.
-      Setiap piksel yang pusatnya berada di dalam atau pada batas lingkaran
-      mendapat bobot yang sama.
-    </small>
-  </p>
+</div>
+
+<p id="status" role="status">
+  Pilih citra untuk memulai.
+</p>
+
+<div id="viewer">
+  <canvas id="image" hidden></canvas>
+</div>
+
+<p>
+  <small>
+    Klik H1, H2, H3 pada sabit hilal, kemudian S1, S2, S3 pada langit syafaq
+    terdekat. S1 merupakan pembanding H1, S2 pembanding H2, dan S3 pembanding H3.
+  </small>
+</p>
+
 </section>
 
-<!-- =========================================================
-     GRAFIK INTENSITAS
-========================================================= -->
+
+<!-- ==========================================================
+     3. HASIL
+=========================================================== -->
+
+<section>
+
+<h2>Hasil pengukuran</h2>
+
+<div class="scroll">
+
+<table>
+
+<thead>
+<tr>
+  <th>Sampel</th>
+  <th>X</th>
+  <th>Y</th>
+  <th>Piksel</th>
+  <th>Rerata intensitas</th>
+</tr>
+</thead>
+
+<tbody id="rows"></tbody>
+
+</table>
+
+</div>
+
+<p id="result">
+  Menunggu enam sampel.
+</p>
+
+<button id="csv" disabled>
+  Unduh CSV pengukuran
+</button>
+
+<p>
+  <small>
+    Koordinat (1, 1) berada di kiri bawah. Piksel yang pusatnya berada
+    di dalam atau tepat pada batas apertur memperoleh bobot yang sama.
+  </small>
+</p>
+
+</section>
+
+
+<!-- ==========================================================
+     4. GRAFIK INTENSITAS
+=========================================================== -->
 
 <section id="pairPanel" hidden>
 
-  <canvas
-    class="chart"
-    id="pairPlot"
-    width="2400"
-    height="1440"
-    role="img"
-    aria-label="Intensitas hilal dan langit syafaq pada tiga pasangan apertur">
-  </canvas>
+<canvas
+  class="chart"
+  id="pairPlot"
+  width="2400"
+  height="1440"
+  role="img"
+  aria-label="Grafik intensitas hilal dan langit syafaq">
+</canvas>
 
-  <div class="actions">
-    <button id="pairPng">
-      Unduh grafik intensitas PNG
-    </button>
-  </div>
+<div class="actions">
+  <button id="pairPng">
+    Unduh grafik intensitas PNG
+  </button>
+</div>
 
 </section>
 
-<!-- =========================================================
-     SERI OBSERVASI
-========================================================= -->
+
+<!-- ==========================================================
+     5. SERI OBSERVASI
+=========================================================== -->
 
 <section>
-  <h2>Seri observasi</h2>
 
-  <p>
-    <small>
-      Satu citra menghasilkan satu titik pengamatan.
-      Tambahkan citra lain pada waktu dan ketinggian berbeda untuk memperoleh
-      hubungan antara kontras Weber dan ketinggian hilal.
-      Menambahkan kembali berkas yang sama akan memperbarui hasilnya.
-    </small>
-  </p>
+<h2>Seri observasi</h2>
 
-  <button id="add" disabled>
-    Tambahkan ke seri
-  </button>
+<p>
+  <small>
+    Satu citra menghasilkan satu titik observasi. Tambahkan citra pada waktu dan
+    ketinggian yang berbeda untuk membentuk hubungan antara kontras Weber dan
+    ketinggian hilal.
+  </small>
+</p>
 
-  <p id="seriesStatus" role="status">
-    Belum ada citra dalam seri.
-  </p>
+<button id="add" disabled>
+  Tambahkan ke seri
+</button>
 
-  <div id="seriesPanel" hidden>
+<p id="seriesStatus" role="status">
+  Belum ada citra dalam seri.
+</p>
 
-    <canvas
-      class="chart"
-      id="seriesPlot"
-      width="2400"
-      height="1440"
-      role="img"
-      aria-label="Kontras Weber terhadap ketinggian hilal">
-    </canvas>
+<div id="seriesPanel" hidden>
 
-    <div class="scroll">
+<canvas
+  class="chart"
+  id="seriesPlot"
+  width="2400"
+  height="1440"
+  role="img"
+  aria-label="Grafik kontras Weber terhadap ketinggian hilal">
+</canvas>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Titik</th>
-            <th>Berkas</th>
-            <th>Waktu observasi</th>
-            <th>Tinggi (°)</th>
-            <th>Weber (%)</th>
-            <th>Kanal</th>
-            <th>Radius (px)</th>
-            <th></th>
-          </tr>
-        </thead>
+<div class="scroll">
 
-        <tbody id="seriesRows"></tbody>
-      </table>
+<table>
 
-    </div>
+<thead>
+<tr>
+  <th>Titik</th>
+  <th>Berkas</th>
+  <th>Waktu observasi</th>
+  <th>Zona waktu</th>
+  <th>Tinggi (°)</th>
+  <th>Weber (%)</th>
+  <th>Kanal</th>
+  <th>Radius (px)</th>
+  <th></th>
+</tr>
+</thead>
 
-    <div class="controls actions">
+<tbody id="seriesRows"></tbody>
 
-      <button id="seriesCsv">
-        Unduh CSV seri
-      </button>
+</table>
 
-      <button id="seriesPng">
-        Unduh grafik seri PNG
-      </button>
+</div>
 
-    </div>
+<div class="controls actions">
+  <button id="seriesCsv">Unduh CSV seri</button>
+  <button id="seriesPng">Unduh grafik seri PNG</button>
+</div>
 
-  </div>
+</div>
+
 </section>
 
 </main>
+
 
 <script>
 "use strict";
 
 /* ============================================================
-   UTILITAS
+   ELEMEN & STATE
 ============================================================ */
 
 const el = id => document.getElementById(id);
@@ -434,11 +564,24 @@ const names = [
   "S1", "S2", "S3"
 ];
 
-const fmt = n =>
-  Number(n).toLocaleString(
-    "id-ID",
-    { maximumFractionDigits: 3 }
-  );
+const timeZones = {
+  WIB: {
+    label: "WIB",
+    offset: "UTC+7"
+  },
+  WITA: {
+    label: "WITA",
+    offset: "UTC+8"
+  },
+  WIT: {
+    label: "WIT",
+    offset: "UTC+9"
+  },
+  UTC: {
+    label: "UTC",
+    offset: "UTC+0"
+  }
+};
 
 const image = el("image");
 
@@ -453,35 +596,184 @@ let frame = null;
 let points = [];
 let generation = 0;
 
+
 /* ============================================================
-   INPUT ANGKA
+   FORMAT ANGKA
+============================================================ */
+
+function fmt(value, maxDigits = 3) {
+
+  return Number(value).toLocaleString(
+    "id-ID",
+    {
+      maximumFractionDigits: maxDigits
+    }
+  );
+}
+
+
+/* ============================================================
+   WAKTU OBSERVASI
+============================================================ */
+
+function observationTimeRaw() {
+
+  return el("obsTime").value.trim();
+}
+
+
+function observationTimeDisplay() {
+
+  const value =
+    observationTimeRaw();
+
+  if (!value) {
+    return "";
+  }
+
+  const match =
+    value.match(
+      /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/
+    );
+
+  if (!match) {
+    return value.replace("T", " ");
+  }
+
+  const [
+    ,
+    year,
+    month,
+    day,
+    hour,
+    minute
+  ] = match;
+
+  return (
+    day +
+    "-" +
+    month +
+    "-" +
+    year +
+    " " +
+    hour +
+    ":" +
+    minute
+  );
+}
+
+
+function timeZoneCode() {
+
+  return el("timezone").value;
+}
+
+
+function timeZoneOffset() {
+
+  const zone =
+    timeZones[
+      timeZoneCode()
+    ];
+
+  return zone
+    ? zone.offset
+    : "";
+}
+
+
+function observationLabel() {
+
+  const time =
+    observationTimeDisplay();
+
+  if (!time) {
+    return "";
+  }
+
+  const code =
+    timeZoneCode();
+
+  const offset =
+    timeZoneOffset();
+
+  return (
+    time +
+    " · " +
+    code +
+    (
+      offset
+        ? " (" + offset + ")"
+        : ""
+    )
+  );
+}
+
+
+/*
+ * Untuk DATE-OBS FITS.
+ * Nilai seperti:
+ * 2026-06-16T11:25:00Z
+ *
+ * diubah menjadi:
+ * 2026-06-16T11:25
+ */
+
+function normaliseDateTimeLocal(value) {
+
+  if (!value) {
+    return "";
+  }
+
+  const match =
+    String(value)
+      .trim()
+      .match(
+        /^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})/
+      );
+
+  return match
+    ? match[1] + "T" + match[2]
+    : "";
+}
+
+
+/* ============================================================
+   KETINGGIAN HILAL
 ============================================================ */
 
 function altitude() {
 
-  const s =
+  const text =
     el("alt")
       .value
       .trim();
 
   if (
-    !/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(s)
+    !/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(text)
   ) {
     return null;
   }
 
   const value =
     Number(
-      s.replace(",", ".")
+      text.replace(",", ".")
     );
 
-  return (
-    Number.isFinite(value) &&
-    Math.abs(value) <= 90
-  )
-    ? value
-    : null;
+  if (
+    !Number.isFinite(value) ||
+    Math.abs(value) > 90
+  ) {
+    return null;
+  }
+
+  return value;
 }
+
+
+/* ============================================================
+   APERTUR
+============================================================ */
 
 function radius() {
 
@@ -490,7 +782,8 @@ function radius() {
 
   if (
     !el("kind").value ||
-    !Number.isInteger(size) ||
+    !Number.isFinite(size) ||
+    size <= 0 ||
     !el("size").validity.valid
   ) {
     return NaN;
@@ -503,6 +796,7 @@ function radius() {
   );
 }
 
+
 /* ============================================================
    KANAL
 ============================================================ */
@@ -514,9 +808,12 @@ function channelIndex() {
   }
 
   return frame.colour
-    ? Number(el("channel").value)
+    ? Number(
+        el("channel").value
+      )
     : 0;
 }
+
 
 function channelName() {
 
@@ -525,33 +822,34 @@ function channelName() {
   }
 
   return frame.colour
-    ? el("channel").selectedOptions[0].text
+    ? el("channel")
+        .selectedOptions[0]
+        .text
     : "Monokrom";
 }
 
-/* ============================================================
-   DECODE GAMBAR JPG / PNG
 
-   VERSI DIPERBAIKI:
-   1. createImageBitmap(file) tanpa opsi yang dapat bermasalah.
-   2. Jika createImageBitmap gagal, otomatis fallback ke Image().
-   3. PNG RGBA tetap diterima.
-   4. Alpha tidak lagi menyebabkan piksel menjadi NaN.
+/* ============================================================
+   DECODE JPG / PNG
 ============================================================ */
 
 async function decodeImageFile(file) {
 
   /*
-   * Metode utama:
-   * createImageBitmap lebih cepat untuk citra besar.
+   * Metode utama.
    */
 
-  if ("createImageBitmap" in window) {
+  if (
+    "createImageBitmap"
+    in window
+  ) {
 
     try {
 
       const bitmap =
-        await createImageBitmap(file);
+        await createImageBitmap(
+          file
+        );
 
       if (
         bitmap.width > 0 &&
@@ -562,93 +860,103 @@ async function decodeImageFile(file) {
           source: bitmap,
           width: bitmap.width,
           height: bitmap.height,
+
           close() {
-            if (typeof bitmap.close === "function") {
+            if (
+              typeof bitmap.close ===
+              "function"
+            ) {
               bitmap.close();
             }
           }
         };
       }
 
-      if (typeof bitmap.close === "function") {
-        bitmap.close();
-      }
-
     } catch (error) {
 
       console.warn(
-        "createImageBitmap gagal, mencoba fallback Image():",
+        "createImageBitmap gagal. Menggunakan fallback Image().",
         error
       );
     }
   }
 
+
   /*
-   * Fallback:
-   * menggunakan elemen Image biasa.
+   * Fallback browser.
    */
 
-  return await new Promise(
-    (resolve, reject) => {
+  return new Promise(
+    (
+      resolve,
+      reject
+    ) => {
 
       const url =
-        URL.createObjectURL(file);
+        URL.createObjectURL(
+          file
+        );
 
       const img =
         new Image();
 
-      img.onload = () => {
+      img.onload =
+        () => {
 
-        const width =
-          img.naturalWidth;
+          if (
+            !img.naturalWidth ||
+            !img.naturalHeight
+          ) {
 
-        const height =
-          img.naturalHeight;
+            URL.revokeObjectURL(
+              url
+            );
 
-        if (
-          !width ||
-          !height
-        ) {
+            reject(
+              new Error(
+                "Dimensi citra tidak valid."
+              )
+            );
 
-          URL.revokeObjectURL(url);
+            return;
+          }
+
+          resolve({
+            source: img,
+            width: img.naturalWidth,
+            height: img.naturalHeight,
+
+            close() {
+              URL.revokeObjectURL(
+                url
+              );
+            }
+          });
+        };
+
+      img.onerror =
+        () => {
+
+          URL.revokeObjectURL(
+            url
+          );
 
           reject(
             new Error(
-              "Dimensi citra tidak valid."
+              "Browser tidak dapat mendekode citra."
             )
           );
+        };
 
-          return;
-        }
-
-        resolve({
-          source: img,
-          width,
-          height,
-          close() {
-            URL.revokeObjectURL(url);
-          }
-        });
-      };
-
-      img.onerror = () => {
-
-        URL.revokeObjectURL(url);
-
-        reject(
-          new Error(
-            "Browser tidak dapat mendekode berkas gambar."
-          )
-        );
-      };
-
-      img.src = url;
+      img.src =
+        url;
     }
   );
 }
 
+
 /* ============================================================
-   MEMBACA JPG / PNG
+   JPG / PNG
 ============================================================ */
 
 async function readPhoto(
@@ -657,12 +965,6 @@ async function readPhoto(
   format
 ) {
 
-  /*
-   * Struktur PNG:
-   * byte 24 = bit depth.
-   * byte 25 = colour type.
-   */
-
   if (
     format === "PNG"
   ) {
@@ -670,7 +972,8 @@ async function readPhoto(
     if (
       bytes.length < 26
     ) {
-      throw Error(
+
+      throw new Error(
         "Struktur PNG tidak lengkap."
       );
     }
@@ -681,40 +984,41 @@ async function readPhoto(
     const colourType =
       bytes[25];
 
-    /*
-     * Aplikasi ini menggunakan PNG 8-bit per kanal.
-     */
-
     if (
       bitDepth !== 8
     ) {
-      throw Error(
+
+      throw new Error(
         "PNG terdeteksi " +
         bitDepth +
         "-bit. Gunakan PNG 8-bit per kanal atau FITS 16-bit."
       );
     }
 
-    /*
-     * Tipe PNG yang masih dapat didekode browser:
-     * 0 = grayscale
-     * 2 = RGB
-     * 3 = indexed
-     * 4 = grayscale + alpha
-     * 6 = RGBA
-     */
-
     if (
-      ![0, 2, 3, 4, 6].includes(colourType)
+      ![
+        0,
+        2,
+        3,
+        4,
+        6
+      ].includes(
+        colourType
+      )
     ) {
-      throw Error(
+
+      throw new Error(
         "Tipe warna PNG tidak didukung."
       );
     }
   }
 
+
   const decoded =
-    await decodeImageFile(file);
+    await decodeImageFile(
+      file
+    );
+
 
   const rgb =
     document.createElement(
@@ -729,17 +1033,6 @@ async function readPhoto(
     rgb.height =
     decoded.height;
 
-  if (
-    !w ||
-    !h
-  ) {
-
-    decoded.close();
-
-    throw Error(
-      "Dimensi citra tidak valid."
-    );
-  }
 
   const context =
     rgb.getContext(
@@ -750,71 +1043,40 @@ async function readPhoto(
       }
     );
 
+
   if (!context) {
 
     decoded.close();
 
-    throw Error(
+    throw new Error(
       "Canvas browser tidak tersedia."
     );
   }
 
-  try {
 
-    context.drawImage(
-      decoded.source,
+  context.drawImage(
+    decoded.source,
+    0,
+    0,
+    w,
+    h
+  );
+
+  decoded.close();
+
+
+  const imageData =
+    context.getImageData(
       0,
       0,
       w,
       h
     );
 
-  } catch (error) {
-
-    decoded.close();
-
-    throw Error(
-      "Citra gagal digambar pada canvas. " +
-      error.message
-    );
-  }
-
-  decoded.close();
-
-  let imageData;
-
-  try {
-
-    imageData =
-      context.getImageData(
-        0,
-        0,
-        w,
-        h
-      );
-
-  } catch (error) {
-
-    throw Error(
-      "Data piksel citra tidak dapat dibaca. " +
-      error.message
-    );
-  }
 
   const data =
     imageData.data;
 
-  /*
-   * Canvas selalu memberikan data RGBA:
-   *
-   * R = data[i]
-   * G = data[i+1]
-   * B = data[i+2]
-   * A = data[i+3]
-   *
-   * Alpha sengaja tidak dipakai sebagai syarat.
-   * Dengan demikian PNG RGBA tetap dapat diukur.
-   */
 
   function pixel(
     x,
@@ -831,14 +1093,18 @@ async function readPhoto(
       return NaN;
     }
 
-    const i =
-      4 * (
+    const index =
+      4 *
+      (
         y * w +
         x
       );
 
-    return data[i + ch];
+    return data[
+      index + ch
+    ];
   }
+
 
   return {
     w,
@@ -848,25 +1114,32 @@ async function readPhoto(
     colour: true,
     format,
     time: "",
+    timeZone: "",
     unit: "DN"
   };
 }
 
+
 /* ============================================================
-   FITS 16-BIT
+   FITS
 ============================================================ */
 
 function readFits(buffer) {
 
   const bytes =
-    new Uint8Array(buffer);
+    new Uint8Array(
+      buffer
+    );
 
   const decoder =
-    new TextDecoder("ascii");
+    new TextDecoder(
+      "ascii"
+    );
 
   const header = {};
 
   let end = 0;
+
 
   for (
     let i = 0;
@@ -884,18 +1157,23 @@ function readFits(buffer) {
 
     const key =
       card
-        .slice(0, 8)
+        .slice(
+          0,
+          8
+        )
         .trim();
+
 
     if (
       i === 0 &&
       key !== "SIMPLE"
     ) {
 
-      throw Error(
+      throw new Error(
         "Format citra tidak dikenali."
       );
     }
+
 
     if (
       key === "END"
@@ -906,6 +1184,7 @@ function readFits(buffer) {
 
       break;
     }
+
 
     if (
       card[8] === "="
@@ -930,6 +1209,7 @@ function readFits(buffer) {
     }
   }
 
+
   const axes =
     Number(
       header.NAXIS
@@ -941,20 +1221,24 @@ function readFits(buffer) {
       header.NAXIS3
     ) === 3;
 
+
   if (
     !end ||
     header.SIMPLE !== "T" ||
-    Number(header.BITPIX) !== 16 ||
+    Number(
+      header.BITPIX
+    ) !== 16 ||
     (
       axes !== 2 &&
       !colour
     )
   ) {
 
-    throw Error(
+    throw new Error(
       "Gunakan FITS primer 16-bit monokrom 2D atau tiga bidang R, G, B."
     );
   }
+
 
   const w =
     Number(
@@ -984,21 +1268,24 @@ function readFits(buffer) {
     ) *
     2880;
 
+
   if (
     !Number.isSafeInteger(w) ||
     !Number.isSafeInteger(h) ||
     w < 1 ||
     h < 1 ||
     !Number.isSafeInteger(length) ||
-    offset + length > buffer.byteLength
+    offset + length >
+      buffer.byteLength
   ) {
 
-    throw Error(
+    throw new Error(
       "Dimensi atau panjang data FITS tidak sesuai."
     );
   }
 
-  const number =
+
+  const headerNumber =
     (
       key,
       fallback
@@ -1014,33 +1301,25 @@ function readFits(buffer) {
         )
       );
 
+
   const scale =
-    number(
+    headerNumber(
       "BSCALE",
       1
     );
 
   const zero =
-    number(
+    headerNumber(
       "BZERO",
       0
     );
 
   const blank =
-    number(
+    headerNumber(
       "BLANK",
       NaN
     );
 
-  if (
-    !Number.isFinite(scale) ||
-    !Number.isFinite(zero)
-  ) {
-
-    throw Error(
-      "BSCALE atau BZERO tidak valid."
-    );
-  }
 
   const data =
     new DataView(
@@ -1048,6 +1327,7 @@ function readFits(buffer) {
       offset,
       length
     );
+
 
   function pixel(
     x,
@@ -1067,18 +1347,29 @@ function readFits(buffer) {
       w +
       x;
 
+
     const raw =
       data.getInt16(
         index * 2,
         false
       );
 
+
     return (
       raw === blank
         ? NaN
-        : raw * scale + zero
+        : raw *
+          scale +
+          zero
     );
   }
+
+
+  const dateObs =
+    header[
+      "DATE-OBS"
+    ] || "";
+
 
   return {
     w,
@@ -1086,20 +1377,25 @@ function readFits(buffer) {
     pixel,
     colour,
     format: "FITS",
-    time:
-      header["DATE-OBS"] ||
-      "",
+    time: dateObs,
+    timeZone:
+      /Z$/i.test(
+        dateObs
+      )
+        ? "UTC"
+        : "",
     unit:
       header.BUNIT ||
       ""
   };
 }
 
+
 /* ============================================================
    PREVIEW
 ============================================================ */
 
-function stretchedPreview(rgb) {
+function stretchedPreview(rgbMode) {
 
   const {
     w,
@@ -1107,10 +1403,18 @@ function stretchedPreview(rgb) {
     pixel
   } = frame;
 
+
   const channels =
-    rgb
-      ? [0, 1, 2]
-      : [channelIndex()];
+    rgbMode
+      ? [
+          0,
+          1,
+          2
+        ]
+      : [
+          channelIndex()
+        ];
+
 
   const sample = [];
 
@@ -1118,14 +1422,17 @@ function stretchedPreview(rgb) {
     Math.max(
       1,
       Math.floor(
-        w * h / 40000
+        w *
+        h /
+        40000
       )
     );
 
+
   for (
-    let i = 0;
-    i < w * h;
-    i += stride
+    let index = 0;
+    index < w * h;
+    index += stride
   ) {
 
     for (
@@ -1133,100 +1440,125 @@ function stretchedPreview(rgb) {
       of channels
     ) {
 
-      const v =
+      const value =
         pixel(
-          i % w,
-          Math.floor(i / w),
+          index % w,
+          Math.floor(
+            index / w
+          ),
           ch
         );
 
       if (
-        Number.isFinite(v)
+        Number.isFinite(
+          value
+        )
       ) {
-        sample.push(v);
+
+        sample.push(
+          value
+        );
       }
     }
   }
+
 
   if (
     !sample.length
   ) {
 
-    throw Error(
+    throw new Error(
       "Tidak ditemukan data piksel yang valid."
     );
   }
 
+
   sample.sort(
-    (a, b) =>
+    (
+      a,
+      b
+    ) =>
       a - b
   );
 
-  let lo =
-    sample[
-      Math.floor(
-        sample.length * 0.01
-      )
-    ] ?? 0;
 
-  let hi =
+  let low =
     sample[
       Math.floor(
-        sample.length * 0.99
+        sample.length *
+        0.01
       )
-    ] ?? 255;
+    ];
+
+
+  let high =
+    sample[
+      Math.floor(
+        sample.length *
+        0.99
+      )
+    ];
+
 
   if (
-    hi <= lo
+    high <= low
   ) {
 
-    lo =
+    low =
       sample[0];
 
-    hi =
+    high =
       sample[
-        sample.length - 1
+        sample.length -
+        1
       ];
   }
 
-  const stretch =
-    value => {
 
-      if (
-        !Number.isFinite(value)
-      ) {
-        return 0;
-      }
+  function stretch(value) {
 
-      const scaled =
-        255 *
-        (
-          value - lo
-        ) /
-        (
-          hi - lo ||
-          1
-        );
+    if (
+      !Number.isFinite(
+        value
+      )
+    ) {
+      return 0;
+    }
 
-      return Math.max(
-        0,
-        Math.min(
-          255,
-          scaled
-        )
+    const result =
+      255 *
+      (
+        value - low
+      ) /
+      (
+        high - low ||
+        1
       );
-    };
 
-  const base =
+    return Math.max(
+      0,
+      Math.min(
+        255,
+        result
+      )
+    );
+  }
+
+
+  const canvas =
     document.createElement(
       "canvas"
     );
 
-  base.width = w;
-  base.height = h;
+  canvas.width =
+    w;
+
+  canvas.height =
+    h;
+
 
   const context =
-    base.getContext(
+    canvas.getContext(
       "2d"
     );
 
@@ -1235,6 +1567,7 @@ function stretchedPreview(rgb) {
       w,
       h
     );
+
 
   for (
     let y = 0;
@@ -1248,14 +1581,17 @@ function stretchedPreview(rgb) {
       x++
     ) {
 
-      const i =
+      const index =
         4 *
         (
           y * w +
           x
         );
 
-      if (rgb) {
+
+      if (
+        rgbMode
+      ) {
 
         for (
           let ch = 0;
@@ -1264,7 +1600,7 @@ function stretchedPreview(rgb) {
         ) {
 
           pixels.data[
-            i + ch
+            index + ch
           ] =
             stretch(
               pixel(
@@ -1286,17 +1622,20 @@ function stretchedPreview(rgb) {
             )
           );
 
-        pixels.data[i] =
-        pixels.data[i + 1] =
-        pixels.data[i + 2] =
+        pixels.data[index] =
+        pixels.data[index + 1] =
+        pixels.data[index + 2] =
           gray;
       }
 
+
       pixels.data[
-        i + 3
-      ] = 255;
+        index + 3
+      ] =
+        255;
     }
   }
+
 
   context.putImageData(
     pixels,
@@ -1304,24 +1643,25 @@ function stretchedPreview(rgb) {
     0
   );
 
-  return base;
+
+  return canvas;
 }
+
 
 function updatePreview() {
 
-  if (!frame) {
+  if (
+    !frame
+  ) {
     return;
   }
 
+
   if (
     frame.colour &&
-    el("display").value === "rgb"
+    el("display").value ===
+      "rgb"
   ) {
-
-    /*
-     * Untuk JPG/PNG, frame.rgb sudah merupakan canvas asli.
-     * Untuk FITS RGB, preview dibuat dengan stretching.
-     */
 
     if (
       !frame.rgb
@@ -1345,8 +1685,9 @@ function updatePreview() {
   }
 }
 
+
 /* ============================================================
-   GAMBAR CITRA + APERTUR
+   GAMBAR CITRA
 ============================================================ */
 
 function drawImage() {
@@ -1358,29 +1699,37 @@ function drawImage() {
     return;
   }
 
+
   const zoom =
     el("zoom").value;
 
   const viewerWidth =
     Math.max(
       1,
-      el("viewer").clientWidth
+      el("viewer")
+        .clientWidth
     );
 
-  const width =
+
+  const displayWidth =
     zoom === "fit"
       ? Math.min(
           frame.w,
           viewerWidth
         )
       : frame.w *
-        Number(zoom);
+        Number(
+          zoom
+        );
+
 
   image.style.width =
-    width + "px";
+    displayWidth +
+    "px";
 
   image.style.height =
     "auto";
+
 
   brush.clearRect(
     0,
@@ -1389,80 +1738,98 @@ function drawImage() {
     frame.h
   );
 
+
   brush.drawImage(
     frame.base,
     0,
     0
   );
 
-  const unit =
+
+  const scale =
     frame.w /
     Math.max(
       1,
-      width
+      displayWidth
     );
 
+
   points.forEach(
-    (p, i) => {
+    (
+      point,
+      index
+    ) => {
 
       brush.strokeStyle =
       brush.fillStyle =
-        i < 3
+        index < 3
           ? "#ffe169"
           : "#54ddff";
+
 
       brush.lineWidth =
         Math.max(
           1,
-          1.5 * unit
+          1.5 *
+          scale
         );
+
 
       brush.beginPath();
 
       brush.arc(
-        p.x + 0.5,
-        p.y + 0.5,
+        point.x + .5,
+        point.y + .5,
         radius(),
         0,
-        2 * Math.PI
+        Math.PI *
+        2
       );
 
       brush.stroke();
+
 
       brush.font =
         "bold " +
         Math.max(
           12,
-          14 * unit
+          14 *
+          scale
         ) +
         "px sans-serif";
 
+
       brush.fillText(
-        names[i],
-        p.x +
-          radius() +
-          2 * unit,
-        p.y
+        names[index],
+        point.x +
+        radius() +
+        2 *
+        scale,
+        point.y
       );
     }
   );
 }
 
+
 /* ============================================================
-   FOTOMETRI
+   FOTOMETRI APERTUR
 ============================================================ */
 
 function measure(
   x,
   y,
-  ch
+  channel
 ) {
 
   const r =
     radius();
 
   const edge =
-    Math.ceil(r);
+    Math.ceil(
+      r
+    );
+
 
   if (
     x - edge < 0 ||
@@ -1471,13 +1838,15 @@ function measure(
     y + edge >= frame.h
   ) {
 
-    throw Error(
+    throw new Error(
       "Apertur melewati tepi citra."
     );
   }
 
+
   let sum = 0;
-  let n = 0;
+  let count = 0;
+
 
   for (
     let dy = -edge;
@@ -1492,82 +1861,101 @@ function measure(
     ) {
 
       if (
-        dx * dx +
-        dy * dy >
-        r * r
+        dx *
+        dx +
+        dy *
+        dy >
+        r *
+        r
       ) {
+
         continue;
       }
+
 
       const value =
         frame.pixel(
           x + dx,
           y + dy,
-          ch
+          channel
         );
 
+
       if (
-        !Number.isFinite(value)
+        !Number.isFinite(
+          value
+        )
       ) {
 
-        throw Error(
+        throw new Error(
           "Apertur memuat piksel tanpa data."
         );
       }
 
-      sum += value;
-      n++;
+
+      sum +=
+        value;
+
+      count++;
     }
   }
 
+
   if (
-    !n
+    !count
   ) {
 
-    throw Error(
+    throw new Error(
       "Tidak ada piksel di dalam apertur."
     );
   }
 
+
   return {
     x,
     y,
-    n,
+    n: count,
     mean:
-      sum / n
+      sum /
+      count
   };
 }
 
+
 /* ============================================================
-   RINGKASAN
+   HASIL
 ============================================================ */
 
 function summary() {
 
-  const avg =
+  const average =
     group =>
       group.reduce(
         (
           total,
-          p
+          point
         ) =>
-          total + p.mean,
+          total +
+          point.mean,
         0
       ) /
       group.length;
 
+
   const H =
-    avg(
+    average(
       points.slice(
         0,
         3
       )
     );
 
+
   const S =
-    avg(
+    average(
       points.slice(3)
     );
+
 
   const C =
     S > 0
@@ -1578,12 +1966,14 @@ function summary() {
         S
       : null;
 
+
   return {
     H,
     S,
     C
   };
 }
+
 
 function summaryIfComplete() {
 
@@ -1594,21 +1984,27 @@ function summaryIfComplete() {
   );
 }
 
+
 /* ============================================================
-   GRAFIK
+   SISTEM GRAFIK
 ============================================================ */
 
 const chartColours = {
-  sky: "#145a78",
   hilal: "#ad521e",
+  sky: "#145a78",
   ink: "#182c34",
   muted: "#455d66",
   grid: "#dce4e6",
   zero: "#92a4ab"
 };
 
-const chartW = 800;
-const chartH = 480;
+
+const chartWidth =
+  800;
+
+const chartHeight =
+  480;
+
 
 const plotArea = {
   left: 108,
@@ -1616,6 +2012,7 @@ const plotArea = {
   top: 117,
   bottom: 350
 };
+
 
 function chartNumber(
   value,
@@ -1628,22 +2025,21 @@ function chartNumber(
       {
         minimumFractionDigits:
           decimals,
+
         maximumFractionDigits:
           decimals,
+
         useGrouping:
           false
       }
     );
 }
 
-/* ============================================================
-   SUMBU OTOMATIS
-============================================================ */
 
 function niceAxis(
   values,
-  minStep = 0.001,
-  singleSpan = 0.5
+  minimumStep = .001,
+  singleSpan = .5
 ) {
 
   const finite =
@@ -1651,24 +2047,6 @@ function niceAxis(
       Number.isFinite
     );
 
-  if (
-    !finite.length
-  ) {
-
-    return {
-      low: 0,
-      high: 1,
-      ticks: [
-        0,
-        0.2,
-        0.4,
-        0.6,
-        0.8,
-        1
-      ],
-      decimals: 1
-    };
-  }
 
   let low =
     Math.min(
@@ -1680,33 +2058,44 @@ function niceAxis(
       ...finite
     );
 
+
   if (
     low === high
   ) {
 
-    low -= singleSpan;
-    high += singleSpan;
+    low -=
+      singleSpan;
+
+    high +=
+      singleSpan;
 
   } else {
 
     const padding =
       (
-        high - low
+        high -
+        low
       ) *
-      0.08;
+      .08;
 
-    low -= padding;
-    high += padding;
+    low -=
+      padding;
+
+    high +=
+      padding;
   }
+
 
   const desired =
     Math.max(
-      minStep,
+      minimumStep,
       (
-        high - low
+        high -
+        low
       ) /
       5
     );
+
 
   const power =
     10 **
@@ -1715,6 +2104,7 @@ function niceAxis(
         desired
       )
     );
+
 
   const factor =
     [
@@ -1725,16 +2115,18 @@ function niceAxis(
       10
     ]
     .find(
-      value =>
-        value *
+      item =>
+        item *
         power >=
         desired
     ) ||
     10;
 
+
   const step =
     factor *
     power;
+
 
   const first =
     Math.floor(
@@ -1742,24 +2134,27 @@ function niceAxis(
       step
     );
 
+
   const last =
     Math.ceil(
       high /
       step
     );
 
+
   const ticks = [];
 
+
   for (
-    let i = first;
-    i <= last;
-    i++
+    let index = first;
+    index <= last;
+    index++
   ) {
 
     ticks.push(
       Number(
         (
-          i *
+          index *
           step
         )
         .toPrecision(12)
@@ -1767,7 +2162,10 @@ function niceAxis(
     );
   }
 
-  let decimals = 0;
+
+  let decimals =
+    0;
+
 
   while (
     decimals < 8 &&
@@ -1787,18 +2185,25 @@ function niceAxis(
     decimals++;
   }
 
+
   return {
     low:
-      first * step,
+      first *
+      step,
+
     high:
-      last * step,
+      last *
+      step,
+
     ticks,
+
     decimals
   };
 }
 
+
 /* ============================================================
-   CANVAS GRAFIK
+   DASAR CANVAS GRAFIK
 ============================================================ */
 
 function startChart(
@@ -1811,10 +2216,6 @@ function startChart(
   const canvas =
     el(id);
 
-  /*
-   * Reset ukuran canvas setiap menggambar ulang.
-   * Ini sekaligus menghapus semua gambar lama.
-   */
 
   canvas.width =
     2400;
@@ -1822,10 +2223,12 @@ function startChart(
   canvas.height =
     1440;
 
+
   const g =
     canvas.getContext(
       "2d"
     );
+
 
   g.setTransform(
     3,
@@ -1836,36 +2239,41 @@ function startChart(
     0
   );
 
+
   g.clearRect(
     0,
     0,
-    chartW,
-    chartH
+    chartWidth,
+    chartHeight
   );
+
 
   g.fillStyle =
     "#ffffff";
 
+
   g.fillRect(
     0,
     0,
-    chartW,
-    chartH
+    chartWidth,
+    chartHeight
   );
 
-  g.textAlign =
-    "left";
 
   g.textBaseline =
     "alphabetic";
 
-  g.setLineDash([]);
+  g.textAlign =
+    "left";
+
 
   g.fillStyle =
     chartColours.ink;
 
+
   g.font =
     "bold 22px Georgia, serif";
+
 
   g.fillText(
     title,
@@ -1874,11 +2282,14 @@ function startChart(
     752
   );
 
+
   g.font =
     "14px Arial, sans-serif";
 
+
   g.fillStyle =
     chartColours.muted;
+
 
   g.fillText(
     subtitle,
@@ -1887,6 +2298,7 @@ function startChart(
     752
   );
 
+
   g.fillText(
     metadata,
     24,
@@ -1894,8 +2306,10 @@ function startChart(
     752
   );
 
+
   return g;
 }
+
 
 function chartLine(
   g,
@@ -1935,12 +2349,13 @@ function chartLine(
   g.setLineDash([]);
 }
 
+
 function marker(
   g,
   x,
   y,
   colour,
-  style
+  type
 ) {
 
   g.save();
@@ -1950,13 +2365,15 @@ function marker(
     y
   );
 
+  g.lineWidth =
+    2;
+
   g.strokeStyle =
     colour;
 
-  g.lineWidth = 2;
 
   if (
-    style === "circle"
+    type === "circle"
   ) {
 
     g.fillStyle =
@@ -1969,7 +2386,8 @@ function marker(
       0,
       5,
       0,
-      Math.PI * 2
+      Math.PI *
+      2
     );
 
     g.fill();
@@ -1989,11 +2407,14 @@ function marker(
     );
 
     g.fill();
+
     g.stroke();
   }
 
+
   g.restore();
 }
+
 
 function drawAxes(
   g,
@@ -2003,12 +2424,13 @@ function drawAxes(
   yTitle
 ) {
 
-  const a =
+  const area =
     plotArea;
+
 
   const y =
     value =>
-      a.bottom -
+      area.bottom -
       (
         value -
         yAxis.low
@@ -2018,70 +2440,82 @@ function drawAxes(
         yAxis.low
       ) *
       (
-        a.bottom -
-        a.top
+        area.bottom -
+        area.top
       );
+
 
   g.font =
     "13px Arial, sans-serif";
 
+
   for (
-    const value
+    const tick
     of yAxis.ticks
   ) {
 
     const py =
-      y(value);
+      y(
+        tick
+      );
+
 
     chartLine(
       g,
-      a.left,
+      area.left,
       py,
-      a.right,
+      area.right,
       py,
-      value === 0
+      tick === 0
         ? chartColours.zero
         : chartColours.grid,
-      value === 0
+      tick === 0
         ? 1.15
-        : 0.8
+        : .8
     );
 
-    g.fillStyle =
-      chartColours.ink;
 
     g.textAlign =
       "right";
 
+    g.fillStyle =
+      chartColours.ink;
+
+
     g.fillText(
       chartNumber(
-        value,
+        tick,
         yAxis.decimals
       ),
-      a.left - 10,
-      py + 4
+      area.left -
+      10,
+      py +
+      4
     );
   }
 
+
   chartLine(
     g,
-    a.left,
-    a.top,
-    a.left,
-    a.bottom,
+    area.left,
+    area.top,
+    area.left,
+    area.bottom,
     chartColours.ink,
     1.2
   );
 
+
   chartLine(
     g,
-    a.left,
-    a.bottom,
-    a.right,
-    a.bottom,
+    area.left,
+    area.bottom,
+    area.right,
+    area.bottom,
     chartColours.ink,
     1.2
   );
+
 
   for (
     const tick
@@ -2091,12 +2525,14 @@ function drawAxes(
     chartLine(
       g,
       tick.x,
-      a.bottom,
+      area.bottom,
       tick.x,
-      a.bottom + 5,
+      area.bottom +
+      5,
       chartColours.ink,
       1
     );
+
 
     g.textAlign =
       "center";
@@ -2104,49 +2540,54 @@ function drawAxes(
     g.fillStyle =
       chartColours.ink;
 
-    g.font =
-      "13px Arial, sans-serif";
 
     g.fillText(
       tick.label,
       tick.x,
-      a.bottom + 22
+      area.bottom +
+      22
     );
   }
+
 
   g.font =
     "15px Arial, sans-serif";
 
+
   g.textAlign =
     "center";
 
-  g.fillStyle =
-    chartColours.ink;
 
   g.fillText(
     xTitle,
     (
-      a.left +
-      a.right
+      area.left +
+      area.right
     ) /
     2,
-    a.bottom + 50
+    area.bottom +
+    50
   );
+
 
   g.save();
 
+
   g.translate(
-    27,
+    28,
     (
-      a.top +
-      a.bottom
+      area.top +
+      area.bottom
     ) /
     2
   );
 
+
   g.rotate(
-    -Math.PI / 2
+    -Math.PI /
+    2
   );
+
 
   g.fillText(
     yTitle,
@@ -2154,10 +2595,13 @@ function drawAxes(
     0
   );
 
+
   g.restore();
+
 
   return y;
 }
+
 
 function dataLine(
   g,
@@ -2167,51 +2611,57 @@ function dataLine(
 ) {
 
   if (
-    coordinates.length < 2
+    coordinates.length <
+    2
   ) {
     return;
   }
 
-  g.beginPath();
 
-  g.lineWidth = 2;
+  g.beginPath();
 
   g.strokeStyle =
     colour;
+
+  g.lineWidth =
+    2;
 
   g.setLineDash(
     dash
   );
 
+
   coordinates.forEach(
     (
-      p,
-      i
+      point,
+      index
     ) => {
 
       if (
-        i === 0
+        index === 0
       ) {
 
         g.moveTo(
-          p.x,
-          p.y
+          point.x,
+          point.y
         );
 
       } else {
 
         g.lineTo(
-          p.x,
-          p.y
+          point.x,
+          point.y
         );
       }
     }
   );
 
+
   g.stroke();
 
   g.setLineDash([]);
 }
+
 
 function drawLegend(
   g,
@@ -2219,7 +2669,7 @@ function drawLegend(
   y,
   label,
   colour,
-  style,
+  type,
   dash = []
 ) {
 
@@ -2227,36 +2677,44 @@ function drawLegend(
     g,
     x,
     y,
-    x + 38,
+    x +
+    38,
     y,
     colour,
     2,
     dash
   );
 
+
   marker(
     g,
-    x + 19,
+    x +
+    19,
     y,
     colour,
-    style
+    type
   );
+
 
   g.font =
     "14px Arial, sans-serif";
 
-  g.fillStyle =
-    chartColours.ink;
-
   g.textAlign =
     "left";
 
+  g.fillStyle =
+    chartColours.ink;
+
+
   g.fillText(
     label,
-    x + 47,
-    y + 5
+    x +
+    47,
+    y +
+    5
   );
 }
+
 
 function chartFooter(
   g,
@@ -2272,6 +2730,7 @@ function chartFooter(
   g.font =
     "12px Arial, sans-serif";
 
+
   g.fillText(
     text,
     24,
@@ -2280,18 +2739,22 @@ function chartFooter(
   );
 }
 
+
 /* ============================================================
-   GRAFIK INTENSITAS
+   GRAFIK INTENSITAS PER CITRA
 ============================================================ */
 
 function drawPairs() {
 
   const complete =
     frame &&
-    points.length === 6;
+    points.length ===
+    6;
+
 
   el("pairPanel").hidden =
     !complete;
+
 
   if (
     !complete
@@ -2299,44 +2762,34 @@ function drawPairs() {
     return;
   }
 
+
   const {
     C
   } =
     summary();
 
-  const time =
-    el("time")
-      .value
-      .trim();
 
   const alt =
     altitude();
 
-  const unit =
-    frame.unit
-      ? " (" +
-        frame.unit +
-        ")"
-      : "";
-
-  const contrast =
-    C === null
-      ? "tidak dihitung"
-      : chartNumber(
-          C,
-          3
-        ) +
-        "%";
 
   let subtitle =
     frame.name;
 
-  if (time) {
+
+  const observation =
+    observationLabel();
+
+
+  if (
+    observation
+  ) {
 
     subtitle +=
       " · " +
-      time;
+      observation;
   }
+
 
   if (
     alt !== null
@@ -2348,24 +2801,50 @@ function drawPairs() {
       "°";
   }
 
+
+  const contrast =
+    C === null
+      ? "tidak dihitung"
+      : chartNumber(
+          C,
+          3
+        ) +
+        "%";
+
+
+  const unit =
+    frame.unit
+      ? " (" +
+        frame.unit +
+        ")"
+      : "";
+
+
   const g =
     startChart(
       "pairPlot",
+
       "Intensitas hilal dan langit syafaq",
+
       subtitle,
+
       "Kanal " +
       channelName() +
       " · Radius " +
-      fmt(radius()) +
+      fmt(
+        radius()
+      ) +
       " px · Kontras Weber gabungan " +
       contrast
     );
 
+
   const values =
     points.map(
-      p =>
-        p.mean
+      item =>
+        item.mean
     );
+
 
   const spread =
     Math.max(
@@ -2375,23 +2854,23 @@ function drawPairs() {
       ...values
     );
 
-  const minStep =
-    spread > 3
-      ? 1
-      : 0.001;
 
-  const ay =
+  const yAxis =
     niceAxis(
       values,
-      minStep,
+      spread > 3
+        ? 1
+        : .001,
       1
     );
 
+
   const x =
-    i =>
+    index =>
       plotArea.left +
       (
-        i + 0.5
+        index +
+        .5
       ) *
       (
         plotArea.right -
@@ -2399,33 +2878,38 @@ function drawPairs() {
       ) /
       3;
 
+
   const labels = [
     "H1–S1",
     "H2–S2",
     "H3–S3"
   ];
 
-  const ticks =
+
+  const xTicks =
     labels.map(
       (
         label,
-        i
+        index
       ) => ({
         x:
-          x(i),
+          x(index),
+
         label
       })
     );
 
+
   const y =
     drawAxes(
       g,
-      ay,
-      ticks,
+      yAxis,
+      xTicks,
       "Pasangan apertur",
       "Rerata intensitas piksel" +
       unit
     );
+
 
   const hilal =
     values
@@ -2436,14 +2920,16 @@ function drawPairs() {
       .map(
         (
           value,
-          i
+          index
         ) => ({
           x:
-            x(i),
+            x(index),
+
           y:
             y(value)
         })
       );
+
 
   const syafaq =
     values
@@ -2451,21 +2937,23 @@ function drawPairs() {
       .map(
         (
           value,
-          i
+          index
         ) => ({
           x:
-            x(i),
+            x(index),
+
           y:
             y(value)
         })
       );
 
+
   dataLine(
     g,
     hilal,
-    chartColours.hilal,
-    []
+    chartColours.hilal
   );
+
 
   dataLine(
     g,
@@ -2477,33 +2965,36 @@ function drawPairs() {
     ]
   );
 
+
   for (
-    const p
+    const point
     of hilal
   ) {
 
     marker(
       g,
-      p.x,
-      p.y,
+      point.x,
+      point.y,
       chartColours.hilal,
       "circle"
     );
   }
 
+
   for (
-    const p
+    const point
     of syafaq
   ) {
 
     marker(
       g,
-      p.x,
-      p.y,
+      point.x,
+      point.y,
       chartColours.sky,
       "square"
     );
   }
+
 
   drawLegend(
     g,
@@ -2513,6 +3004,7 @@ function drawPairs() {
     chartColours.hilal,
     "circle"
   );
+
 
   drawLegend(
     g,
@@ -2527,14 +3019,16 @@ function drawPairs() {
     ]
   );
 
+
   chartFooter(
     g,
-    "H1–S1, H2–S2, dan H3–S3 merupakan tiga pasangan apertur pada citra yang sama."
+    "H1–S1, H2–S2, dan H3–S3 merupakan tiga pasangan apertur pada satu citra."
   );
 }
 
+
 /* ============================================================
-   GRAFIK SERI
+   SERI OBSERVASI
 ============================================================ */
 
 function drawSeries() {
@@ -2544,13 +3038,17 @@ function drawSeries() {
       ...series.values()
     ];
 
+
   el("seriesPanel").hidden =
     !records.length;
+
 
   const rows =
     el("seriesRows");
 
+
   rows.replaceChildren();
+
 
   if (
     !records.length
@@ -2558,60 +3056,73 @@ function drawSeries() {
     return;
   }
 
+
   records.forEach(
     (
-      r,
-      i
+      record,
+      index
     ) => {
 
-      const tr =
+      const row =
         rows.insertRow();
 
+
       const values = [
-        i + 1,
-        r.name,
-        r.time,
-        fmt(r.alt),
-        fmt(r.C),
-        r.channel,
-        fmt(r.radius)
+        index +
+        1,
+
+        record.name,
+
+        record.timeDisplay,
+
+        record.timeZone,
+
+        fmt(
+          record.alt
+        ),
+
+        fmt(
+          record.C
+        ),
+
+        record.channel,
+
+        fmt(
+          record.radius
+        )
       ];
 
-      for (
-        const value
-        of values
-      ) {
 
-        tr.insertCell()
-          .textContent =
-          value;
-      }
+      values.forEach(
+        value => {
+
+          row.insertCell()
+            .textContent =
+            value;
+        }
+      );
+
 
       const remove =
         document.createElement(
           "button"
         );
 
+
       remove.textContent =
         "Hapus";
 
-      remove.setAttribute(
-        "aria-label",
-        "Hapus titik " +
-        (
-          i + 1
-        )
-      );
 
       remove.addEventListener(
         "click",
         () => {
 
           series.delete(
-            r.key
+            record.key
           );
 
           drawSeries();
+
 
           el("seriesStatus")
             .textContent =
@@ -2623,46 +3134,57 @@ function drawSeries() {
         }
       );
 
-      tr.insertCell()
+
+      row.insertCell()
         .appendChild(
           remove
         );
     }
   );
 
+
   const first =
     records[0];
+
 
   const methods =
     new Set(
       records.map(
-        r =>
+        record =>
           JSON.stringify(
             [
-              r.format,
-              r.channel,
-              r.radius
+              record.format,
+              record.channel,
+              record.radius
             ]
           )
       )
     );
 
-  const description =
+
+  const metadata =
     methods.size === 1
       ? first.format +
         " · Kanal " +
         first.channel +
         " · Radius " +
-        fmt(first.radius) +
+        fmt(
+          first.radius
+        ) +
         " px"
       : methods.size +
-        " kelompok metode; periksa format, kanal, dan radius pada tabel.";
+        " kelompok metode; periksa tabel seri.";
+
 
   const subtitle =
     records.length === 1
-      ? first.time +
+      ? first.timeDisplay +
+        " · " +
+        first.timeZone +
         " · Ketinggian " +
-        fmt(first.alt) +
+        fmt(
+          first.alt
+        ) +
         "° · Kontras " +
         chartNumber(
           first.C,
@@ -2672,88 +3194,94 @@ function drawSeries() {
       : records.length +
         " citra observasi · Satu titik per citra";
 
+
   const g =
     startChart(
       "seriesPlot",
+
       "Kontras hilal–syafaq terhadap ketinggian hilal",
+
       subtitle,
-      description
+
+      metadata
     );
 
-  const ax =
+
+  const xAxis =
     niceAxis(
       records.map(
-        r =>
-          r.alt
+        record =>
+          record.alt
       ),
-      0.001,
-      0.5
+      .001,
+      .5
     );
 
-  const ay =
+
+  const yAxis =
     niceAxis(
       records.map(
-        r =>
-          r.C
+        record =>
+          record.C
       ),
-      0.001,
-      0.5
+      .001,
+      .5
     );
+
 
   const x =
     value =>
       plotArea.left +
       (
         value -
-        ax.low
+        xAxis.low
       ) /
       (
-        ax.high -
-        ax.low
+        xAxis.high -
+        xAxis.low
       ) *
       (
         plotArea.right -
         plotArea.left
       );
 
-  const xt =
-    ax.ticks.map(
+
+  const xTicks =
+    xAxis.ticks.map(
       value => ({
         x:
           x(value),
+
         label:
           chartNumber(
             value,
-            ax.decimals
+            xAxis.decimals
           )
       })
     );
 
+
   const y =
     drawAxes(
       g,
-      ay,
-      xt,
+      yAxis,
+      xTicks,
       "Ketinggian hilal di atas ufuk (°)",
       "Kontras Weber hilal–syafaq (%)"
     );
 
-  /*
-   * Urut dari ketinggian besar ke kecil.
-   * Untuk seri observasi setelah sunset biasanya ini juga
-   * mengikuti arah waktu observasi.
-   */
 
   const ordered =
     records
       .map(
         (
-          r,
-          i
+          record,
+          index
         ) => ({
-          r,
+          record,
           no:
-            i + 1
+            index +
+            1
         })
       )
       .sort(
@@ -2761,71 +3289,78 @@ function drawSeries() {
           a,
           b
         ) =>
-          b.r.alt -
-          a.r.alt
+          b.record.alt -
+          a.record.alt
       );
+
 
   const coordinates =
     ordered.map(
       item => ({
         x:
           x(
-            item.r.alt
+            item.record.alt
           ),
+
         y:
           y(
-            item.r.C
+            item.record.C
           ),
+
         no:
           item.no
       })
     );
 
-  if (
-    coordinates.length >= 2
-  ) {
 
-    dataLine(
-      g,
-      coordinates,
-      chartColours.sky,
-      []
-    );
-  }
+  dataLine(
+    g,
+    coordinates,
+    chartColours.sky
+  );
+
 
   for (
-    const p
+    const point
     of coordinates
   ) {
 
     marker(
       g,
-      p.x,
-      p.y,
+      point.x,
+      point.y,
       chartColours.sky,
       "circle"
     );
 
+
     if (
-      coordinates.length > 1
+      coordinates.length >
+      1
     ) {
 
       g.font =
         "12px Arial, sans-serif";
 
-      g.fillStyle =
-        chartColours.ink;
-
       g.textAlign =
         "left";
 
+      g.fillStyle =
+        chartColours.ink;
+
+
       g.fillText(
-        String(p.no),
-        p.x + 8,
-        p.y - 8
+        String(
+          point.no
+        ),
+        point.x +
+        8,
+        point.y -
+        8
       );
     }
   }
+
 
   g.textAlign =
     "center";
@@ -2836,6 +3371,7 @@ function drawSeries() {
   g.font =
     "13px Arial, sans-serif";
 
+
   if (
     records.length === 1
   ) {
@@ -2845,6 +3381,7 @@ function drawSeries() {
       430,
       425
     );
+
 
     chartFooter(
       g,
@@ -2859,6 +3396,7 @@ function drawSeries() {
       425
     );
 
+
     chartFooter(
       g,
       "Garis menghubungkan titik observasi menurut perubahan ketinggian hilal."
@@ -2866,16 +3404,19 @@ function drawSeries() {
   }
 }
 
+
 /* ============================================================
-   REFRESH
+   REFRESH UI
 ============================================================ */
 
 function refresh() {
 
   drawImage();
 
+
   el("rows")
     .replaceChildren();
+
 
   if (
     frame
@@ -2883,50 +3424,65 @@ function refresh() {
 
     points.forEach(
       (
-        p,
-        i
+        point,
+        index
       ) => {
 
         const row =
           el("rows")
             .insertRow();
 
-        const values = [
-          names[i],
-          p.x + 1,
-          frame.h - p.y,
-          p.n,
-          fmt(p.mean)
-        ];
 
-        for (
-          const value
-          of values
-        ) {
+        [
+          names[index],
 
-          row.insertCell()
-            .textContent =
-            value;
-        }
+          point.x +
+          1,
+
+          frame.h -
+          point.y,
+
+          point.n,
+
+          fmt(
+            point.mean
+          )
+        ]
+        .forEach(
+          value => {
+
+            row.insertCell()
+              .textContent =
+              value;
+          }
+        );
       }
     );
   }
 
+
   const complete =
-    points.length === 6;
+    points.length ===
+    6;
+
 
   el("undo").disabled =
     !points.length;
 
+
   el("csv").disabled =
     !complete;
 
+
   el("add").disabled =
     !complete ||
-    summaryIfComplete() === null;
+    summaryIfComplete() ===
+    null;
+
 
   el("result").textContent =
     "Menunggu enam sampel.";
+
 
   if (
     !frame
@@ -2942,7 +3498,7 @@ function refresh() {
   ) {
 
     el("status").textContent =
-      "Tentukan ukuran dan pilih radius atau diameter.";
+      "Tentukan ukuran apertur dan pilih radius atau diameter.";
 
   } else if (
     !complete
@@ -2966,30 +3522,37 @@ function refresh() {
     } =
       summary();
 
+
     el("status").textContent =
       "Enam sampel telah diukur.";
+
 
     el("result").textContent =
       "Kanal " +
       channelName() +
+
       " · Rerata hilal " +
       fmt(H) +
+
       " · Rerata syafaq " +
       fmt(S) +
+
       (
         C === null
-          ? " · Kontras tidak dihitung karena latar ≤ 0."
+          ? " · Kontras tidak dapat dihitung."
           : " · Kontras Weber " +
             fmt(C) +
             "%"
       );
   }
 
+
   drawPairs();
 }
 
+
 /* ============================================================
-   LOAD FILE
+   MEMBUKA BERKAS
 ============================================================ */
 
 el("file")
@@ -3000,30 +3563,43 @@ el("file")
     const version =
       ++generation;
 
+
     const file =
       el("file")
         .files[0];
 
-    frame = null;
-    points = [];
+
+    frame =
+      null;
+
+    points =
+      [];
+
 
     image.hidden =
       true;
 
+
+    el("obsTime").value =
+      "";
+
     el("alt").value =
       "";
 
-    el("time").value =
-      "";
+    el("timezone").value =
+      "WIB";
 
-    el("colourControls")
-      .hidden =
+
+    el("colourControls").hidden =
       true;
+
 
     el("info").textContent =
       "Pilih citra dari perangkat Anda.";
 
+
     refresh();
+
 
     if (
       !file
@@ -3031,13 +3607,16 @@ el("file")
       return;
     }
 
+
     el("status").textContent =
       "Membaca citra…";
+
 
     try {
 
       const buffer =
         await file.arrayBuffer();
+
 
       if (
         version !==
@@ -3046,10 +3625,12 @@ el("file")
         return;
       }
 
+
       const bytes =
         new Uint8Array(
           buffer
         );
+
 
       const pngSignature = [
         137,
@@ -3062,35 +3643,44 @@ el("file")
         10
       ];
 
-      const png =
-        bytes.length >= 8 &&
+
+      const isPng =
+        bytes.length >=
+        8 &&
         pngSignature.every(
           (
             value,
-            i
+            index
           ) =>
-            bytes[i] ===
+            bytes[index] ===
             value
         );
 
-      const jpg =
-        bytes.length >= 3 &&
-        bytes[0] === 255 &&
-        bytes[1] === 216 &&
-        bytes[2] === 255;
+
+      const isJpg =
+        bytes.length >=
+        3 &&
+        bytes[0] ===
+        255 &&
+        bytes[1] ===
+        216 &&
+        bytes[2] ===
+        255;
+
 
       let next;
 
+
       if (
-        png ||
-        jpg
+        isPng ||
+        isJpg
       ) {
 
         next =
           await readPhoto(
             file,
             bytes,
-            png
+            isPng
               ? "PNG"
               : "JPG"
           );
@@ -3103,6 +3693,7 @@ el("file")
           );
       }
 
+
       if (
         version !==
         generation
@@ -3110,11 +3701,14 @@ el("file")
         return;
       }
 
+
       frame =
         next;
 
+
       frame.name =
         file.name;
+
 
       frame.key =
         JSON.stringify(
@@ -3125,43 +3719,75 @@ el("file")
           ]
         );
 
+
       frame.lastChannel =
         "1";
+
 
       el("channel").value =
         "1";
 
+
       el("display").value =
         "rgb";
+
 
       el("colourControls").hidden =
         !frame.colour;
 
-      el("time").value =
-        frame.time ||
-        "";
+
+      if (
+        frame.time
+      ) {
+
+        el("obsTime").value =
+          normaliseDateTimeLocal(
+            frame.time
+          );
+      }
+
+
+      if (
+        frame.timeZone &&
+        timeZones[
+          frame.timeZone
+        ]
+      ) {
+
+        el("timezone").value =
+          frame.timeZone;
+      }
+
 
       updatePreview();
+
 
       image.width =
         frame.w;
 
+
       image.height =
         frame.h;
+
 
       image.hidden =
         false;
 
-      let formatExtra = "";
+
+      let extra =
+        "";
+
 
       if (
-        frame.format === "FITS" &&
+        frame.format ===
+        "FITS" &&
         frame.colour
       ) {
 
-        formatExtra =
-          " Bidang warna FITS diasumsikan berurutan R, G, B.";
+        extra =
+          " · Bidang FITS RGB diasumsikan berurutan R, G, B.";
       }
+
 
       el("info").textContent =
         frame.name +
@@ -3171,8 +3797,9 @@ el("file")
         frame.w +
         " × " +
         frame.h +
-        " piksel." +
-        formatExtra;
+        " piksel" +
+        extra;
+
 
       refresh();
 
@@ -3180,7 +3807,10 @@ el("file")
       error
     ) {
 
-      console.error(error);
+      console.error(
+        error
+      );
+
 
       if (
         version !==
@@ -3189,17 +3819,24 @@ el("file")
         return;
       }
 
-      frame = null;
-      points = [];
+
+      frame =
+        null;
+
+      points =
+        [];
+
 
       image.hidden =
         true;
 
-      el("colourControls")
-        .hidden =
+
+      el("colourControls").hidden =
         true;
 
+
       refresh();
+
 
       el("status").textContent =
         "Gagal membuka citra. " +
@@ -3207,14 +3844,17 @@ el("file")
           error &&
           error.message
             ? error.message
-            : String(error)
+            : String(
+                error
+              )
         );
     }
   }
 );
 
+
 /* ============================================================
-   KLIK APERTUR
+   KLIK CITRA
 ============================================================ */
 
 image.addEventListener(
@@ -3223,7 +3863,8 @@ image.addEventListener(
 
     if (
       !frame ||
-      points.length >= 6 ||
+      points.length >=
+      6 ||
       !Number.isFinite(
         radius()
       )
@@ -3231,8 +3872,10 @@ image.addEventListener(
       return;
     }
 
+
     const box =
       image.getBoundingClientRect();
+
 
     if (
       box.width <= 0 ||
@@ -3240,6 +3883,7 @@ image.addEventListener(
     ) {
       return;
     }
+
 
     const x =
       Math.floor(
@@ -3251,6 +3895,7 @@ image.addEventListener(
         box.width
       );
 
+
     const y =
       Math.floor(
         (
@@ -3261,6 +3906,7 @@ image.addEventListener(
         box.height
       );
 
+
     try {
 
       points.push(
@@ -3270,6 +3916,7 @@ image.addEventListener(
           channelIndex()
         )
       );
+
 
       refresh();
 
@@ -3288,8 +3935,9 @@ image.addEventListener(
   }
 );
 
+
 /* ============================================================
-   TAMPILAN
+   KONTROL CITRA
 ============================================================ */
 
 el("display")
@@ -3303,24 +3951,13 @@ el("display")
       return;
     }
 
-    try {
 
-      updatePreview();
-      drawImage();
+    updatePreview();
 
-    } catch (
-      error
-    ) {
-
-      el("status").textContent =
-        error.message;
-    }
+    drawImage();
   }
 );
 
-/* ============================================================
-   KANAL RGB
-============================================================ */
 
 el("channel")
 .addEventListener(
@@ -3328,22 +3965,33 @@ el("channel")
   () => {
 
     if (
-      !frame?.colour
+      !frame ||
+      !frame.colour
     ) {
       return;
     }
+
 
     try {
 
       const next =
         points.map(
-          p =>
+          point =>
             measure(
-              p.x,
-              p.y,
+              point.x,
+              point.y,
               channelIndex()
             )
         );
+
+
+      points =
+        next;
+
+
+      frame.lastChannel =
+        el("channel").value;
+
 
       if (
         el("display").value ===
@@ -3353,11 +4001,6 @@ el("channel")
         updatePreview();
       }
 
-      points =
-        next;
-
-      frame.lastChannel =
-        el("channel").value;
 
       refresh();
 
@@ -3368,8 +4011,11 @@ el("channel")
       el("channel").value =
         frame.lastChannel;
 
+
       updatePreview();
+
       refresh();
+
 
       el("status").textContent =
         error.message;
@@ -3377,15 +4023,19 @@ el("channel")
   }
 );
 
+
 /* ============================================================
-   UKURAN APERTUR
+   RESET APERTUR
 ============================================================ */
 
 function resetMeasurement() {
 
-  points = [];
+  points =
+    [];
+
   refresh();
 }
+
 
 el("size")
 .addEventListener(
@@ -3393,11 +4043,13 @@ el("size")
   resetMeasurement
 );
 
+
 el("kind")
 .addEventListener(
   "change",
   resetMeasurement
 );
+
 
 /* ============================================================
    UNDO
@@ -3409,9 +4061,11 @@ el("undo")
   () => {
 
     points.pop();
+
     refresh();
   }
 );
+
 
 /* ============================================================
    ZOOM
@@ -3423,30 +4077,37 @@ el("zoom")
   drawImage
 );
 
+
 /* ============================================================
-   WAKTU & KETINGGIAN
+   METADATA OBSERVASI
 ============================================================ */
 
-el("time")
+el("obsTime")
 .addEventListener(
   "input",
-  () => {
-    drawPairs();
-  }
+  drawPairs
 );
+
+
+el("timezone")
+.addEventListener(
+  "change",
+  drawPairs
+);
+
 
 el("alt")
 .addEventListener(
   "input",
-  () => {
-    drawPairs();
-  }
+  drawPairs
 );
+
 
 window.addEventListener(
   "resize",
   drawImage
 );
+
 
 /* ============================================================
    TAMBAHKAN KE SERI
@@ -3459,35 +4120,46 @@ el("add")
 
     if (
       !frame ||
-      points.length !== 6
+      points.length !==
+      6
     ) {
       return;
     }
+
+
+    const time =
+      observationTimeRaw();
+
 
     const alt =
       altitude();
 
-    const time =
-      el("time")
-        .value
-        .trim();
 
     if (
-      !time ||
+      !time
+    ) {
+
+      el("seriesStatus").textContent =
+        "Isi waktu observasi terlebih dahulu.";
+
+      el("obsTime").focus();
+
+      return;
+    }
+
+
+    if (
       alt === null
     ) {
 
       el("seriesStatus").textContent =
-        "Isi waktu observasi beserta zona waktunya dan ketinggian hilal dari −90° sampai 90°.";
+        "Isi ketinggian hilal yang valid.";
 
-      el(
-        !time
-          ? "time"
-          : "alt"
-      ).focus();
+      el("alt").focus();
 
       return;
     }
+
 
     const {
       H,
@@ -3496,39 +4168,63 @@ el("add")
     } =
       summary();
 
+
     if (
       C === null
     ) {
       return;
     }
 
+
     const exists =
       series.has(
         frame.key
       );
+
 
     series.set(
       frame.key,
       {
         key:
           frame.key,
+
         name:
           frame.name,
+
         format:
           frame.format,
-        time,
+
+        timeRaw:
+          observationTimeRaw(),
+
+        timeDisplay:
+          observationTimeDisplay(),
+
+        timeZone:
+          timeZoneCode(),
+
+        utcOffset:
+          timeZoneOffset(),
+
         alt,
+
         H,
+
         S,
+
         C,
+
         channel:
           channelName(),
+
         radius:
           radius()
       }
     );
 
+
     drawSeries();
+
 
     const methods =
       new Set(
@@ -3536,16 +4232,17 @@ el("add")
           ...series.values()
         ]
         .map(
-          r =>
+          record =>
             JSON.stringify(
               [
-                r.channel,
-                r.radius,
-                r.format
+                record.channel,
+                record.radius,
+                record.format
               ]
             )
         )
       );
+
 
     el("seriesStatus").textContent =
       (
@@ -3557,12 +4254,14 @@ el("add")
       series.size +
       "." +
       (
-        methods.size > 1
-          ? " Seri memuat perbedaan format, kanal, atau radius. Periksa kesebandingan pengukuran."
+        methods.size >
+        1
+          ? " Seri memuat perbedaan format, kanal, atau radius."
           : ""
       );
   }
 );
+
 
 /* ============================================================
    DOWNLOAD
@@ -3570,7 +4269,7 @@ el("add")
 
 function download(
   blob,
-  name
+  filename
 ) {
 
   const url =
@@ -3578,25 +4277,32 @@ function download(
       blob
     );
 
+
   const link =
     document.createElement(
       "a"
     );
 
+
   link.href =
     url;
 
+
   link.download =
-    name;
+    filename;
+
 
   document.body
     .appendChild(
       link
     );
 
+
   link.click();
 
+
   link.remove();
+
 
   setTimeout(
     () =>
@@ -3607,30 +4313,32 @@ function download(
   );
 }
 
+
 /* ============================================================
    CSV
 ============================================================ */
 
 function exportCsv(
   records,
-  name
+  filename
 ) {
 
-  function field(
-    value
-  ) {
+  function field(value) {
 
     if (
       typeof value ===
       "number"
     ) {
 
-      return String(value)
-        .replace(
-          ".",
-          ","
-        );
+      return String(
+        value
+      )
+      .replace(
+        ".",
+        ","
+      );
     }
+
 
     return (
       '"' +
@@ -3646,17 +4354,21 @@ function exportCsv(
     );
   }
 
+
   const text =
     records
       .map(
         row =>
           row
-            .map(field)
+            .map(
+              field
+            )
             .join(";")
       )
       .join(
         "\r\n"
       );
+
 
   download(
     new Blob(
@@ -3669,9 +4381,10 @@ function exportCsv(
           "text/csv;charset=utf-8"
       }
     ),
-    name
+    filename
   );
 }
+
 
 /* ============================================================
    CSV PENGUKURAN
@@ -3684,25 +4397,12 @@ el("csv")
 
     if (
       !frame ||
-      points.length !== 6
+      points.length !==
+      6
     ) {
       return;
     }
 
-    if (
-      el("alt")
-        .value
-        .trim() &&
-      altitude() === null
-    ) {
-
-      el("status").textContent =
-        "Periksa ketinggian hilal sebelum mengunduh CSV.";
-
-      el("alt").focus();
-
-      return;
-    }
 
     const {
       H,
@@ -3711,9 +4411,12 @@ el("csv")
     } =
       summary();
 
+
     const records = [[
       "berkas",
       "waktu_observasi",
+      "zona_waktu",
+      "utc_offset",
       "sampel",
       "x_kiri_bawah",
       "y_kiri_bawah",
@@ -3730,23 +4433,26 @@ el("csv")
       "ketinggian_hilal_derajat"
     ]];
 
+
     points.forEach(
       (
-        p,
-        i
+        point,
+        index
       ) => {
 
         records.push([
           frame.name,
-          el("time").value,
-          names[i],
-          p.x + 1,
-          frame.h - p.y,
+          observationTimeRaw(),
+          timeZoneCode(),
+          timeZoneOffset(),
+          names[index],
+          point.x + 1,
+          frame.h - point.y,
           el("kind").value,
           el("size").valueAsNumber,
           radius(),
-          p.n,
-          p.mean,
+          point.n,
+          point.mean,
           H,
           S,
           C,
@@ -3757,8 +4463,10 @@ el("csv")
       }
     );
 
+
     exportCsv(
       records,
+
       frame.name
         .replace(
           /\.[^.]+$/,
@@ -3768,6 +4476,7 @@ el("csv")
     );
   }
 );
+
 
 /* ============================================================
    CSV SERI
@@ -3782,6 +4491,8 @@ el("seriesCsv")
       "titik",
       "berkas",
       "waktu_observasi",
+      "zona_waktu",
+      "utc_offset",
       "ketinggian_hilal_derajat",
       "kontras_weber_persen",
       "rerata_hilal",
@@ -3791,24 +4502,32 @@ el("seriesCsv")
       "radius_px"
     ]];
 
+
+    let number =
+      1;
+
+
     for (
-      const r
+      const record
       of series.values()
     ) {
 
       records.push([
-        records.length,
-        r.name,
-        r.time,
-        r.alt,
-        r.C,
-        r.H,
-        r.S,
-        r.format,
-        r.channel,
-        r.radius
+        number++,
+        record.name,
+        record.timeRaw,
+        record.timeZone,
+        record.utcOffset,
+        record.alt,
+        record.C,
+        record.H,
+        record.S,
+        record.format,
+        record.channel,
+        record.radius
       ]);
     }
+
 
     exportCsv(
       records,
@@ -3817,13 +4536,14 @@ el("seriesCsv")
   }
 );
 
+
 /* ============================================================
    PNG EXPORT
 ============================================================ */
 
 function exportPng(
   id,
-  name
+  filename
 ) {
 
   el(id)
@@ -3836,13 +4556,14 @@ function exportPng(
 
           download(
             blob,
-            name
+            filename
           );
         }
       },
       "image/png"
     );
 }
+
 
 el("pairPng")
 .addEventListener(
@@ -3851,13 +4572,16 @@ el("pairPng")
 
     if (
       !frame ||
-      points.length !== 6
+      points.length !==
+      6
     ) {
       return;
     }
 
+
     exportPng(
       "pairPlot",
+
       frame.name
         .replace(
           /\.[^.]+$/,
@@ -3871,25 +4595,29 @@ el("pairPng")
   }
 );
 
+
 el("seriesPng")
 .addEventListener(
   "click",
   () => {
 
     if (
-      series.size
+      !series.size
     ) {
-
-      exportPng(
-        "seriesPlot",
-        "kontras-terhadap-ketinggian-hilal.png"
-      );
+      return;
     }
+
+
+    exportPng(
+      "seriesPlot",
+      "kontras-terhadap-ketinggian-hilal.png"
+    );
   }
 );
 
+
 /* ============================================================
-   INITIAL
+   INISIALISASI
 ============================================================ */
 
 refresh();
