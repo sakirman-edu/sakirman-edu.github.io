@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Hilal Visibility & Geometry Calculator</title>
+<title>Hilal Visibility & Geometry Analyzer</title>
 
 <style>
 
@@ -22,7 +22,6 @@
   --border-soft: #e0e8e9;
   --accent: #125d63;
   --accent-soft: #e7f3f4;
-  --viewer: #15222a;
   --danger: #8d3636;
 }
 
@@ -58,11 +57,6 @@ h1 {
 h2 {
   margin: 0 0 14px;
   font-size: 20px;
-}
-
-h3 {
-  margin: 0 0 8px;
-  font-size: 15px;
 }
 
 p {
@@ -185,7 +179,7 @@ button:disabled {
 
 
 /* =========================================================
-   SUMMARY CARDS
+   SUMMARY
 ========================================================= */
 
 .summary-grid {
@@ -281,10 +275,31 @@ td:first-child {
   min-width: 210px;
 }
 
+.chart-wrap {
+  width: 100%;
+  transition:
+    min-height .25s ease;
+}
+
+.chart-wrap.empty {
+  min-height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-wrap.active {
+  min-height: 0;
+}
+
 .chart {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.chart-wrap.empty .chart {
+  max-height: 170px;
 }
 
 .chart-note {
@@ -296,7 +311,7 @@ td:first-child {
 
 
 /* =========================================================
-   METHOD BOX
+   METHOD
 ========================================================= */
 
 .method-box {
@@ -373,14 +388,10 @@ td:first-child {
 <main>
 
 
-<!-- =========================================================
-     HEADER
-========================================================= -->
-
 <header>
 
   <h1>
-    Hilal Visibility & Geometry Calculator
+    Hilal Visibility & Geometry Analyzer
   </h1>
 
   <p>
@@ -599,8 +610,8 @@ td:first-child {
 <div class="info-box">
 
   Enter geometric parameters from the ephemeris or observational
-  dataset used in the study. Weber contrast is optional and can be
-  imported manually from the Hilal–Twilight Contrast Analysis tool.
+  dataset used in the study. Weber contrast is optional and may be
+  entered from the Hilal–Twilight Contrast Analysis tool.
 
 </div>
 
@@ -637,7 +648,7 @@ td:first-child {
 
 
 <!-- =========================================================
-     OBSERVATION SUMMARY
+     SUMMARY
 ========================================================= -->
 
 <section>
@@ -787,23 +798,36 @@ td:first-child {
 </h2>
 
 
-<canvas
-  id="geometryPlot"
-  class="chart"
-  width="2400"
-  height="1440"
-  role="img"
-  aria-label="Lunar altitude versus elongation"
-></canvas>
+<div
+  id="geometryWrap"
+  class="chart-wrap empty"
+>
+
+  <canvas
+    id="geometryPlot"
+    class="chart"
+    width="2400"
+    height="1440"
+    role="img"
+    aria-label="Lunar altitude versus elongation"
+  ></canvas>
+
+</div>
 
 
-<p class="chart-note">
-  Each point represents one observation.
-  The x-axis shows lunar altitude and the y-axis shows elongation.
+<p
+  id="geometryNote"
+  class="chart-note"
+>
+  Add observations to display the geometry plot.
 </p>
 
 
-<div class="actions">
+<div
+  id="geometryActions"
+  class="actions"
+  hidden
+>
 
   <button id="geometryPngButton">
     Download Geometry Plot (PNG)
@@ -816,10 +840,13 @@ td:first-child {
 
 
 <!-- =========================================================
-     CONTRAST RELATIONSHIP
+     CONTRAST PLOT
 ========================================================= -->
 
-<section>
+<section
+  id="contrastSection"
+  hidden
+>
 
 <h2>
   Geometry versus Hilal–Twilight Contrast
@@ -871,18 +898,25 @@ td:first-child {
 </div>
 
 
-<canvas
-  id="contrastPlot"
-  class="chart"
-  width="2400"
-  height="1440"
-  role="img"
-  aria-label="Geometric parameter versus Weber contrast"
-></canvas>
+<div
+  id="contrastWrap"
+  class="chart-wrap active"
+>
+
+  <canvas
+    id="contrastPlot"
+    class="chart"
+    width="2400"
+    height="1440"
+    role="img"
+    aria-label="Geometric parameter versus Weber contrast"
+  ></canvas>
+
+</div>
 
 
 <p class="chart-note">
-  This graph is displayed when Weber contrast values are available.
+  Only observations containing Weber contrast values are included.
 </p>
 
 
@@ -899,7 +933,7 @@ td:first-child {
 
 
 <!-- =========================================================
-     OBSERVATION SERIES
+     SERIES
 ========================================================= -->
 
 <section>
@@ -923,29 +957,17 @@ td:first-child {
 <tr>
 
   <th>No.</th>
-
   <th>Site</th>
-
   <th>Observation Time</th>
-
   <th>Zone</th>
-
   <th>Altitude (°)</th>
-
   <th>Elongation (°)</th>
-
   <th>Moon Age (h)</th>
-
   <th>Lag (min)</th>
-
   <th>ΔAz (°)</th>
-
   <th>Solar Depression (°)</th>
-
   <th>Illumination (%)</th>
-
   <th>Weber Contrast (%)</th>
-
   <th></th>
 
 </tr>
@@ -981,7 +1003,7 @@ td:first-child {
 
 
 <!-- =========================================================
-     METHODOLOGICAL NOTE
+     METHOD NOTE
 ========================================================= -->
 
 <section>
@@ -1051,27 +1073,19 @@ td:first-child {
 "use strict";
 
 
-/* ============================================================
-   ELEMENT
-============================================================ */
-
 const el = id =>
   document.getElementById(id);
 
 
-/* ============================================================
-   STORAGE
-============================================================ */
-
 const STORAGE_KEY =
-  "hilalVisibilityGeometrySeriesV1";
+  "hilalVisibilityGeometrySeriesV2";
 
 
 let observations = [];
 
 
 /* ============================================================
-   PARAMETER DEFINITIONS
+   PARAMETER INFO
 ============================================================ */
 
 const parameterInfo = {
@@ -1080,70 +1094,56 @@ const parameterInfo = {
     label:
       "Lunar altitude above the horizon (°)",
     short:
-      "Lunar Altitude",
-    unit:
-      "°"
+      "Lunar Altitude"
   },
 
   elongation: {
     label:
       "Elongation (°)",
     short:
-      "Elongation",
-    unit:
-      "°"
+      "Elongation"
   },
 
   moonAge: {
     label:
       "Moon age (hours)",
     short:
-      "Moon Age",
-    unit:
-      "h"
+      "Moon Age"
   },
 
   lagTime: {
     label:
       "Lag time (minutes)",
     short:
-      "Lag Time",
-    unit:
-      "min"
+      "Lag Time"
   },
 
   azimuthDiff: {
     label:
       "Azimuth difference (°)",
     short:
-      "Azimuth Difference",
-    unit:
-      "°"
+      "Azimuth Difference"
   },
 
   solarDepression: {
     label:
       "Solar depression (°)",
     short:
-      "Solar Depression",
-    unit:
-      "°"
+      "Solar Depression"
   },
 
   illumination: {
     label:
       "Illuminated fraction (%)",
     short:
-      "Illuminated Fraction",
-    unit:
-      "%"
+      "Illuminated Fraction"
   }
 
 };
 
 
 /* ============================================================
-   NUMBER FUNCTIONS
+   NUMBER
 ============================================================ */
 
 function parseNumber(
@@ -1242,6 +1242,7 @@ function observationTimeDisplay(
 
 
   if (!match) {
+
     return value.replace(
       "T",
       " "
@@ -1361,6 +1362,7 @@ function readForm() {
         value === null
     )
   ) {
+
     return {
       ok: false,
       message:
@@ -1373,6 +1375,7 @@ function readForm() {
     altitude < -90 ||
     altitude > 90
   ) {
+
     return {
       ok: false,
       message:
@@ -1385,6 +1388,7 @@ function readForm() {
     elongation < 0 ||
     elongation > 180
   ) {
+
     return {
       ok: false,
       message:
@@ -1396,6 +1400,7 @@ function readForm() {
   if (
     moonAge < 0
   ) {
+
     return {
       ok: false,
       message:
@@ -1407,6 +1412,7 @@ function readForm() {
   if (
     lagTime < 0
   ) {
+
     return {
       ok: false,
       message:
@@ -1419,6 +1425,7 @@ function readForm() {
     illumination < 0 ||
     illumination > 100
   ) {
+
     return {
       ok: false,
       message:
@@ -1431,6 +1438,7 @@ function readForm() {
     el("contrast").value.trim() &&
     contrast === null
   ) {
+
     return {
       ok: false,
       message:
@@ -1609,7 +1617,7 @@ function updateSummary() {
 
 
 /* ============================================================
-   SERIES
+   STORAGE
 ============================================================ */
 
 function saveSeries() {
@@ -1685,6 +1693,10 @@ function loadSeries() {
   }
 }
 
+
+/* ============================================================
+   SERIES OPERATIONS
+============================================================ */
 
 function addObservation() {
 
@@ -1879,8 +1891,62 @@ function renderSeries() {
       : "No observations have yet been added.";
 
 
+  updateChartVisibility();
+
   drawGeometryPlot();
+
   drawContrastPlot();
+}
+
+
+/* ============================================================
+   CHART VISIBILITY
+============================================================ */
+
+function updateChartVisibility() {
+
+  const hasGeometry =
+    observations.length >
+    0;
+
+
+  const hasContrast =
+    observations.some(
+      item =>
+        Number.isFinite(
+          Number(
+            item.contrast
+          )
+        )
+    );
+
+
+  el("geometryWrap")
+    .classList.toggle(
+      "empty",
+      !hasGeometry
+    );
+
+
+  el("geometryWrap")
+    .classList.toggle(
+      "active",
+      hasGeometry
+    );
+
+
+  el("geometryActions").hidden =
+    !hasGeometry;
+
+
+  el("geometryNote").textContent =
+    hasGeometry
+      ? "Each point represents one observation. The x-axis shows lunar altitude and the y-axis shows elongation."
+      : "Add observations to display the geometry plot.";
+
+
+  el("contrastSection").hidden =
+    !hasContrast;
 }
 
 
@@ -1952,7 +2018,8 @@ const colours = {
 
 function startChart(
   id,
-  title
+  title,
+  compact = false
 ) {
 
   const canvas =
@@ -1964,7 +2031,9 @@ function startChart(
 
 
   canvas.height =
-    1440;
+    compact
+      ? 510
+      : 1440;
 
 
   const g =
@@ -1987,7 +2056,9 @@ function startChart(
     0,
     0,
     chartWidth,
-    chartHeight
+    compact
+      ? 170
+      : chartHeight
   );
 
 
@@ -1999,7 +2070,9 @@ function startChart(
     0,
     0,
     chartWidth,
-    chartHeight
+    compact
+      ? 170
+      : chartHeight
   );
 
 
@@ -2018,7 +2091,9 @@ function startChart(
   g.fillText(
     title,
     chartWidth / 2,
-    40
+    compact
+      ? 42
+      : 40
   );
 
 
@@ -2099,7 +2174,7 @@ function marker(
 
 
 /* ============================================================
-   NICE AXIS
+   AXIS
 ============================================================ */
 
 function niceAxis(
@@ -2566,8 +2641,7 @@ function emptyChart(
     message,
     chartWidth /
     2,
-    chartHeight /
-    2
+    105
   );
 }
 
@@ -2578,24 +2652,33 @@ function emptyChart(
 
 function drawGeometryPlot() {
 
-  const g =
-    startChart(
-      "geometryPlot",
-      "Lunar Altitude versus Elongation"
-    );
-
-
   if (
     !observations.length
   ) {
+
+    const g =
+      startChart(
+        "geometryPlot",
+        "Lunar Altitude versus Elongation",
+        true
+      );
+
 
     emptyChart(
       g,
       "Add observations to display the geometry plot."
     );
 
+
     return;
   }
+
+
+  const g =
+    startChart(
+      "geometryPlot",
+      "Lunar Altitude versus Elongation"
+    );
 
 
   const xAxis =
@@ -2647,8 +2730,10 @@ function drawGeometryPlot() {
 
     g.beginPath();
 
+
     g.strokeStyle =
       colours.primary;
+
 
     g.lineWidth =
       1.8;
@@ -2768,25 +2853,19 @@ function drawContrastPlot() {
     );
 
 
+  if (
+    !usable.length
+  ) {
+    return;
+  }
+
+
   const g =
     startChart(
       "contrastPlot",
       info.short +
       " versus Hilal–Twilight Weber Contrast"
     );
-
-
-  if (
-    !usable.length
-  ) {
-
-    emptyChart(
-      g,
-      "Add observations containing Weber contrast values."
-    );
-
-    return;
-  }
 
 
   const xAxis =
