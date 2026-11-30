@@ -214,7 +214,6 @@ td:first-child {
 </style>
 </head>
 
-
 <body>
 
 <main>
@@ -2018,6 +2017,10 @@ function chartNumber(
 }
 
 
+/* ============================================================
+   SUMBU OTOMATIS UMUM
+============================================================ */
+
 function niceAxis(
   values,
   minimumStep = .001,
@@ -2080,26 +2083,6 @@ function niceAxis(
 
     high +=
       padding;
-  }
-
-  if (
-    low < 0 &&
-    high < 0 &&
-    Math.abs(high) <
-    Math.abs(low) *
-    .6
-  ) {
-    high = 0;
-  }
-
-  if (
-    low > 0 &&
-    high > 0 &&
-    low <
-    high *
-    .6
-  ) {
-    low = 0;
   }
 
   const desired =
@@ -2205,6 +2188,290 @@ function niceAxis(
   };
 }
 
+
+/* ============================================================
+   SUMBU KONTRAS:
+   SELALU MENCAKUP 0%
+============================================================ */
+
+function niceContrastAxis(
+  values
+) {
+
+  const finite =
+    values.filter(
+      Number.isFinite
+    );
+
+  if (
+    !finite.length
+  ) {
+    return {
+      low: -1,
+      high: 1,
+      ticks: [
+        -1,
+        -.5,
+        0,
+        .5,
+        1
+      ],
+      decimals: 1
+    };
+  }
+
+  /*
+   * Tambahkan 0 secara eksplisit.
+   * Dengan demikian 0% selalu menjadi bagian rentang sumbu.
+   */
+
+  const withZero = [
+    ...finite,
+    0
+  ];
+
+  let low =
+    Math.min(
+      ...withZero
+    );
+
+  let high =
+    Math.max(
+      ...withZero
+    );
+
+  let span =
+    high -
+    low;
+
+
+  /*
+   * Jika seluruh data sangat dekat nol,
+   * beri rentang minimum agar grafik tidak terlalu sempit.
+   */
+
+  if (
+    span === 0
+  ) {
+
+    low =
+      -0.5;
+
+    high =
+      0.5;
+
+    span =
+      1;
+  }
+
+
+  /*
+   * Padding hanya di sisi data.
+   * Nol tetap terbaca sebagai referensi penting.
+   */
+
+  const padding =
+    Math.max(
+      span *
+      .12,
+      .05
+    );
+
+
+  if (
+    low < 0
+  ) {
+    low -=
+      padding;
+  }
+
+
+  if (
+    high > 0
+  ) {
+    high +=
+      padding;
+  }
+
+
+  /*
+   * Jika semua data negatif,
+   * sisi atas tetap sedikit di atas 0.
+   */
+
+  if (
+    high === 0
+  ) {
+    high =
+      padding;
+  }
+
+
+  /*
+   * Jika semua data positif,
+   * sisi bawah tetap sedikit di bawah 0.
+   */
+
+  if (
+    low === 0
+  ) {
+    low =
+      -padding;
+  }
+
+
+  const desired =
+    Math.max(
+      .001,
+      (
+        high -
+        low
+      ) /
+      5
+    );
+
+
+  const power =
+    10 **
+    Math.floor(
+      Math.log10(
+        desired
+      )
+    );
+
+
+  const factor =
+    [
+      1,
+      2,
+      2.5,
+      5,
+      10
+    ]
+    .find(
+      item =>
+        item *
+        power >=
+        desired
+    ) ||
+    10;
+
+
+  const step =
+    factor *
+    power;
+
+
+  const first =
+    Math.floor(
+      low /
+      step
+    );
+
+
+  const last =
+    Math.ceil(
+      high /
+      step
+    );
+
+
+  const ticks = [];
+
+
+  for (
+    let index = first;
+    index <= last;
+    index++
+  ) {
+
+    const value =
+      Number(
+        (
+          index *
+          step
+        )
+        .toPrecision(12)
+      );
+
+    ticks.push(
+      Math.abs(value) <
+      1e-12
+        ? 0
+        : value
+    );
+  }
+
+
+  /*
+   * Pastikan tick 0 benar-benar tersedia.
+   */
+
+  if (
+    !ticks.some(
+      value =>
+        Math.abs(value) <
+        1e-12
+    )
+  ) {
+
+    ticks.push(
+      0
+    );
+
+    ticks.sort(
+      (
+        a,
+        b
+      ) =>
+        a -
+        b
+    );
+  }
+
+
+  let decimals =
+    0;
+
+
+  while (
+    decimals < 8 &&
+    Math.abs(
+      step *
+      10 **
+      decimals -
+      Math.round(
+        step *
+        10 **
+        decimals
+      )
+    ) >
+    1e-8
+  ) {
+
+    decimals++;
+  }
+
+
+  return {
+    low:
+      first *
+      step,
+
+    high:
+      last *
+      step,
+
+    ticks,
+
+    decimals
+  };
+}
+
+
+/* ============================================================
+   CANVAS
+============================================================ */
 
 function startChart(
   id,
@@ -2486,11 +2753,13 @@ function drawAxes(
       py,
       area.right,
       py,
-      tick === 0
+      Math.abs(tick) <
+      1e-12
         ? chartColours.zero
         : chartColours.grid,
-      tick === 0
-        ? 1.15
+      Math.abs(tick) <
+      1e-12
+        ? 1.25
         : .8
     );
 
@@ -2935,10 +3204,6 @@ function drawSeries() {
   }
 
 
-  /* ==========================================================
-     TABEL
-  ========================================================== */
-
   records.forEach(
     (
       record,
@@ -3038,10 +3303,6 @@ function drawSeries() {
   );
 
 
-  /* ==========================================================
-     MODE ADAPTIF
-  ========================================================== */
-
   const manyData =
     records.length >= 4;
 
@@ -3058,13 +3319,6 @@ function drawSeries() {
   const showLabels =
     records.length <= 3;
 
-  const showSampleLegend =
-    true;
-
-
-  /* ==========================================================
-     CANVAS
-  ========================================================== */
 
   const g =
     startChart(
@@ -3072,10 +3326,6 @@ function drawSeries() {
       "Kontras Hilal–Syafaq terhadap Ketinggian Hilal"
     );
 
-
-  /* ==========================================================
-     SUMBU X
-  ========================================================== */
 
   const xAxis =
     niceAxis(
@@ -3087,10 +3337,6 @@ function drawSeries() {
       .5
     );
 
-
-  /* ==========================================================
-     SUMBU Y
-  ========================================================== */
 
   const yValues = [];
 
@@ -3124,11 +3370,16 @@ function drawSeries() {
     }
   );
 
+
+  /*
+   * PENTING:
+   * Grafik kontras selalu memakai niceContrastAxis()
+   * sehingga 0% selalu tampil.
+   */
+
   const yAxis =
-    niceAxis(
-      yValues,
-      .001,
-      .5
+    niceContrastAxis(
+      yValues
     );
 
 
@@ -3174,10 +3425,6 @@ function drawSeries() {
     );
 
 
-  /* ==========================================================
-     URUTKAN BERDASARKAN KETINGGIAN
-  ========================================================== */
-
   const ordered =
     [
       ...records
@@ -3191,10 +3438,6 @@ function drawSeries() {
         b.alt
     );
 
-
-  /* ==========================================================
-     GARIS RERATA
-  ========================================================== */
 
   const meanCoordinates =
     ordered.map(
@@ -3224,10 +3467,6 @@ function drawSeries() {
   }
 
 
-  /* ==========================================================
-     SETIAP OBSERVASI
-  ========================================================== */
-
   ordered.forEach(
     record => {
 
@@ -3254,10 +3493,6 @@ function drawSeries() {
         );
 
 
-      /* ----------------------------
-         ERROR BAR
-      ----------------------------- */
-
       errorBar(
         g,
         px,
@@ -3266,10 +3501,6 @@ function drawSeries() {
         chartColours.syafaq
       );
 
-
-      /* ----------------------------
-         C1–C3
-      ----------------------------- */
 
       const jitter =
         manyData
@@ -3312,10 +3543,6 @@ function drawSeries() {
       );
 
 
-      /* ----------------------------
-         RERATA
-      ----------------------------- */
-
       marker(
         g,
         px,
@@ -3325,11 +3552,6 @@ function drawSeries() {
         meanMarkerSize
       );
 
-
-      /* ----------------------------
-         LABEL NILAI
-         hanya 1–3 observasi
-      ----------------------------- */
 
       if (
         showLabels
@@ -3359,43 +3581,35 @@ function drawSeries() {
   );
 
 
-  /* ==========================================================
-     LEGENDA
-  ========================================================== */
-
   const legendY =
     423;
 
 
-  if (
-    showSampleLegend
-  ) {
+  marker(
+    g,
+    247,
+    legendY,
+    chartColours.syafaq,
+    "openCircle",
+    pairMarkerSize
+  );
 
-    marker(
-      g,
-      247,
-      legendY,
-      chartColours.syafaq,
-      "openCircle",
-      pairMarkerSize
-    );
 
-    g.font =
-      "13px Arial, sans-serif";
+  g.font =
+    "13px Arial, sans-serif";
 
-    g.fillStyle =
-      chartColours.ink;
+  g.fillStyle =
+    chartColours.ink;
 
-    g.textAlign =
-      "left";
+  g.textAlign =
+    "left";
 
-    g.fillText(
-      "C1–C3",
-      260,
-      legendY +
-      4
-    );
-  }
+  g.fillText(
+    "C1–C3",
+    260,
+    legendY +
+    4
+  );
 
 
   errorBar(
@@ -3419,15 +3633,6 @@ function drawSeries() {
   );
 
 
-  g.font =
-    "13px Arial, sans-serif";
-
-  g.fillStyle =
-    chartColours.ink;
-
-  g.textAlign =
-    "left";
-
   g.fillText(
     "Rerata ± SD",
     400,
@@ -3435,10 +3640,6 @@ function drawSeries() {
     4
   );
 
-
-  /* ==========================================================
-     CATATAN
-  ========================================================== */
 
   g.fillStyle =
     chartColours.muted;
