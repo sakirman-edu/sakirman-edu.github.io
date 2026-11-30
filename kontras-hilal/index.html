@@ -67,11 +67,6 @@ small {
   display: none !important;
 }
 
-
-/* ============================================================
-   FORM
-============================================================ */
-
 .controls {
   display: flex;
   flex-wrap: wrap;
@@ -140,11 +135,6 @@ button:disabled {
   margin-top: 14px;
 }
 
-
-/* ============================================================
-   STATUS
-============================================================ */
-
 #result {
   color: var(--accent);
   font-weight: 700;
@@ -159,11 +149,6 @@ button:disabled {
   color: var(--muted);
 }
 
-
-/* ============================================================
-   VIEWER
-============================================================ */
-
 #viewer {
   overflow: auto;
   max-height: 68vh;
@@ -177,11 +162,6 @@ button:disabled {
   cursor: crosshair;
   image-rendering: pixelated;
 }
-
-
-/* ============================================================
-   TABEL
-============================================================ */
 
 .scroll {
   overflow-x: auto;
@@ -209,11 +189,6 @@ th:first-child,
 td:first-child {
   text-align: left;
 }
-
-
-/* ============================================================
-   GRAFIK
-============================================================ */
 
 .chart {
   display: block;
@@ -249,10 +224,6 @@ td:first-child {
   <p>Fotometri apertur untuk citra JPG, PNG 8-bit, dan FITS 16-bit.</p>
 </header>
 
-
-<!-- ============================================================
-     CITRA OBSERVASI
-============================================================ -->
 
 <section>
 
@@ -335,10 +306,6 @@ td:first-child {
 </section>
 
 
-<!-- ============================================================
-     PENGUKURAN APERTUR
-============================================================ -->
-
 <section>
 
 <h2>Pengukuran apertur</h2>
@@ -400,10 +367,6 @@ td:first-child {
 </section>
 
 
-<!-- ============================================================
-     HASIL
-============================================================ -->
-
 <section>
 
 <h2>Hasil pengukuran</h2>
@@ -454,10 +417,6 @@ td:first-child {
 </section>
 
 
-<!-- ============================================================
-     GRAFIK INTENSITAS
-============================================================ -->
-
 <section id="pairPanel" hidden>
 
 <canvas
@@ -478,10 +437,6 @@ td:first-child {
 </section>
 
 
-<!-- ============================================================
-     SERI OBSERVASI
-============================================================ -->
-
 <section>
 
 <h2>Seri observasi</h2>
@@ -490,7 +445,7 @@ td:first-child {
   <small>
     Setiap citra menghasilkan tiga nilai kontras pasangan C1, C2, dan C3.
     Grafik menampilkan ketiganya bersama rerata dan simpangan baku (SD).
-    Jika tersedia beberapa citra, nilai rerata antar-observasi akan dihubungkan.
+    Jika observasi bertambah, garis menghubungkan nilai rerata antar-observasi.
   </small>
 </p>
 
@@ -565,10 +520,6 @@ td:first-child {
 "use strict";
 
 
-/* ============================================================
-   ELEMEN & STATE
-============================================================ */
-
 const el = id =>
   document.getElementById(id);
 
@@ -590,7 +541,9 @@ const image =
 const brush =
   image.getContext(
     "2d",
-    { willReadFrequently: true }
+    {
+      willReadFrequently: true
+    }
   );
 
 const series =
@@ -678,7 +631,6 @@ function observationTimeDisplay() {
 
 
 function timeZoneCode() {
-
   return el("timezone").value;
 }
 
@@ -810,7 +762,7 @@ function channelName() {
 
 
 /* ============================================================
-   DECODE JPG / PNG
+   DECODE IMAGE
 ============================================================ */
 
 async function decodeImageFile(
@@ -958,7 +910,6 @@ async function readPhoto(
     if (
       bytes.length < 26
     ) {
-
       throw new Error(
         "Struktur PNG tidak lengkap."
       );
@@ -973,7 +924,6 @@ async function readPhoto(
     if (
       bitDepth !== 8
     ) {
-
       throw new Error(
         "PNG terdeteksi " +
         bitDepth +
@@ -992,7 +942,6 @@ async function readPhoto(
         colourType
       )
     ) {
-
       throw new Error(
         "Tipe warna PNG tidak didukung."
       );
@@ -1145,7 +1094,6 @@ function readFits(
       i === 0 &&
       key !== "SIMPLE"
     ) {
-
       throw new Error(
         "Format citra tidak dikenali."
       );
@@ -1206,7 +1154,6 @@ function readFits(
       !colour
     )
   ) {
-
     throw new Error(
       "Gunakan FITS primer 16-bit monokrom 2D atau tiga bidang R, G, B."
     );
@@ -1249,7 +1196,6 @@ function readFits(
     offset + length >
     buffer.byteLength
   ) {
-
     throw new Error(
       "Dimensi atau panjang data FITS tidak sesuai."
     );
@@ -1420,7 +1366,6 @@ function stretchedPreview(
   if (
     !sample.length
   ) {
-
     throw new Error(
       "Tidak ditemukan data piksel yang valid."
     );
@@ -1609,7 +1554,6 @@ function updatePreview() {
     if (
       !frame.rgb
     ) {
-
       frame.rgb =
         stretchedPreview(
           true
@@ -1744,7 +1688,7 @@ function drawImage() {
 
 
 /* ============================================================
-   FOTOMETRI APERTUR
+   FOTOMETRI
 ============================================================ */
 
 function measure(
@@ -1767,7 +1711,6 @@ function measure(
     x + edge >= frame.w ||
     y + edge >= frame.h
   ) {
-
     throw new Error(
       "Apertur melewati tepi citra."
     );
@@ -1808,7 +1751,6 @@ function measure(
           value
         )
       ) {
-
         throw new Error(
           "Apertur memuat piksel tanpa data."
         );
@@ -1822,7 +1764,6 @@ function measure(
   if (
     !count
   ) {
-
     throw new Error(
       "Tidak ada piksel di dalam apertur."
     );
@@ -1840,7 +1781,7 @@ function measure(
 
 
 /* ============================================================
-   KONTRAS & STATISTIK
+   STATISTIK KONTRAS
 ============================================================ */
 
 function pairContrast(
@@ -1942,16 +1883,16 @@ function summary() {
         3
       )
       .map(
-        item =>
-          item.mean
+        point =>
+          point.mean
       );
 
   const Svalues =
     points
       .slice(3)
       .map(
-        item =>
-          item.mean
+        point =>
+          point.mean
       );
 
   const H =
@@ -1964,11 +1905,6 @@ function summary() {
       Svalues
     );
 
-  /*
-   * Kontras gabungan:
-   * dihitung dari rerata intensitas Hilal dan Syafaq.
-   */
-
   const CCombined =
     S > 0
       ? 100 *
@@ -1979,48 +1915,41 @@ function summary() {
         S
       : null;
 
-  /*
-   * Kontras tiga pasangan.
-   */
+  const pairC = [
+    pairContrast(
+      Hvalues[0],
+      Svalues[0]
+    ),
 
-  const pairC =
-    [
-      pairContrast(
-        Hvalues[0],
-        Svalues[0]
-      ),
+    pairContrast(
+      Hvalues[1],
+      Svalues[1]
+    ),
 
-      pairContrast(
-        Hvalues[1],
-        Svalues[1]
-      ),
+    pairContrast(
+      Hvalues[2],
+      Svalues[2]
+    )
+  ];
 
-      pairContrast(
-        Hvalues[2],
-        Svalues[2]
-      )
-    ];
-
-  const validPairC =
+  const valid =
     pairC.filter(
       Number.isFinite
     );
 
   const CMean =
     mean(
-      validPairC
+      valid
     );
 
   const CSD =
     sampleSD(
-      validPairC
+      valid
     );
 
   return {
     H,
     S,
-    C:
-      CCombined,
     CCombined,
     pairC,
     CMean,
@@ -2043,7 +1972,7 @@ function summaryIfComplete() {
 
 
 /* ============================================================
-   SISTEM GRAFIK
+   GRAFIK
 ============================================================ */
 
 const chartColours = {
@@ -2069,10 +1998,6 @@ const plotArea = {
 };
 
 
-/* ============================================================
-   FORMAT ANGKA GRAFIK
-============================================================ */
-
 function chartNumber(
   value,
   decimals
@@ -2093,10 +2018,6 @@ function chartNumber(
 }
 
 
-/* ============================================================
-   SUMBU OTOMATIS
-============================================================ */
-
 function niceAxis(
   values,
   minimumStep = .001,
@@ -2111,7 +2032,6 @@ function niceAxis(
   if (
     !finite.length
   ) {
-
     return {
       low: -1,
       high: 1,
@@ -2161,11 +2081,6 @@ function niceAxis(
     high +=
       padding;
   }
-
-  /*
-   * Bila seluruh nilai berada di satu sisi nol,
-   * nol tetap dimasukkan bila tidak membuat rentang terlalu ekstrem.
-   */
 
   if (
     low < 0 &&
@@ -2291,10 +2206,6 @@ function niceAxis(
 }
 
 
-/* ============================================================
-   CANVAS
-============================================================ */
-
 function startChart(
   id,
   title
@@ -2401,10 +2312,6 @@ function chartLine(
 }
 
 
-/* ============================================================
-   MARKER
-============================================================ */
-
 function marker(
   g,
   x,
@@ -2428,7 +2335,8 @@ function marker(
     colour;
 
   if (
-    type === "circle"
+    type ===
+    "circle"
   ) {
 
     g.fillStyle =
@@ -2447,7 +2355,8 @@ function marker(
     g.fill();
 
   } else if (
-    type === "openCircle"
+    type ===
+    "openCircle"
   ) {
 
     g.fillStyle =
@@ -2487,10 +2396,6 @@ function marker(
   g.restore();
 }
 
-
-/* ============================================================
-   ERROR BAR
-============================================================ */
 
 function errorBar(
   g,
@@ -2534,10 +2439,6 @@ function errorBar(
   );
 }
 
-
-/* ============================================================
-   SUMBU
-============================================================ */
 
 function drawAxes(
   g,
@@ -2604,8 +2505,10 @@ function drawAxes(
         tick,
         yAxis.decimals
       ),
-      area.left - 10,
-      py + 4
+      area.left -
+      10,
+      py +
+      4
     );
   }
 
@@ -2639,7 +2542,8 @@ function drawAxes(
       tick.x,
       area.bottom,
       tick.x,
-      area.bottom + 5,
+      area.bottom +
+      5,
       chartColours.ink,
       1
     );
@@ -2653,7 +2557,8 @@ function drawAxes(
     g.fillText(
       tick.label,
       tick.x,
-      area.bottom + 22
+      area.bottom +
+      22
     );
   }
 
@@ -2673,7 +2578,8 @@ function drawAxes(
       area.right
     ) /
     2,
-    area.bottom + 50
+    area.bottom +
+    50
   );
 
   g.save();
@@ -2688,7 +2594,8 @@ function drawAxes(
   );
 
   g.rotate(
-    -Math.PI / 2
+    -Math.PI /
+    2
   );
 
   g.fillText(
@@ -2702,10 +2609,6 @@ function drawAxes(
   return y;
 }
 
-
-/* ============================================================
-   GARIS DATA
-============================================================ */
 
 function dataLine(
   g,
@@ -2763,10 +2666,6 @@ function dataLine(
   g.setLineDash([]);
 }
 
-
-/* ============================================================
-   LEGENDA
-============================================================ */
 
 function drawLegend(
   g,
@@ -3011,7 +2910,7 @@ function drawPairs() {
 
 
 /* ============================================================
-   GRAFIK SERI
+   GRAFIK SERI ADAPTIF
 ============================================================ */
 
 function drawSeries() {
@@ -3140,7 +3039,31 @@ function drawSeries() {
 
 
   /* ==========================================================
-     GRAFIK
+     MODE ADAPTIF
+  ========================================================== */
+
+  const manyData =
+    records.length >= 4;
+
+  const pairMarkerSize =
+    manyData
+      ? 2.4
+      : 3.2;
+
+  const meanMarkerSize =
+    manyData
+      ? 4.8
+      : 5.5;
+
+  const showLabels =
+    records.length <= 3;
+
+  const showSampleLegend =
+    true;
+
+
+  /* ==========================================================
+     CANVAS
   ========================================================== */
 
   const g =
@@ -3150,9 +3073,9 @@ function drawSeries() {
     );
 
 
-  /*
-   * Rentang X menggunakan altitude.
-   */
+  /* ==========================================================
+     SUMBU X
+  ========================================================== */
 
   const xAxis =
     niceAxis(
@@ -3165,10 +3088,9 @@ function drawSeries() {
     );
 
 
-  /*
-   * Y mencakup:
-   * C1, C2, C3 serta mean ± SD.
-   */
+  /* ==========================================================
+     SUMBU Y
+  ========================================================== */
 
   const yValues = [];
 
@@ -3201,7 +3123,6 @@ function drawSeries() {
       );
     }
   );
-
 
   const yAxis =
     niceAxis(
@@ -3253,9 +3174,9 @@ function drawSeries() {
     );
 
 
-  /*
-   * Urutkan menurut ketinggian.
-   */
+  /* ==========================================================
+     URUTKAN BERDASARKAN KETINGGIAN
+  ========================================================== */
 
   const ordered =
     [
@@ -3266,14 +3187,14 @@ function drawSeries() {
         a,
         b
       ) =>
-        b.alt -
-        a.alt
+        a.alt -
+        b.alt
     );
 
 
-  /*
-   * Garis antar rerata.
-   */
+  /* ==========================================================
+     GARIS RERATA
+  ========================================================== */
 
   const meanCoordinates =
     ordered.map(
@@ -3291,16 +3212,21 @@ function drawSeries() {
     );
 
 
-  dataLine(
-    g,
-    meanCoordinates,
-    chartColours.syafaq
-  );
+  if (
+    meanCoordinates.length >= 2
+  ) {
+
+    dataLine(
+      g,
+      meanCoordinates,
+      chartColours.syafaq
+    );
+  }
 
 
-  /*
-   * Gambar tiap observasi.
-   */
+  /* ==========================================================
+     SETIAP OBSERVASI
+  ========================================================== */
 
   ordered.forEach(
     record => {
@@ -3328,9 +3254,9 @@ function drawSeries() {
         );
 
 
-      /*
-       * Error bar ±1 SD.
-       */
+      /* ----------------------------
+         ERROR BAR
+      ----------------------------- */
 
       errorBar(
         g,
@@ -3341,18 +3267,22 @@ function drawSeries() {
       );
 
 
-      /*
-       * C1–C3.
-       *
-       * Offset hanya visual agar ketiga titik terlihat.
-       * Nilai X ilmiahnya tetap altitude yang sama.
-       */
+      /* ----------------------------
+         C1–C3
+      ----------------------------- */
 
-      const jitter = [
-        -8,
-        0,
-        8
-      ];
+      const jitter =
+        manyData
+          ? [
+              -5,
+              0,
+              5
+            ]
+          : [
+              -8,
+              0,
+              8
+            ];
 
 
       record.pairC.forEach(
@@ -3376,15 +3306,15 @@ function drawSeries() {
             y(value),
             chartColours.syafaq,
             "openCircle",
-            3.2
+            pairMarkerSize
           );
         }
       );
 
 
-      /*
-       * Titik utama: mean.
-       */
+      /* ----------------------------
+         RERATA
+      ----------------------------- */
 
       marker(
         g,
@@ -3392,75 +3322,81 @@ function drawSeries() {
         meanY,
         chartColours.syafaq,
         "circle",
-        5.5
+        meanMarkerSize
       );
 
 
-      /*
-       * Label nilai rerata.
-       */
+      /* ----------------------------
+         LABEL NILAI
+         hanya 1–3 observasi
+      ----------------------------- */
 
-      g.font =
-        "bold 12px Arial, sans-serif";
+      if (
+        showLabels
+      ) {
 
-      g.fillStyle =
-        chartColours.ink;
+        g.font =
+          "bold 12px Arial, sans-serif";
 
-      g.textAlign =
-        "left";
+        g.fillStyle =
+          chartColours.ink;
 
-      g.fillText(
-        fmt(
-          record.CMean
-        ) +
-        "%",
-        px +
-        10,
-        meanY -
-        8
-      );
+        g.textAlign =
+          "left";
+
+        g.fillText(
+          fmt(
+            record.CMean
+          ) +
+          "%",
+          px +
+          10,
+          meanY -
+          8
+        );
+      }
     }
   );
 
 
-  /*
-   * Legenda.
-   */
+  /* ==========================================================
+     LEGENDA
+  ========================================================== */
 
   const legendY =
     423;
 
 
-  marker(
-    g,
-    250,
-    legendY,
-    chartColours.syafaq,
-    "openCircle",
-    3.2
-  );
+  if (
+    showSampleLegend
+  ) {
 
+    marker(
+      g,
+      247,
+      legendY,
+      chartColours.syafaq,
+      "openCircle",
+      pairMarkerSize
+    );
 
-  g.font =
-    "13px Arial, sans-serif";
+    g.font =
+      "13px Arial, sans-serif";
 
-  g.fillStyle =
-    chartColours.ink;
+    g.fillStyle =
+      chartColours.ink;
 
-  g.textAlign =
-    "left";
+    g.textAlign =
+      "left";
 
-  g.fillText(
-    "C1–C3",
-    263,
-    legendY +
-    4
-  );
+    g.fillText(
+      "C1–C3",
+      260,
+      legendY +
+      4
+    );
+  }
 
-
-  /*
-   * Simbol mean + SD.
-   */
 
   errorBar(
     g,
@@ -3483,6 +3419,15 @@ function drawSeries() {
   );
 
 
+  g.font =
+    "13px Arial, sans-serif";
+
+  g.fillStyle =
+    chartColours.ink;
+
+  g.textAlign =
+    "left";
+
   g.fillText(
     "Rerata ± SD",
     400,
@@ -3490,6 +3435,10 @@ function drawSeries() {
     4
   );
 
+
+  /* ==========================================================
+     CATATAN
+  ========================================================== */
 
   g.fillStyle =
     chartColours.muted;
@@ -3500,10 +3449,10 @@ function drawSeries() {
   g.textAlign =
     "center";
 
-
   g.fillText(
     "Setiap observasi terdiri atas tiga pasangan apertur (n = 3).",
-    chartWidth / 2,
+    chartWidth /
+    2,
     458
   );
 }
@@ -3556,10 +3505,8 @@ function refresh() {
     );
   }
 
-
   const complete =
     points.length === 6;
-
 
   el("undo").disabled =
     !points.length;
@@ -3577,7 +3524,6 @@ function refresh() {
 
   el("pairStats").hidden =
     true;
-
 
   if (
     !frame
@@ -3636,10 +3582,8 @@ function refresh() {
       ) +
       "%";
 
-
     el("pairStats").hidden =
       false;
-
 
     el("pairStats").textContent =
       "C1 = " +
@@ -3664,7 +3608,6 @@ function refresh() {
       ) +
       "%";
   }
-
 
   drawPairs();
 }
@@ -4001,7 +3944,7 @@ image.addEventListener(
 
 
 /* ============================================================
-   TAMPILAN
+   DISPLAY
 ============================================================ */
 
 el("display")
@@ -4022,7 +3965,7 @@ el("display")
 
 
 /* ============================================================
-   KANAL
+   CHANNEL
 ============================================================ */
 
 el("channel")
@@ -4164,7 +4107,7 @@ window.addEventListener(
 
 
 /* ============================================================
-   TAMBAHKAN KE SERI
+   ADD SERIES
 ============================================================ */
 
 el("add")
@@ -4413,7 +4356,7 @@ function exportCsv(
 
 
 /* ============================================================
-   CSV PENGUKURAN
+   CSV MEASUREMENT
 ============================================================ */
 
 el("csv")
@@ -4531,7 +4474,7 @@ el("csv")
 
 
 /* ============================================================
-   CSV SERI
+   CSV SERIES
 ============================================================ */
 
 el("seriesCsv")
@@ -4614,7 +4557,7 @@ el("seriesCsv")
 
 
 /* ============================================================
-   PNG
+   PNG EXPORT
 ============================================================ */
 
 function exportPng(
@@ -4640,10 +4583,6 @@ function exportPng(
     );
 }
 
-
-/* ============================================================
-   PNG INTENSITAS
-============================================================ */
 
 el("pairPng")
 .addEventListener(
@@ -4674,10 +4613,6 @@ el("pairPng")
 );
 
 
-/* ============================================================
-   PNG SERI
-============================================================ */
-
 el("seriesPng")
 .addEventListener(
   "click",
@@ -4698,7 +4633,7 @@ el("seriesPng")
 
 
 /* ============================================================
-   INISIALISASI
+   INITIAL
 ============================================================ */
 
 refresh();
