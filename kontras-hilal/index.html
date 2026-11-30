@@ -452,13 +452,23 @@ $("csv").onclick = () => {
   points.forEach((p, i) => {
     records.push([
       frame.name, $("time").value, labels[i], p.x + 1, frame.h - p.y,
-      $("kind").value, $("size").value, radius(), p.n, p.mean,
+      $("kind").value, $("size").valueAsNumber, radius(), p.n, p.mean,
       H, S, C ?? "", frame.format, channel
     ]);
   });
 
-  const quote = value => '"' + String(value).replaceAll('"', '""') + '"';
-  const text = records.map(row => row.map(quote).join(",")).join("\r\n");
+  // Angka memakai koma desimal. Nama berkas dan waktu dipertahankan persis.
+  function csvField(value) {
+    if (typeof value === "number") {
+      return String(value).replace(".", ",");
+    }
+    return '"' + String(value).replaceAll('"', '""') + '"';
+  }
+
+  const text = records
+    .map(row => row.map(csvField).join(";"))
+    .join("\r\n");
+
   const blob = new Blob(["\uFEFF", text], { type: "text/csv;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
