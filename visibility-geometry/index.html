@@ -35,12 +35,8 @@ Hilal Visibility & Geometry Calculator
 
 body {
   margin: 0;
-
-  background:
-    var(--bg);
-
-  color:
-    var(--text);
+  background: var(--bg);
+  color: var(--text);
 
   font:
     16px/1.55
@@ -71,8 +67,7 @@ header {
 }
 
 h1 {
-  margin:
-    0;
+  margin: 0;
 
   font-size:
     clamp(
@@ -98,11 +93,6 @@ p {
     9px 0 0;
 }
 
-small {
-  color:
-    var(--muted);
-}
-
 section {
   margin:
     16px 0;
@@ -114,8 +104,7 @@ section {
     var(--panel);
 
   border:
-    1px solid
-    var(--border);
+    1px solid var(--border);
 
   border-radius:
     12px;
@@ -182,8 +171,7 @@ button {
     8px 10px;
 
   border:
-    1px solid
-    #9faeb1;
+    1px solid #9faeb1;
 
   border-radius:
     7px;
@@ -204,8 +192,7 @@ select {
 input:focus,
 select:focus {
   outline:
-    2px solid
-    rgba(18,93,99,.18);
+    2px solid rgba(18,93,99,.18);
 
   border-color:
     var(--accent);
@@ -285,8 +272,7 @@ button:disabled {
     #f6f9f9;
 
   border-left:
-    4px solid
-    var(--accent);
+    4px solid var(--accent);
 
   border-radius:
     5px;
@@ -333,8 +319,7 @@ button:disabled {
     14px;
 
   border:
-    1px solid
-    var(--border-soft);
+    1px solid var(--border-soft);
 
   border-radius:
     10px;
@@ -409,8 +394,7 @@ td {
     8px 9px;
 
   border-bottom:
-    1px solid
-    var(--border-soft);
+    1px solid var(--border-soft);
 
   white-space:
     nowrap;
@@ -522,8 +506,7 @@ td:first-child {
     15px;
 
   border:
-    1px solid
-    var(--border-soft);
+    1px solid var(--border-soft);
 
   border-radius:
     10px;
@@ -625,10 +608,6 @@ td:first-child {
 <main>
 
 
-<!-- =========================================================
-     HEADER
-========================================================= -->
-
 <header>
 
   <h1>
@@ -689,7 +668,7 @@ td:first-child {
       id="latitude"
       type="text"
       inputmode="decimal"
-      placeholder="-9.59"
+      placeholder="-9.5970"
     >
 
   </div>
@@ -705,7 +684,7 @@ td:first-child {
       id="longitude"
       type="text"
       inputmode="decimal"
-      placeholder="123.95"
+      placeholder="123.9471"
     >
 
   </div>
@@ -751,9 +730,7 @@ td:first-child {
 
     <select id="timezone">
 
-      <option
-        value="7"
-      >
+      <option value="7">
         WIB (UTC+7)
       </option>
 
@@ -764,15 +741,11 @@ td:first-child {
         WITA (UTC+8)
       </option>
 
-      <option
-        value="9"
-      >
+      <option value="9">
         WIT (UTC+9)
       </option>
 
-      <option
-        value="0"
-      >
+      <option value="0">
         UTC
       </option>
 
@@ -1039,7 +1012,6 @@ td:first-child {
   No geometry has yet been calculated.
 </div>
 
-
 </section>
 
 
@@ -1164,7 +1136,7 @@ td:first-child {
 
 
 <p class="chart-note">
-  Only observations containing Weber contrast values are included.
+  Only observations containing valid Weber contrast values are included.
 </p>
 
 
@@ -1204,33 +1176,19 @@ td:first-child {
 <tr>
 
   <th>No.</th>
-
   <th>Site</th>
-
   <th>Observation Time</th>
-
   <th>Zone</th>
-
   <th>Latitude</th>
-
   <th>Longitude</th>
-
   <th>Altitude (°)</th>
-
   <th>Elongation (°)</th>
-
   <th>Moon Age (h)</th>
-
   <th>Lag (min)</th>
-
   <th>ΔAz (°)</th>
-
   <th>Solar Alt. (°)</th>
-
   <th>Illumination (%)</th>
-
   <th>Weber Contrast (%)</th>
-
   <th></th>
 
 </tr>
@@ -1295,7 +1253,7 @@ td:first-child {
   <p>
     Elongation represents the angular separation between the
     Moon and the Sun. Moon age is defined here as the elapsed
-    time since the preceding geocentric conjunction (new moon).
+    time since the preceding geocentric conjunction.
   </p>
 
 
@@ -1323,8 +1281,7 @@ td:first-child {
 
   <p>
     A negative solar altitude indicates that the Sun is below
-    the astronomical horizon. For example, −6° corresponds to
-    the Sun being approximately six degrees below the horizon.
+    the horizon.
   </p>
 
 
@@ -1363,10 +1320,6 @@ td:first-child {
 </main>
 
 
-<!-- =========================================================
-     ASTRONOMY ENGINE
-========================================================= -->
-
 <script
 src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js">
 </script>
@@ -1377,7 +1330,7 @@ src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.
 
 
 /* ============================================================
-   ELEMENT
+   BASIC
 ============================================================ */
 
 const el = id =>
@@ -1386,10 +1339,11 @@ const el = id =>
 
 /* ============================================================
    STORAGE
+   NEW KEY: old test data will not be loaded
 ============================================================ */
 
 const STORAGE_KEY =
-  "hilalAutomaticGeometrySeriesV1";
+  "hilalAutomaticGeometrySeriesV2Clean";
 
 
 let observations = [];
@@ -1476,6 +1430,27 @@ const parameterInfo = {
 
 
 /* ============================================================
+   VALID NUMBER
+============================================================ */
+
+function isValidNumber(
+  value
+) {
+
+  return (
+    value !== null &&
+    value !== "" &&
+    value !== undefined &&
+    Number.isFinite(
+      Number(
+        value
+      )
+    )
+  );
+}
+
+
+/* ============================================================
    FORMAT
 ============================================================ */
 
@@ -1485,10 +1460,8 @@ function fmt(
 ) {
 
   if (
-    value === null ||
-    value === undefined ||
-    !Number.isFinite(
-      Number(value)
+    !isValidNumber(
+      value
     )
   ) {
 
@@ -1541,7 +1514,9 @@ function parseInputNumber(
     );
 
 
-  return Number.isFinite(value)
+  return Number.isFinite(
+    value
+  )
     ? value
     : null;
 }
@@ -1569,7 +1544,7 @@ function optionalNumber(
 
 
 /* ============================================================
-   LOCAL DATE/TIME -> UTC
+   LOCAL TIME -> UTC
 ============================================================ */
 
 function localDateTimeToUtc() {
@@ -1648,7 +1623,7 @@ function localDateTimeToUtc() {
 
 
 /* ============================================================
-   LOCAL DAY START -> UTC
+   START OF LOCAL DAY -> UTC
 ============================================================ */
 
 function localDayStartUtc() {
@@ -1698,11 +1673,12 @@ function localDayStartUtc() {
 
 
 /* ============================================================
-   DISPLAY LOCAL DATE/TIME
+   LOCAL DISPLAY TIME
 ============================================================ */
 
 function formatLocalDate(
-  date
+  date,
+  offset
 ) {
 
   if (
@@ -1714,13 +1690,6 @@ function formatLocalDate(
 
     return "—";
   }
-
-
-  const offset =
-    Number(
-      el("timezone")
-        .value
-    );
 
 
   const shifted =
@@ -1806,7 +1775,7 @@ function formatLocalDate(
 
 
 /* ============================================================
-   RAW LOCAL TIME LABEL
+   INPUT TIME LABEL
 ============================================================ */
 
 function observationTimeLabel() {
@@ -1909,7 +1878,7 @@ function horizontalPosition(
 
 
 /* ============================================================
-   CALCULATE GEOMETRY
+   CALCULATE
 ============================================================ */
 
 function calculateGeometry() {
@@ -1920,7 +1889,7 @@ function calculateGeometry() {
   ) {
 
     el("status").textContent =
-      "Astronomy Engine could not be loaded. Check the internet connection.";
+      "Astronomy Engine could not be loaded.";
 
     return;
   }
@@ -1990,7 +1959,7 @@ function calculateGeometry() {
   ) {
 
     el("status").textContent =
-      "Enter a valid observer elevation.";
+      "Enter a valid elevation.";
 
     return;
   }
@@ -2028,10 +1997,6 @@ function calculateGeometry() {
         elevation
       );
 
-
-    /* --------------------------------------------------------
-       MOON / SUN HORIZONTAL POSITION
-    -------------------------------------------------------- */
 
     const moonPosition =
       horizontalPosition(
@@ -2072,20 +2037,12 @@ function calculateGeometry() {
       );
 
 
-    /* --------------------------------------------------------
-       ELONGATION
-    -------------------------------------------------------- */
-
     const elongation =
       Astronomy.AngleFromSun(
         "Moon",
         date
       );
 
-
-    /* --------------------------------------------------------
-       ILLUMINATION
-    -------------------------------------------------------- */
 
     const illuminationInfo =
       Astronomy.Illumination(
@@ -2099,10 +2056,6 @@ function calculateGeometry() {
         .phase_fraction *
       100;
 
-
-    /* --------------------------------------------------------
-       PREVIOUS NEW MOON / CONJUNCTION
-    -------------------------------------------------------- */
 
     const previousNewMoon =
       Astronomy.SearchMoonPhase(
@@ -2137,10 +2090,6 @@ function calculateGeometry() {
     }
 
 
-    /* --------------------------------------------------------
-       SUNSET OF LOCAL CIVIL DATE
-    -------------------------------------------------------- */
-
     const sunsetEvent =
       Astronomy.SearchRiseSet(
         "Sun",
@@ -2157,14 +2106,6 @@ function calculateGeometry() {
         : null;
 
 
-    /* --------------------------------------------------------
-       MOONSET AFTER SUNSET
-    -------------------------------------------------------- */
-
-    let moonsetEvent =
-      null;
-
-
     let moonsetDate =
       null;
 
@@ -2173,7 +2114,7 @@ function calculateGeometry() {
       sunsetDate
     ) {
 
-      moonsetEvent =
+      const moonsetEvent =
         Astronomy.SearchRiseSet(
           "Moon",
           observer,
@@ -2189,10 +2130,6 @@ function calculateGeometry() {
           : null;
     }
 
-
-    /* --------------------------------------------------------
-       LAG TIME
-    -------------------------------------------------------- */
 
     let lagTime =
       null;
@@ -2210,6 +2147,13 @@ function calculateGeometry() {
         ) /
         60000;
     }
+
+
+    const offset =
+      Number(
+        el("timezone")
+          .value
+      );
 
 
     currentResult = {
@@ -2234,15 +2178,13 @@ function calculateGeometry() {
         observationTimeLabel(),
 
       timezoneOffset:
-        Number(
-          el("timezone")
-            .value
-        ),
+        offset,
 
       timezoneName:
         zoneNames[
-          el("timezone")
-            .value
+          String(
+            offset
+          )
         ],
 
       latitude,
@@ -2284,7 +2226,12 @@ function calculateGeometry() {
           ? conjunctionDate.toISOString()
           : null,
 
-      contrast
+      contrast:
+        isValidNumber(
+          contrast
+        )
+          ? contrast
+          : null
     };
 
 
@@ -2401,7 +2348,8 @@ function renderSummary(
       ? formatLocalDate(
           new Date(
             data.sunset
-          )
+          ),
+          data.timezoneOffset
         )
       : "—";
 
@@ -2411,7 +2359,8 @@ function renderSummary(
       ? formatLocalDate(
           new Date(
             data.moonset
-          )
+          ),
+          data.timezoneOffset
         )
       : "—";
 
@@ -2468,8 +2417,6 @@ function addObservation() {
   }
 
 
-  /* refresh optional contrast */
-
   const contrast =
     optionalNumber(
       "contrast"
@@ -2477,7 +2424,11 @@ function addObservation() {
 
 
   currentResult.contrast =
-    contrast;
+    isValidNumber(
+      contrast
+    )
+      ? contrast
+      : null;
 
 
   observations.push(
@@ -2553,7 +2504,16 @@ function loadSeries() {
     ) {
 
       observations =
-        data;
+        data.filter(
+          item =>
+            item &&
+            isValidNumber(
+              item.altitude
+            ) &&
+            isValidNumber(
+              item.elongation
+            )
+        );
     }
 
   } catch (
@@ -2563,6 +2523,9 @@ function loadSeries() {
     console.warn(
       error
     );
+
+    observations =
+      [];
   }
 }
 
@@ -2596,13 +2559,28 @@ function clearSeries() {
 
   observations = [];
 
-  saveSeries();
+
+  try {
+
+    localStorage.removeItem(
+      STORAGE_KEY
+    );
+
+  } catch (
+    error
+  ) {
+
+    console.warn(
+      error
+    );
+  }
+
 
   renderSeries();
 
 
   el("status").textContent =
-    "Observation series cleared.";
+    "Observation series cleared completely.";
 }
 
 
@@ -2746,9 +2724,13 @@ function renderSeries() {
           item.illumination
         ),
 
-        fmt(
+        isValidNumber(
           item.contrast
         )
+          ? fmt(
+              item.contrast
+            )
+          : "—"
       ];
 
 
@@ -2826,10 +2808,8 @@ function updateChartVisibility() {
   const hasContrast =
     observations.some(
       item =>
-        Number.isFinite(
-          Number(
-            item.contrast
-          )
+        isValidNumber(
+          item.contrast
         )
     );
 
@@ -3038,7 +3018,7 @@ function marker(
   x,
   y,
   colour,
-  radius = 4.5
+  radius = 4.7
 ) {
 
   g.beginPath();
@@ -3079,16 +3059,17 @@ function marker(
 
 function niceAxis(
   values,
-  includeZero = false
+  includeZero = false,
+  singleSpan = null
 ) {
 
   let finite =
     values
+      .filter(
+        isValidNumber
+      )
       .map(
         Number
-      )
-      .filter(
-        Number.isFinite
       );
 
 
@@ -3129,12 +3110,25 @@ function niceAxis(
     low === high
   ) {
 
-    const expand =
-      Math.max(
-        Math.abs(low) *
-        .2,
-        .5
-      );
+    let expand;
+
+
+    if (
+      singleSpan !== null
+    ) {
+
+      expand =
+        singleSpan;
+
+    } else {
+
+      expand =
+        Math.max(
+          Math.abs(low) *
+          .12,
+          .5
+        );
+    }
 
 
     low -=
@@ -3151,7 +3145,7 @@ function niceAxis(
       high -
       low
     ) *
-    .12;
+    .10;
 
 
   low -=
@@ -3607,21 +3601,39 @@ function drawGeometryPlot() {
     );
 
 
+  const altitudeValues =
+    observations.map(
+      item =>
+        item.altitude
+    );
+
+
+  const elongationValues =
+    observations.map(
+      item =>
+        item.elongation
+    );
+
+
   const xAxis =
     niceAxis(
-      observations.map(
-        item =>
-          item.altitude
-      )
+      altitudeValues,
+      false,
+      observations.length ===
+      1
+        ? 0.5
+        : null
     );
 
 
   const yAxis =
     niceAxis(
-      observations.map(
-        item =>
-          item.elongation
-      )
+      elongationValues,
+      false,
+      observations.length ===
+      1
+        ? 1
+        : null
     );
 
 
@@ -3650,8 +3662,8 @@ function drawGeometryPlot() {
 
 
   if (
-    ordered.length >
-    1
+    ordered.length >=
+    2
   ) {
 
     g.beginPath();
@@ -3746,17 +3758,13 @@ function drawContrastPlot() {
   const usable =
     observations.filter(
       item =>
-        Number.isFinite(
-          Number(
-            item[
-              selected
-            ]
-          )
+        isValidNumber(
+          item[
+            selected
+          ]
         ) &&
-        Number.isFinite(
-          Number(
-            item.contrast
-          )
+        isValidNumber(
+          item.contrast
         )
     );
 
@@ -3783,7 +3791,12 @@ function drawContrastPlot() {
           item[
             selected
           ]
-      )
+      ),
+      false,
+      usable.length ===
+      1
+        ? 0.5
+        : null
     );
 
 
@@ -3793,7 +3806,11 @@ function drawContrastPlot() {
         item =>
           item.contrast
       ),
-      true
+      true,
+      usable.length ===
+      1
+        ? 0.25
+        : null
     );
 
 
@@ -3826,8 +3843,8 @@ function drawContrastPlot() {
 
 
   if (
-    ordered.length >
-    1
+    ordered.length >=
+    2
   ) {
 
     g.beginPath();
@@ -4115,7 +4132,11 @@ function exportCSV() {
 
         item.conjunction,
 
-        item.contrast
+        isValidNumber(
+          item.contrast
+        )
+          ? item.contrast
+          : ""
       ]);
     }
   );
