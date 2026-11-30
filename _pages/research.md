@@ -587,6 +587,86 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
 }
 
 
+/* =========================================================
+   BUILT-IN RESEARCH TOOL VISUAL
+========================================================= */
+
+.software-tool-visual {
+  display: flex;
+  min-height: 230px;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem;
+
+  background:
+    radial-gradient(
+      circle at 25% 20%,
+      rgba(0,184,217,0.22),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 78% 72%,
+      rgba(166,105,255,0.18),
+      transparent 36%
+    ),
+    linear-gradient(
+      145deg,
+      #132b35 0%,
+      #1c2634 55%,
+      #15212a 100%
+    );
+
+  color: #ffffff;
+  text-align: center;
+
+  transition:
+    transform 0.45s ease;
+}
+
+.software-card:hover .software-tool-visual {
+  transform: scale(1.055);
+}
+
+.software-tool-visual-inner {
+  width: 100%;
+  max-width: 340px;
+}
+
+.software-tool-kicker {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: #67e7f6;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.software-tool-title {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.software-tool-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.software-tool-metrics span {
+  padding: 0.34rem 0.48rem;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+
 /* SOFTWARE IMAGE — SAME STYLE AS THEME */
 
 .software-image-link {
@@ -790,11 +870,16 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
     height: 210px;
   }
 
+  .software-tool-visual {
+    min-height: 210px;
+  }
+
   .software-card:hover {
     transform: none;
   }
 
-  .software-card:hover img {
+  .software-card:hover img,
+  .software-card:hover .software-tool-visual {
     transform: none;
   }
 
@@ -816,6 +901,15 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
 
   .software-card img {
     height: 190px;
+  }
+
+  .software-tool-visual {
+    min-height: 190px;
+    padding: 1.2rem;
+  }
+
+  .software-tool-title {
+    font-size: 1rem;
   }
 
   .software-badge {
@@ -1169,12 +1263,13 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
         </span>
 
         <span class="loop-node-meta">
-          IRIS · Weber contrast
+          IRIS · Hilal–Twilight tool · Weber contrast
         </span>
 
         <p class="loop-node-description">
-          Measurement of crescent intensity,
-          twilight brightness, and Weber contrast.
+          Measurement of crescent intensity, twilight brightness,
+          paired-aperture variation, and Weber contrast using IRIS
+          and the Hilal–Twilight Contrast Analysis tool.
         </p>
 
       </div>
@@ -1232,7 +1327,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
 
 
 <!-- =====================================================
-     SOFTWARE
+     SOFTWARE / RESEARCH TOOLS
 ===================================================== -->
 
 <section class="research-section-block">
@@ -1242,12 +1337,14 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
   </div>
 
   <h2 class="research-section-title">
-    Astronomical Software
+    Astronomical Software and Research Tools
   </h2>
 
   <p class="research-section-intro">
-    Digital image processing and photometric analysis form
-    an important part of the observational research workflow.
+    Digital image processing, astronomical photometry, and quantitative
+    contrast analysis form an important part of the observational research
+    workflow, from image calibration to the measurement of hilal and
+    twilight-background intensity.
   </p>
 
 
@@ -1338,6 +1435,77 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
           pixel intensity measurement,
           and quantitative comparison between crescent brightness
           and twilight background.
+        </p>
+
+      </div>
+
+    </article>
+
+
+    <!-- RESEARCH TOOL 03 — HILAL–TWILIGHT CONTRAST ANALYSIS -->
+
+    <article class="software-card">
+
+      <a
+        href="/kontras-hilal/"
+        class="software-image-link"
+        aria-label="Open Hilal–Twilight Contrast Analysis"
+      >
+
+        <span class="software-badge">
+          RESEARCH TOOL 03
+        </span>
+
+        <div class="software-tool-visual">
+
+          <div class="software-tool-visual-inner">
+
+            <span class="software-tool-kicker">
+              Browser-Based Photometry
+            </span>
+
+            <span class="software-tool-title">
+              Hilal–Twilight Contrast Analysis
+            </span>
+
+            <div class="software-tool-metrics">
+
+              <span>
+                JPG / PNG / FITS
+              </span>
+
+              <span>
+                Aperture Photometry
+              </span>
+
+              <span>
+                Weber Contrast
+              </span>
+
+              <span>
+                Mean ± SD
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </a>
+
+      <div class="software-content">
+
+        <h3>
+          <a href="/kontras-hilal/">
+            Hilal–Twilight Contrast Analysis
+          </a>
+        </h3>
+
+        <p>
+          A browser-based research tool for aperture photometry and quantitative
+          analysis of hilal intensity, twilight background intensity, Weber contrast,
+          paired-aperture variation, and contrast changes with lunar crescent altitude.
         </p>
 
       </div>
