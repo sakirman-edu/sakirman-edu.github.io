@@ -2,72 +2,82 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Analisis Kontras Hilal–Syafaq</title>
   <style>
     * { box-sizing: border-box }
     body {
-      margin: 0; background: #f3f6f7; color: #182d37;
+      margin: 0;
+      background: #f2f6f6;
+      color: #193540;
       font: 16px/1.55 system-ui, sans-serif;
     }
-    main { max-width: 1080px; margin: auto; padding: 28px 16px 55px }
-    header { margin: 16px 0 24px }
-    h1 { margin: 0; font-size: clamp(27px, 4vw, 42px); line-height: 1.18 }
-    h2 { margin: 0 0 12px; font-size: 20px }
-    p { margin: 9px 0 }
+    main { max-width: 1060px; margin: auto; padding: 24px 16px }
+    h1 { font-size: clamp(26px, 4vw, 40px); margin: 0 }
+    h2 { font-size: 20px; margin: 0 0 12px }
     section {
-      background: white; border: 1px solid #d7e1e4; border-radius: 12px;
-      padding: 20px; margin-bottom: 16px;
+      background: white;
+      border: 1px solid #d2dfe1;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 16px 0;
     }
-    .controls { display: flex; gap: 14px; flex-wrap: wrap; align-items: end }
-    label { display: grid; gap: 4px; font-weight: 600 }
+    .controls { display: flex; align-items: end; flex-wrap: wrap; gap: 12px }
+    label { display: grid; gap: 4px }
     input, select, button {
-      max-width: 100%; padding: 8px 10px; font: inherit;
-      border-radius: 6px; border: 1px solid #9aabb0;
+      font: inherit;
+      border: 1px solid #9cabad;
+      border-radius: 6px;
+      padding: 7px;
+      max-width: 100%;
     }
-    input[type=number] { width: 95px }
-    button { background: #125b61; color: white; cursor: pointer }
-    button:disabled { opacity: .48; cursor: default }
-    .viewer {
-      background: #142128; overflow: auto; max-height: 70vh;
-      border-radius: 7px; margin: 12px 0;
-    }
+    button { background: #125d63; color: white; cursor: pointer }
+    button:disabled { opacity: .45 }
+    input[type=number] { width: 90px }
+    #viewer { max-height: 68vh; overflow: auto; background: #15222a }
     canvas { display: block; cursor: crosshair; image-rendering: pixelated }
-    canvas[hidden] { display: none }
-    .table-wrap { overflow-x: auto }
-    table { width: 100%; border-collapse: collapse; min-width: 410px }
-    th, td { padding: 7px 9px; border-bottom: 1px solid #dde5e7; text-align: right }
+    [hidden] { display: none !important }
+    .scroll { overflow-x: auto }
+    table { width: 100%; border-collapse: collapse }
+    th, td {
+      padding: 6px 10px;
+      text-align: right;
+      border-bottom: 1px solid #dee5e6;
+    }
     th:first-child, td:first-child { text-align: left }
-    #result { font-weight: 700; color: #125b61 }
-    #status { font-weight: 600 }
-    small { color: #465e68 }
+    #result { color: #125d63; font-weight: 700 }
   </style>
 </head>
 <body>
 <main>
-  <header>
-    <h1>Analisis Kontras Hilal–Syafaq</h1>
-    <p>Fotometri apertur pada citra FITS monokrom 16-bit.</p>
-  </header>
+  <h1>Analisis Kontras Hilal–Syafaq</h1>
+  <p>Fotometri apertur pada PNG 8-bit dan FITS monokrom 16-bit.</p>
 
   <section>
     <h2>Citra observasi</h2>
     <div class="controls">
-      <label>Berkas FITS
-        <input id="file" type="file" accept=".fit,.fits,.fts">
+      <label>Berkas PNG atau FITS
+        <input id="file" type="file" accept=".png,image/png,.fit,.fits,.fts">
       </label>
       <label>Waktu observasi dan zona waktu
         <input id="time" placeholder="Contoh: 2026-06-16 18:25 WIB">
       </label>
+      <label id="channelBox" hidden>Kanal PNG
+        <select id="channel">
+          <option value="1">Hijau</option>
+          <option value="0">Merah</option>
+          <option value="2">Biru</option>
+        </select>
+      </label>
     </div>
-    <p><small>Berkas diproses di perangkat Anda. Waktu dari header DATE-OBS dapat diperiksa dan disunting sebelum ekspor.</small></p>
+    <p id="info">Pilih citra dari perangkat Anda.</p>
   </section>
 
   <section>
     <h2>Pengukuran apertur</h2>
     <div class="controls">
       <label>Ukuran (piksel)
-        <input id="size" type="number" value="8" min="1" max="500" step="1">
+        <input id="size" type="number" min="1" max="500" value="8">
       </label>
       <label>Definisi ukuran
         <select id="kind">
@@ -86,178 +96,184 @@
       </label>
       <button id="undo" disabled>Batalkan titik terakhir</button>
     </div>
-    <p id="status" role="status">Pilih berkas FITS untuk memulai.</p>
-    <div class="viewer" id="viewer">
-      <canvas id="canvas" hidden></canvas>
-    </div>
-    <small>Urutan klik: H1, H2, H3 pada sabit, lalu S1, S2, S3 pada latar syafaq di dekat sabit. Perbesaran hanya memengaruhi tampilan.</small>
+    <p id="status" role="status"></p>
+    <div id="viewer"><canvas id="canvas" hidden></canvas></div>
+    <small>
+      Pilih H1–H3 pada sabit, lalu S1–S3 pada latar terdekat.
+      Tampilan abu-abu mengikuti kanal pengukuran. Perbesaran dan
+      peregangan tampilan hanya membantu penempatan titik.
+    </small>
   </section>
 
   <section>
     <h2>Hasil pengukuran</h2>
-    <div class="table-wrap">
+    <div class="scroll">
       <table>
         <thead>
-          <tr><th>Sampel</th><th>X FITS</th><th>Y FITS</th><th>Piksel</th><th>Rerata intensitas</th></tr>
+          <tr>
+            <th>Sampel</th><th>X</th><th>Y</th>
+            <th>Piksel</th><th>Rerata intensitas</th>
+          </tr>
         </thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
-    <p id="result" aria-live="polite">Menunggu enam sampel.</p>
+    <p id="result"></p>
     <button id="csv" disabled>Unduh CSV</button>
-    <p><small>Koordinat FITS dimulai dari (1, 1) di kiri bawah. Setiap piksel yang pusatnya berada di dalam atau tepat pada batas lingkaran diberi bobot yang sama.</small></p>
+    <p><small>
+      Koordinat dimulai dari (1, 1) di kiri bawah untuk kedua format.
+      Pusat piksel di dalam atau pada batas lingkaran mendapat bobot sama.
+    </small></p>
   </section>
 </main>
 
 <script>
 "use strict";
 
-const el = id => document.getElementById(id);
-const canvas = el("canvas");
-const ctx = canvas.getContext("2d");
+const $ = id => document.getElementById(id);
 const labels = ["H1", "H2", "H3", "S1", "S2", "S3"];
-const fmt = value => value.toLocaleString("id-ID", {
-  maximumFractionDigits: 3
-});
+const fmt = n => n.toLocaleString("id-ID", { maximumFractionDigits: 3 });
+const canvas = $("canvas");
+const ctx = canvas.getContext("2d");
 
 let frame = null;
 let points = [];
-let loadVersion = 0;
+let generation = 0;
 
-function readFits(buffer) {
+function fits(buffer) {
   const bytes = new Uint8Array(buffer);
-  const decoder = new TextDecoder("ascii");
   const header = {};
-  let offset = 0;
-  let ended = false;
+  const decoder = new TextDecoder("ascii");
+  let end = 0;
 
-  while (offset + 80 <= bytes.length) {
-    const card = decoder.decode(bytes.subarray(offset, offset + 80));
-    offset += 80;
+  for (let i = 0; i + 80 <= bytes.length; i += 80) {
+    const card = decoder.decode(bytes.subarray(i, i + 80));
     const key = card.slice(0, 8).trim();
     if (key === "END") {
-      ended = true;
+      end = i + 80;
       break;
     }
     if (card[8] === "=") {
       const field = card.slice(10).trim();
-      const quoted = field.match(/^'([^']*)'/);
-      header[key] = quoted ? quoted[1].trim() : field.split("/")[0].trim();
+      header[key] = field.match(/^'([^']*)'/)?.[1]?.trim()
+        ?? field.split("/")[0].trim();
     }
   }
 
-  if (!ended || header.SIMPLE !== "T" ||
-      Number(header.BITPIX) !== 16 || Number(header.NAXIS) !== 2) {
-    throw Error("Gunakan FITS monokrom 2D dengan BITPIX = 16 pada HDU primer.");
+  if (!end || header.SIMPLE !== "T" ||
+      +header.NAXIS !== 2 || +header.BITPIX !== 16) {
+    throw Error("Pilih PNG 8-bit atau FITS primer monokrom 2D dengan BITPIX = 16.");
   }
 
-  const width = Number(header.NAXIS1);
-  const height = Number(header.NAXIS2);
-  const start = Math.ceil(offset / 2880) * 2880;
-  const count = width * height;
-  if (!Number.isSafeInteger(width) || !Number.isSafeInteger(height) ||
-      width < 1 || height < 1 || !Number.isSafeInteger(count) ||
-      start + 2 * count > bytes.length) {
-    throw Error("Dimensi atau panjang data FITS tidak sesuai.");
+  const w = Number(header.NAXIS1);
+  const h = Number(header.NAXIS2);
+  const offset = Math.ceil(end / 2880) * 2880;
+
+  if (!Number.isSafeInteger(w) || !Number.isSafeInteger(h) ||
+      w < 1 || h < 1 || offset + 2 * w * h > buffer.byteLength) {
+    throw Error("Dimensi atau data FITS tidak lengkap.");
   }
 
-  const numberFromHeader = (key, fallback) =>
-    Number(String(header[key] ?? fallback).replace(/[Dd]/, "E"));
-  const scale = numberFromHeader("BSCALE", 1);
-  const zero = numberFromHeader("BZERO", 0);
-  const blank = numberFromHeader("BLANK", NaN);
+  const num = (key, fallback) =>
+    Number(String(header[key] ?? fallback).replace(/[dD]/, "E"));
+  const scale = num("BSCALE", 1);
+  const zero = num("BZERO", 0);
+  const blank = num("BLANK", NaN);
+
   if (!Number.isFinite(scale) || !Number.isFinite(zero)) {
-    throw Error("Nilai BSCALE atau BZERO tidak valid.");
+    throw Error("Skala FITS tidak valid.");
   }
 
-  const data = new DataView(buffer, start, count * 2);
+  const data = new DataView(buffer, offset);
   function pixel(x, y) {
-    const index = (height - 1 - y) * width + x;
-    const raw = data.getInt16(index * 2, false);
+    const raw = data.getInt16(((h - 1 - y) * w + x) * 2, false);
     return raw === blank ? NaN : raw * scale + zero;
   }
 
-  // Persentil berikut hanya untuk menampilkan citra di layar.
-  const sample = [];
-  const stride = Math.max(1, Math.floor(count / 50000));
-  for (let i = 0; i < count; i += stride) {
-    const value = pixel(i % width, Math.floor(i / width));
-    if (Number.isFinite(value)) sample.push(value);
-  }
-  if (!sample.length) throw Error("Sampel tampilan tidak memuat piksel valid.");
-  sample.sort((a, b) => a - b);
-  let low = sample[Math.floor((sample.length - 1) * 0.01)];
-  let high = sample[Math.floor((sample.length - 1) * 0.99)];
-  if (high <= low) {
-    low = sample[0];
-    high = sample[sample.length - 1];
+  return { w, h, pixel, format: "FITS", time: header["DATE-OBS"] || "" };
+}
+
+async function png(file, bytes) {
+  if (bytes[24] !== 8) {
+    throw Error("Gunakan PNG 8-bit per kanal untuk pengukuran ini.");
   }
 
+  const bitmap = await createImageBitmap(file, {
+    colorSpaceConversion: "none",
+    premultiplyAlpha: "none",
+    imageOrientation: "none"
+  });
+
+  const source = document.createElement("canvas");
+  const w = source.width = bitmap.width;
+  const h = source.height = bitmap.height;
+  const context = source.getContext("2d");
+  context.drawImage(bitmap, 0, 0);
+  bitmap.close();
+
+  const data = context.getImageData(0, 0, w, h).data;
+
+  function pixel(x, y) {
+    const i = 4 * (y * w + x);
+    return data[i + 3] === 255 ? data[i + Number($("channel").value)] : NaN;
+  }
+
+  return { w, h, pixel, format: "PNG", time: "" };
+}
+
+function makePreview() {
+  const { w, h, pixel } = frame;
+  const sample = [];
+  const stride = Math.max(1, Math.floor(w * h / 50000));
+
+  for (let i = 0; i < w * h; i += stride) {
+    const value = pixel(i % w, Math.floor(i / w));
+    if (Number.isFinite(value)) sample.push(value);
+  }
+
+  sample.sort((a, b) => a - b);
+  const low = sample[Math.floor(sample.length * 0.01)] ?? 0;
+  const high = sample[Math.floor(sample.length * 0.99)] ?? 255;
+
   const base = document.createElement("canvas");
-  base.width = width;
-  base.height = height;
-  const baseCtx = base.getContext("2d");
-  const image = baseCtx.createImageData(width, height);
-  for (let y = 0; y < height; y++) {
-    for (let x = 0; x < width; x++) {
-      const i = (y * width + x) * 4;
+  base.width = w;
+  base.height = h;
+  const context = base.getContext("2d");
+  const image = context.createImageData(w, h);
+
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = 4 * (y * w + x);
       const grey = 255 * (pixel(x, y) - low) / (high - low || 1);
       image.data[i] = image.data[i + 1] = image.data[i + 2] = grey;
       image.data[i + 3] = 255;
     }
   }
-  baseCtx.putImageData(image, 0, 0);
-  return { width, height, pixel, base, header };
+
+  context.putImageData(image, 0, 0);
+  frame.base = base;
 }
 
 function radius() {
-  const size = el("size").valueAsNumber;
-  if (!el("kind").value || !el("size").validity.valid ||
-      !Number.isInteger(size)) return NaN;
-  return el("kind").value === "diameter" ? size / 2 : size;
-}
-
-function measure(x, y, r) {
-  const reach = Math.floor(r);
-  if (x - reach < 0 || y - reach < 0 ||
-      x + reach >= frame.width || y + reach >= frame.height) {
-    throw Error("Apertur melampaui tepi citra. Pilih titik lebih ke dalam.");
+  const size = $("size").valueAsNumber;
+  if (!$("kind").value || !Number.isInteger(size) || !$("size").validity.valid) {
+    return NaN;
   }
-  let sum = 0;
-  let n = 0;
-  for (let dy = -reach; dy <= reach; dy++) {
-    for (let dx = -reach; dx <= reach; dx++) {
-      if (dx * dx + dy * dy > r * r) continue;
-      const value = frame.pixel(x + dx, y + dy);
-      if (!Number.isFinite(value)) {
-        throw Error("Apertur memuat piksel tanpa data. Pilih lokasi lain.");
-      }
-      sum += value;
-      n++;
-    }
-  }
-  return { x, y, n, mean: sum / n };
-}
-
-function summary() {
-  if (points.length !== 6) return null;
-  const average = group => group.reduce((s, p) => s + p.mean, 0) / group.length;
-  const hilal = average(points.slice(0, 3));
-  const syafaq = average(points.slice(3));
-  const contrast = syafaq > 0 ? 100 * (hilal - syafaq) / syafaq : null;
-  return { hilal, syafaq, contrast };
+  return $("kind").value === "radius" ? size : size / 2;
 }
 
 function draw() {
   if (!frame) return;
-  const zoom = el("zoom").value;
+
+  const zoom = $("zoom").value;
   const width = zoom === "fit"
-    ? Math.min(frame.width, el("viewer").clientWidth)
-    : frame.width * Number(zoom);
+    ? Math.min(frame.w, $("viewer").clientWidth)
+    : frame.w * Number(zoom);
+
   canvas.style.width = width + "px";
-  canvas.style.height = "auto";
   ctx.drawImage(frame.base, 0, 0);
-  const unit = frame.width / Math.max(1, width);
+  const unit = frame.w / Math.max(1, width);
+
   points.forEach((p, i) => {
     ctx.strokeStyle = ctx.fillStyle = i < 3 ? "#ffe169" : "#54ddff";
     ctx.lineWidth = 1.5 * unit;
@@ -269,110 +285,190 @@ function draw() {
   });
 }
 
-function render() {
+function measure(x, y) {
+  const r = radius();
+  const reach = Math.floor(r);
+
+  if (x - reach < 0 || y - reach < 0 ||
+      x + reach >= frame.w || y + reach >= frame.h) {
+    throw Error("Apertur melewati tepi citra.");
+  }
+
+  let sum = 0;
+  let n = 0;
+  for (let dy = -reach; dy <= reach; dy++) {
+    for (let dx = -reach; dx <= reach; dx++) {
+      if (dx * dx + dy * dy > r * r) continue;
+      const value = frame.pixel(x + dx, y + dy);
+      if (!Number.isFinite(value)) {
+        throw Error("Apertur mengenai piksel transparan atau tanpa data.");
+      }
+      sum += value;
+      n++;
+    }
+  }
+
+  return { x, y, n, mean: sum / n };
+}
+
+function totals() {
+  const average = group => group.reduce((sum, p) => sum + p.mean, 0) / group.length;
+  const H = average(points.slice(0, 3));
+  const S = average(points.slice(3));
+  return { H, S, C: S > 0 ? 100 * (H - S) / S : null };
+}
+
+function refresh() {
   draw();
-  el("undo").disabled = points.length === 0;
-  el("rows").replaceChildren();
+  $("rows").replaceChildren();
+
   points.forEach((p, i) => {
-    const row = el("rows").insertRow();
-    for (const value of [labels[i], p.x + 1, frame.height - p.y, p.n, fmt(p.mean)]) {
+    const row = $("rows").insertRow();
+    for (const value of [labels[i], p.x + 1, frame.h - p.y, p.n, fmt(p.mean)]) {
       row.insertCell().textContent = value;
     }
   });
-  const s = summary();
-  el("csv").disabled = !s;
-  el("result").textContent = s
-    ? `Rerata hilal ${fmt(s.hilal)} · Rerata syafaq ${fmt(s.syafaq)} · ` +
-      (s.contrast === null ? "Kontras tidak dihitung karena latar ≤ 0."
-                           : `Kontras Weber ${fmt(s.contrast)}%`)
-    : "Menunggu enam sampel.";
-  if (!frame) return;
-  if (!Number.isFinite(radius())) {
-    el("status").textContent = "Tentukan ukuran apertur dan pilih radius atau diameter.";
-  } else if (points.length < 6) {
-    const target = points.length < 3 ? "sabit hilal" : "latar syafaq";
-    el("status").textContent = `Klik ${labels[points.length]} pada ${target}.`;
-  } else {
-    el("status").textContent = "Enam sampel telah diukur. Hasil tersedia di bawah citra.";
+
+  $("undo").disabled = points.length === 0;
+  $("csv").disabled = points.length !== 6;
+  $("result").textContent = "Menunggu enam sampel.";
+
+  let status = "Pilih berkas untuk memulai.";
+  if (frame && points.length < 6) {
+    status = Number.isFinite(radius())
+      ? "Klik titik " + labels[points.length] + "."
+      : "Tentukan ukuran dan pilih radius atau diameter.";
   }
+  if (points.length === 6) {
+    status = "Enam sampel telah diukur.";
+    const { H, S, C } = totals();
+    $("result").textContent =
+      "Rerata hilal " + fmt(H) + " · Rerata syafaq " + fmt(S) + " · " +
+      (C === null
+        ? "Kontras tidak dihitung karena rerata latar ≤ 0."
+        : "Kontras Weber " + fmt(C) + "%");
+  }
+  $("status").textContent = status;
 }
 
-el("file").onchange = async () => {
-  const version = ++loadVersion;
-  const file = el("file").files[0];
+$("file").onchange = async () => {
+  const id = ++generation;
+  const file = $("file").files[0];
+
   frame = null;
   points = [];
   canvas.hidden = true;
-  el("time").value = "";
-  render();
-  el("status").textContent = file ? "Membaca citra…" : "Pilih berkas FITS.";
+  $("time").value = "";
+  $("channelBox").hidden = true;
+  $("info").textContent = "Pilih citra dari perangkat Anda.";
+  refresh();
   if (!file) return;
+
+  $("status").textContent = "Membaca citra…";
   try {
     const buffer = await file.arrayBuffer();
-    if (version !== loadVersion) return;
-    const next = readFits(buffer);
-    next.name = file.name;
+    const bytes = new Uint8Array(buffer);
+    const isPng = [137, 80, 78, 71, 13, 10, 26, 10]
+      .every((value, i) => bytes[i] === value);
+    const next = isPng ? await png(file, bytes) : fits(buffer);
+    if (id !== generation) return;
+
     frame = next;
-    canvas.width = frame.width;
-    canvas.height = frame.height;
+    frame.name = file.name;
+    $("channel").value = "1";
+    $("channelBox").hidden = !isPng;
+    $("time").value = frame.time;
+
+    makePreview();
+    canvas.width = frame.w;
+    canvas.height = frame.h;
     canvas.hidden = false;
-    el("time").value = frame.header["DATE-OBS"] || "";
-    render();
+
+    $("info").textContent =
+      frame.format + " · " + frame.w + " × " + frame.h + " piksel. " +
+      (isPng
+        ? "Intensitas digital PNG pada kanal terpilih (0–255). Isi waktu observasi sesuai catatan."
+        : "Intensitas FITS sesudah BSCALE dan BZERO. Periksa waktu observasi.");
+
+    refresh();
   } catch (error) {
+    if (id !== generation) return;
     frame = null;
+    points = [];
     canvas.hidden = true;
-    el("status").textContent = "Citra gagal dibuka. " + error.message;
+    $("channelBox").hidden = true;
+    refresh();
+    $("status").textContent = "Gagal membuka berkas. " + error.message;
   }
 };
 
 canvas.onclick = event => {
-  const r = radius();
-  if (!frame || !Number.isFinite(r) || points.length >= 6) return;
+  if (!frame || points.length >= 6 || !Number.isFinite(radius())) return;
   const box = canvas.getBoundingClientRect();
-  const x = Math.floor((event.clientX - box.left) * frame.width / box.width);
-  const y = Math.floor((event.clientY - box.top) * frame.height / box.height);
+  const x = Math.floor((event.clientX - box.left) * frame.w / box.width);
+  const y = Math.floor((event.clientY - box.top) * frame.h / box.height);
+
   try {
-    points.push(measure(x, y, r));
-    render();
+    points.push(measure(x, y));
+    refresh();
   } catch (error) {
-    el("status").textContent = error.message + " Ulangi titik " + labels[points.length] + ".";
+    $("status").textContent = error.message + " Ulangi " + labels[points.length] + ".";
   }
 };
 
-function resetApertures() {
+$("size").oninput = $("kind").onchange = () => {
   points = [];
-  render();
-}
-el("size").oninput = resetApertures;
-el("kind").onchange = resetApertures;
-el("zoom").onchange = draw;
-window.addEventListener("resize", draw);
-el("undo").onclick = () => { points.pop(); render(); };
+  refresh();
+};
 
-el("csv").onclick = () => {
-  const s = summary();
-  if (!s) return;
+$("channel").onchange = () => {
+  if (frame?.format !== "PNG") return;
+  makePreview();
+  points = points.map(p => measure(p.x, p.y));
+  refresh();
+};
+
+$("undo").onclick = () => {
+  points.pop();
+  refresh();
+};
+
+$("zoom").onchange = draw;
+window.addEventListener("resize", draw);
+
+$("csv").onclick = () => {
+  const { H, S, C } = totals();
+  const channel = frame.format === "PNG"
+    ? $("channel").selectedOptions[0].text
+    : "Monokrom";
+
   const records = [[
-    "berkas", "waktu_observasi", "sampel", "x_fits", "y_fits",
+    "berkas", "waktu_observasi", "sampel", "x_kiri_bawah", "y_kiri_bawah",
     "definisi_ukuran", "ukuran_px", "radius_px", "jumlah_piksel",
-    "intensitas_rerata", "rerata_hilal", "rerata_syafaq", "kontras_weber_persen"
+    "intensitas_rerata", "rerata_hilal", "rerata_syafaq",
+    "kontras_weber_persen", "format", "kanal"
   ]];
-  points.forEach((p, i) => records.push([
-    frame.name, el("time").value, labels[i], p.x + 1, frame.height - p.y,
-    el("kind").value, el("size").value, radius(), p.n, p.mean,
-    s.hilal, s.syafaq, s.contrast ?? ""
-  ]));
-  const quote = value => '"' + String(value).replace(/"/g, '""') + '"';
+
+  points.forEach((p, i) => {
+    records.push([
+      frame.name, $("time").value, labels[i], p.x + 1, frame.h - p.y,
+      $("kind").value, $("size").value, radius(), p.n, p.mean,
+      H, S, C ?? "", frame.format, channel
+    ]);
+  });
+
+  const quote = value => '"' + String(value).replaceAll('"', '""') + '"';
   const text = records.map(row => row.map(quote).join(",")).join("\r\n");
-  const url = URL.createObjectURL(new Blob(["\uFEFF", text], {
-    type: "text/csv;charset=utf-8"
-  }));
+  const blob = new Blob(["\uFEFF", text], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
   link.download = frame.name.replace(/\.[^.]+$/, "") + "-kontras.csv";
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };
+
+refresh();
 </script>
 </body>
 </html>
