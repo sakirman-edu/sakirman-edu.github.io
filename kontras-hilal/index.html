@@ -780,5 +780,331 @@ el("seriesPng").onclick = () => {
 
 refresh();
 </script>
+ <script>
+(() => {
+  "use strict";
+
+  // Menggunakan data pengukuran, tabel seri, dan tombol unduh
+  // dari versi aplikasi yang memiliki pairPlot dan seriesPlot.
+  const oldDrawSeries = drawSeries;
+  const colours = ["#145a78", "#ad521e", "#43653b", "#704879"];
+  const dashes = [[], [7, 4], [2, 4], [9, 3, 2, 3]];
+  const ink = "#182c34";
+  const muted = "#455d66";
+  const W = 800, H = 480;
+  const area = { left: 100, right: 760, top: 117, bottom: 355 };
+
+  function number(value, decimals) {
+    return value.toLocaleString("id-ID", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+      useGrouping: false
+    });
+  }
+
+  function niceAxis(values, minStep, singleSpan) {
+    let low = Infinity, high = -Infinity;
+    for (const v of values) {
+      low = Math.min(low, v);
+      high = Math.max(high, v);
+    }
+
+    if (low === high) {
+      low -= singleSpan;
+      high += singleSpan;
+    } else {
+      const padding = (high - low) * 0.07;
+      low -= padding;
+      high += padding;
+    }
+
+    const desired = Math.max(minStep, (high - low) / 5);
+    const power = 10 ** Math.floor(Math.log10(desired));
+    const factor = [1, 2, 2.5, 5, 10].find(v => v * power >= desired) || 10;
+    const step = factor * power;
+    const first = Math.floor(low / step);
+    const last = Math.ceil(high / step);
+    const ticks = [];
+
+    for (let i = first; i <= last; i++) {
+      ticks.push(Number((i * step).toPrecision(12)));
+    }
+
+    let decimals = 0;
+    while (decimals < 10 &&
+           Math.abs(step * 10 ** decimals -
+             Math.round(step * 10 ** decimals)) > 1e-8) {
+      decimals++;
+    }
+
+    return { low: first * step, high: last * step, ticks, decimals };
+  }
+
+  function startChart(id, title, subtitle, metadata) {
+    const canvas = el(id);
+    if (canvas.width !== 2400 || canvas.height !== 1440) {
+      canvas.width = 2400;
+      canvas.height = 1440;
+    }
+
+    const g = canvas.getContext("2d");
+    g.setTransform(3, 0, 0, 3, 0, 0);
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, W, H);
+    g.textAlign = "left";
+    g.textBaseline = "alphabetic";
+    g.setLineDash([]);
+    g.fillStyle = ink;
+    g.font = "bold 22px Georgia, serif";
+    g.fillText(title, 24, 34, 750);
+    g.font = "14px Arial, sans-serif";
+    g.fillStyle = muted;
+    g.fillText(subtitle, 24, 59, 750);
+    g.fillText(metadata, 24, 81, 750);
+    return g;
+  }
+
+  function line(g, x1, y1, x2, y2, colour, width, dash = []) {
+    g.beginPath();
+    g.strokeStyle = colour;
+    g.lineWidth = width;
+    g.setLineDash(dash);
+    g.moveTo(x1, y1);
+    g.lineTo(x2, y2);
+    g.stroke();
+    g.setLineDash([]);
+  }
+
+  function marker(g, x, y, colour, style) {
+    g.save();
+    g.translate(x, y);
+    g.strokeStyle = colour;
+    g.fillStyle = style % 2 === 0 ? colour : "#ffffff";
+    g.lineWidth = 2;
+    g.beginPath();
+
+    switch (style % 4) {
+      case 0:
+        g.arc(0, 0, 4.6, 0, Math.PI * 2);
+        break;
+      case 1:
+        g.rect(-4.4, -4.4, 8.8, 8.8);
+        break;
+      case 2:
+        g.moveTo(0, -5.5);
+        g.lineTo(5.2, 4.5);
+        g.lineTo(-5.2, 4.5);
+        g.closePath();
+        break;
+      case 3:
+        g.moveTo(0, -5.5);
+        g.lineTo(5.5, 0);
+        g.lineTo(0, 5.5);
+        g.lineTo(-5.5, 0);
+        g.closePath();
+        break;
+    }
+
+    g.fill();
+    g.stroke();
+    g.restore();
+  }
+
+  function axes(g, yAxis, xTicks, xTitle, yTitle) {
+    const a = area;
+    const y = v => a.bottom -
+      (v - yAxis.low) / (yAxis.high - yAxis.low) * (a.bottom - a.top);
+
+    g.font = "13px Arial, sans-serif";
+    for (const v of yAxis.ticks) {
+      const py = y(v);
+      line(g, a.left, py, a.right, py,
+        v === 0 ? "#92a4ab" : "#dce4e6", v === 0 ? 1.15 : 0.8);
+      g.fillStyle = ink;
+      g.textAlign = "right";
+      g.fillText(number(v, yAxis.decimals), a.left - 9, py + 4, 60);
+    }
+
+    line(g, a.left, a.top, a.left, a.bottom, ink, 1.2);
+    line(g, a.left, a.bottom, a.right, a.bottom, ink, 1.2);
+
+    for (const t of xTicks) {
+      line(g, t.x, a.bottom, t.x, a.bottom + 4, ink, 1);
+      g.textAlign = "center";
+      g.fillStyle = ink;
+      g.fillText(t.label, t.x, a.bottom + 21);
+    }
+
+    g.font = "15px Arial, sans-serif";
+    g.textAlign = "center";
+    g.fillText(xTitle, (a.left + a.right) / 2, a.bottom + 47);
+
+    g.save();
+    g.translate(25, (a.top + a.bottom) / 2);
+    g.rotate(-Math.PI / 2);
+    g.fillText(yTitle, 0, 0, 275);
+    g.restore();
+    return y;
+  }
+
+  function dataLine(g, coordinates, colour, dash) {
+    if (coordinates.length < 2) return;
+    g.beginPath();
+    g.lineWidth = 2;
+    g.strokeStyle = colour;
+    g.setLineDash(dash);
+    coordinates.forEach((p, i) => {
+      if (i === 0) g.moveTo(p.x, p.y);
+      else g.lineTo(p.x, p.y);
+    });
+    g.stroke();
+    g.setLineDash([]);
+  }
+
+  function legend(g, x, y, label, colour, style) {
+    line(g, x, y, x + 37, y, colour, 2, dashes[style % 4]);
+    marker(g, x + 18, y, colour, style);
+    g.font = "14px Arial, sans-serif";
+    g.fillStyle = ink;
+    g.textAlign = "left";
+    g.fillText(label, x + 45, y + 5);
+  }
+
+  function footer(g, text) {
+    g.textAlign = "left";
+    g.fillStyle = muted;
+    g.font = "12px Arial, sans-serif";
+    g.fillText(text, 24, 466, 752);
+  }
+
+  // Grafik 1: dua garis untuk tiga pasangan apertur pada satu citra.
+  drawPairs = function () {
+    const complete = frame && points.length === 6;
+    el("pairPanel").hidden = !complete;
+    if (!complete) return;
+
+    const { C } = summary();
+    const time = el("time").value.trim();
+    const unit = frame.unit ? " (" + frame.unit + ")" : "";
+    const contrast = C === null ? "tidak dihitung" : number(C, 3) + "%";
+    const g = startChart(
+      "pairPlot",
+      "Intensitas hilal dan langit syafaq",
+      frame.name + (time ? "  ·  " + time : ""),
+      "Kanal " + channelName() + "  ·  Radius " + fmt(radius()) +
+        " px  ·  Kontras Weber gabungan " + contrast
+    );
+
+    const values = points.map(p => p.mean);
+    const spread = Math.max(...values) - Math.min(...values);
+    const minStep = spread > 3 ? 1 : 0.001;
+    const ay = niceAxis(values, minStep, 1);
+    const x = i => area.left + (i + 0.5) * (area.right - area.left) / 3;
+    const ticks = [0, 1, 2].map(i => ({ x: x(i), label: String(i + 1) }));
+
+    const y = axes(
+      g, ay, ticks,
+      "Nomor pasangan apertur pada citra",
+      "Rerata intensitas dalam apertur" + unit
+    );
+
+    const hilal = values.slice(0, 3).map((v, i) => ({ x: x(i), y: y(v) }));
+    const syafaq = values.slice(3).map((v, i) => ({ x: x(i), y: y(v) }));
+
+    dataLine(g, hilal, colours[1], []);
+    dataLine(g, syafaq, colours[0], dashes[1]);
+    for (const p of syafaq) marker(g, p.x, p.y, colours[0], 1);
+    for (const p of hilal) marker(g, p.x, p.y, colours[1], 0);
+
+    legend(g, 250, 430, "Hilal", colours[1], 0);
+    legend(g, 401, 430, "Langit syafaq", colours[0], 1);
+    footer(g, "Pasangan 1 = H1–S1, 2 = H2–S2, 3 = H3–S3. Garis menunjukkan urutan sampel pada satu citra.");
+  };
+
+  // Grafik 2: sumbu X numerik. Setiap titik mewakili satu citra.
+  // Tabel, penghapusan titik, dan ekspor CSV memakai fungsi aplikasi yang sudah ada.
+  drawSeries = function () {
+    oldDrawSeries();
+    const records = [...series.values()];
+    if (!records.length) return;
+
+    const groups = new Map();
+    records.forEach((r, i) => {
+      const key = JSON.stringify([r.format, r.channel, r.radius]);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push({ r, no: i + 1 });
+    });
+
+    const single = records.length === 1;
+    const first = records[0];
+    const common = groups.size === 1;
+    const description = common
+      ? first.format + "  ·  Kanal " + first.channel +
+        "  ·  Radius " + fmt(first.radius) + " px"
+      : groups.size + " kelompok format, kanal, dan radius; rincian pada tabel seri.";
+
+    const g = startChart(
+      "seriesPlot",
+      "Kontras hilal–syafaq terhadap ketinggian Bulan",
+      single
+        ? first.time + "  ·  Ketinggian " + fmt(first.alt) +
+          "°  ·  Kontras " + number(first.C, 3) + "%"
+        : records.length + " citra observasi  ·  Satu titik per citra",
+      description
+    );
+
+    const ax = niceAxis(records.map(r => r.alt), 0.001, 0.5);
+    const ay = niceAxis(records.map(r => r.C), 0.001, 0.5);
+    const x = v => area.left +
+      (v - ax.low) / (ax.high - ax.low) * (area.right - area.left);
+    const xt = ax.ticks.map(v => ({ x: x(v), label: number(v, ax.decimals) }));
+
+    const y = axes(
+      g, ay, xt,
+      "Ketinggian Bulan di atas ufuk (°)",
+      "Kontras Weber hilal–syafaq (%)"
+    );
+
+    let groupIndex = 0;
+    for (const group of groups.values()) {
+      const style = groupIndex % 4;
+      const colour = colours[style];
+      group.sort((a, b) => a.r.alt - b.r.alt || a.no - b.no);
+
+      const coordinates = group.map(item => ({
+        x: x(item.r.alt),
+        y: y(item.r.C),
+        no: item.no
+      }));
+      dataLine(g, coordinates, colour, dashes[style]);
+
+      for (const p of coordinates) {
+        marker(g, p.x, p.y, colour, style);
+        if (!single) {
+          g.fillStyle = ink;
+          g.font = "12px Arial, sans-serif";
+          g.textAlign = "left";
+          g.fillText(String(p.no), p.x + 7, p.y - 7);
+        }
+      }
+      groupIndex++;
+    }
+
+    g.textAlign = "center";
+    g.fillStyle = muted;
+    g.font = "13px Arial, sans-serif";
+    if (single) {
+      g.fillText("Satu citra terukur", 425, 431);
+      footer(g, "Tambahkan citra pada ketinggian lain untuk membandingkan kontras dalam satu sesi observasi.");
+    } else {
+      g.fillText("Nomor titik merujuk pada tabel seri observasi.", 425, 431);
+      footer(g, "Segmen menghubungkan pengamatan menurut ketinggian dalam kelompok yang sama. Gunakan satu sesi observasi per seri.");
+    }
+  };
+
+  drawPairs();
+  drawSeries();
+})();
+</script>
 </body>
 </html>
