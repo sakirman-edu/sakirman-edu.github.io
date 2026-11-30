@@ -1,0 +1,3237 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Hilal Visibility & Geometry Calculator</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f2f6f6;
+  --panel: #ffffff;
+  --text: #193540;
+  --muted: #526a73;
+  --border: #d3dfe1;
+  --border-soft: #e0e8e9;
+  --accent: #125d63;
+  --accent-soft: #e7f3f4;
+  --viewer: #15222a;
+  --danger: #8d3636;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font:
+    16px/1.55
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+main {
+  width: min(1150px, calc(100% - 28px));
+  margin: 0 auto;
+  padding: 28px 0 52px;
+}
+
+header {
+  margin-bottom: 18px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(27px, 4vw, 40px);
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+p {
+  margin: 9px 0 0;
+}
+
+small {
+  color: var(--muted);
+}
+
+section {
+  margin: 16px 0;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.form-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.field-wide {
+  grid-column: span 2;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+input,
+select,
+button {
+  min-height: 41px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #9faeb1;
+  border-radius: 7px;
+  font: inherit;
+}
+
+input,
+select {
+  background: #fff;
+  color: var(--text);
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid rgba(18,93,99,.18);
+  border-color: var(--accent);
+}
+
+button {
+  width: auto;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(.96);
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+.button-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.info-box {
+  margin-top: 15px;
+  padding: 11px 13px;
+  background: #f6f9f9;
+  border-left: 4px solid var(--accent);
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+  gap: 10px;
+}
+
+.summary-card {
+  padding: 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: #fafcfc;
+}
+
+.summary-label {
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.summary-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.summary-unit {
+  margin-left: 3px;
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px 9px;
+  border-bottom: 1px solid var(--border-soft);
+  white-space: nowrap;
+  text-align: right;
+  font-size: .84rem;
+}
+
+th {
+  color: var(--text);
+  font-weight: 700;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+.table-button {
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: .75rem;
+}
+
+
+/* =========================================================
+   CHART
+========================================================= */
+
+.chart-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.chart-toolbar .field {
+  min-width: 210px;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.chart-note {
+  margin-top: 6px;
+  text-align: center;
+  font-size: .78rem;
+  color: var(--muted);
+}
+
+
+/* =========================================================
+   METHOD BOX
+========================================================= */
+
+.method-box {
+  padding: 15px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: #fafcfc;
+}
+
+.method-equation {
+  margin: 12px 0 4px;
+  padding: 12px;
+  overflow-x: auto;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .form-grid,
+  .summary-grid {
+    grid-template-columns:
+      repeat(
+        2,
+        minmax(0, 1fr)
+      );
+  }
+
+}
+
+@media (max-width: 620px) {
+
+  main {
+    width: min(100% - 20px, 1150px);
+  }
+
+  section {
+    padding: 15px;
+  }
+
+  .form-grid,
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field-wide {
+    grid-column: span 1;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+
+  .chart-toolbar .field {
+    width: 100%;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<main>
+
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header>
+
+  <h1>
+    Hilal Visibility & Geometry Calculator
+  </h1>
+
+  <p>
+    A browser-based research tool for recording,
+    analysing, and visualising geometric parameters
+    relevant to lunar crescent visibility.
+  </p>
+
+</header>
+
+
+<!-- =========================================================
+     OBSERVATION DATA
+========================================================= -->
+
+<section>
+
+<h2>
+  Observation Data
+</h2>
+
+
+<div class="form-grid">
+
+
+  <div class="field field-wide">
+
+    <label for="location">
+      Observation Site
+    </label>
+
+    <input
+      id="location"
+      type="text"
+      placeholder="e.g. Timau Observatory, Indonesia"
+    >
+
+  </div>
+
+
+  <div class="field">
+
+    <label for="obsTime">
+      Observation Time
+    </label>
+
+    <input
+      id="obsTime"
+      type="datetime-local"
+      step="60"
+    >
+
+  </div>
+
+
+  <div class="field">
+
+    <label for="timezone">
+      Time Zone
+    </label>
+
+    <select id="timezone">
+
+      <option value="WIB">
+        WIB (UTC+7)
+      </option>
+
+      <option value="WITA" selected>
+        WITA (UTC+8)
+      </option>
+
+      <option value="WIT">
+        WIT (UTC+9)
+      </option>
+
+      <option value="UTC">
+        UTC
+      </option>
+
+    </select>
+
+  </div>
+
+
+  <div class="field">
+
+    <label for="altitude">
+      Lunar Altitude (°)
+    </label>
+
+    <input
+      id="altitude"
+      type="text"
+      inputmode="decimal"
+      placeholder="5.25"
+    >
+
+  </div>
+
+
+  <div class="field">
+
+    <label for="elongation">
+      Elongation (°)
+    </label>
+
+    <input
+      id="elongation"
+      type="text"
+      inputmode="decimal"
+      placeholder="8.10"
+    >
+
+  </div>
+
+
+  <div class="field">
+
+    <label for="moonAge">
+      Moon Age (hours)
+    </label>
+
+    <input
+      id="moonAge"
+      type="text"
+      inputmode="decimal"
+      placeholder="18.6"
+    >
+
+  </div>
+
+
+  <div class="field">
+
+    <label for="lagTime">
+      Lag Time (minutes)
+    </label>
+
+    <input
+      id="lagTime"
+      type="text"
+      inputmode="decimal"
+      placeholder="27"
+    >
+
+  </div>
+
+
+  <div class="field">
+
+    <label for="azimuthDiff">
+      Azimuth Difference (°)
+    </label>
+
+    <input
+      id="azimuthDiff"
+      type="text"
+      inputmode="decimal"
+      placeholder="4.8"
+    >
+
+  </div>
+
+
+  <div class="field">
+
+    <label for="solarDepression">
+      Solar Depression (°)
+    </label>
+
+    <input
+      id="solarDepression"
+      type="text"
+      inputmode="decimal"
+      placeholder="-6.2"
+    >
+
+  </div>
+
+
+  <div class="field">
+
+    <label for="illumination">
+      Illuminated Fraction (%)
+    </label>
+
+    <input
+      id="illumination"
+      type="text"
+      inputmode="decimal"
+      placeholder="0.51"
+    >
+
+  </div>
+
+
+  <div class="field">
+
+    <label for="contrast">
+      Weber Contrast (%) — Optional
+    </label>
+
+    <input
+      id="contrast"
+      type="text"
+      inputmode="decimal"
+      placeholder="-0.98"
+    >
+
+  </div>
+
+
+</div>
+
+
+<div class="info-box">
+
+  Enter geometric parameters from the ephemeris or observational
+  dataset used in the study. Weber contrast is optional and can be
+  imported manually from the Hilal–Twilight Contrast Analysis tool.
+
+</div>
+
+
+<div class="actions">
+
+  <button id="previewButton">
+    Update Summary
+  </button>
+
+  <button id="addButton">
+    Add Observation to Series
+  </button>
+
+  <button
+    id="clearFormButton"
+    class="button-secondary"
+  >
+    Clear Form
+  </button>
+
+</div>
+
+
+<p
+  id="status"
+  role="status"
+>
+  Enter observation parameters to begin.
+</p>
+
+
+</section>
+
+
+<!-- =========================================================
+     OBSERVATION SUMMARY
+========================================================= -->
+
+<section>
+
+<h2>
+  Visibility Geometry Summary
+</h2>
+
+
+<div class="summary-grid">
+
+
+  <div class="summary-card">
+
+    <div class="summary-label">
+      Lunar Altitude
+    </div>
+
+    <div class="summary-value">
+      <span id="sumAltitude">—</span>
+      <span class="summary-unit">°</span>
+    </div>
+
+  </div>
+
+
+  <div class="summary-card">
+
+    <div class="summary-label">
+      Elongation
+    </div>
+
+    <div class="summary-value">
+      <span id="sumElongation">—</span>
+      <span class="summary-unit">°</span>
+    </div>
+
+  </div>
+
+
+  <div class="summary-card">
+
+    <div class="summary-label">
+      Moon Age
+    </div>
+
+    <div class="summary-value">
+      <span id="sumMoonAge">—</span>
+      <span class="summary-unit">h</span>
+    </div>
+
+  </div>
+
+
+  <div class="summary-card">
+
+    <div class="summary-label">
+      Lag Time
+    </div>
+
+    <div class="summary-value">
+      <span id="sumLagTime">—</span>
+      <span class="summary-unit">min</span>
+    </div>
+
+  </div>
+
+
+  <div class="summary-card">
+
+    <div class="summary-label">
+      Azimuth Difference
+    </div>
+
+    <div class="summary-value">
+      <span id="sumAzimuth">—</span>
+      <span class="summary-unit">°</span>
+    </div>
+
+  </div>
+
+
+  <div class="summary-card">
+
+    <div class="summary-label">
+      Solar Depression
+    </div>
+
+    <div class="summary-value">
+      <span id="sumSolar">—</span>
+      <span class="summary-unit">°</span>
+    </div>
+
+  </div>
+
+
+  <div class="summary-card">
+
+    <div class="summary-label">
+      Illuminated Fraction
+    </div>
+
+    <div class="summary-value">
+      <span id="sumIllumination">—</span>
+      <span class="summary-unit">%</span>
+    </div>
+
+  </div>
+
+
+  <div class="summary-card">
+
+    <div class="summary-label">
+      Weber Contrast
+    </div>
+
+    <div class="summary-value">
+      <span id="sumContrast">—</span>
+      <span class="summary-unit">%</span>
+    </div>
+
+  </div>
+
+
+</div>
+
+
+<div
+  id="summaryText"
+  class="info-box"
+>
+  No observation has been summarised.
+</div>
+
+
+</section>
+
+
+<!-- =========================================================
+     GEOMETRY PLOT
+========================================================= -->
+
+<section>
+
+<h2>
+  Visibility Geometry Plot
+</h2>
+
+
+<canvas
+  id="geometryPlot"
+  class="chart"
+  width="2400"
+  height="1440"
+  role="img"
+  aria-label="Lunar altitude versus elongation"
+></canvas>
+
+
+<p class="chart-note">
+  Each point represents one observation.
+  The x-axis shows lunar altitude and the y-axis shows elongation.
+</p>
+
+
+<div class="actions">
+
+  <button id="geometryPngButton">
+    Download Geometry Plot (PNG)
+  </button>
+
+</div>
+
+
+</section>
+
+
+<!-- =========================================================
+     CONTRAST RELATIONSHIP
+========================================================= -->
+
+<section>
+
+<h2>
+  Geometry versus Hilal–Twilight Contrast
+</h2>
+
+
+<div class="chart-toolbar">
+
+  <div class="field">
+
+    <label for="contrastX">
+      Geometric Variable
+    </label>
+
+    <select id="contrastX">
+
+      <option value="altitude">
+        Lunar Altitude
+      </option>
+
+      <option value="elongation">
+        Elongation
+      </option>
+
+      <option value="moonAge">
+        Moon Age
+      </option>
+
+      <option value="lagTime">
+        Lag Time
+      </option>
+
+      <option value="azimuthDiff">
+        Azimuth Difference
+      </option>
+
+      <option value="solarDepression">
+        Solar Depression
+      </option>
+
+      <option value="illumination">
+        Illuminated Fraction
+      </option>
+
+    </select>
+
+  </div>
+
+</div>
+
+
+<canvas
+  id="contrastPlot"
+  class="chart"
+  width="2400"
+  height="1440"
+  role="img"
+  aria-label="Geometric parameter versus Weber contrast"
+></canvas>
+
+
+<p class="chart-note">
+  This graph is displayed when Weber contrast values are available.
+</p>
+
+
+<div class="actions">
+
+  <button id="contrastPngButton">
+    Download Contrast Plot (PNG)
+  </button>
+
+</div>
+
+
+</section>
+
+
+<!-- =========================================================
+     OBSERVATION SERIES
+========================================================= -->
+
+<section>
+
+<h2>
+  Observation Series
+</h2>
+
+
+<p id="seriesStatus">
+  No observations have yet been added.
+</p>
+
+
+<div class="scroll">
+
+<table>
+
+<thead>
+
+<tr>
+
+  <th>No.</th>
+
+  <th>Site</th>
+
+  <th>Observation Time</th>
+
+  <th>Zone</th>
+
+  <th>Altitude (°)</th>
+
+  <th>Elongation (°)</th>
+
+  <th>Moon Age (h)</th>
+
+  <th>Lag (min)</th>
+
+  <th>ΔAz (°)</th>
+
+  <th>Solar Depression (°)</th>
+
+  <th>Illumination (%)</th>
+
+  <th>Weber Contrast (%)</th>
+
+  <th></th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="seriesRows"></tbody>
+
+
+</table>
+
+</div>
+
+
+<div class="actions">
+
+  <button id="csvButton">
+    Download Series CSV
+  </button>
+
+  <button
+    id="clearSeriesButton"
+    class="button-danger"
+  >
+    Clear Series
+  </button>
+
+</div>
+
+
+</section>
+
+
+<!-- =========================================================
+     METHODOLOGICAL NOTE
+========================================================= -->
+
+<section>
+
+<h2>
+  Methodological Note
+</h2>
+
+
+<div class="method-box">
+
+  <p>
+    This tool records and visualises geometric parameters relevant
+    to hilal visibility. The astronomical values should be obtained
+    from a documented ephemeris, astronomical software, or another
+    reproducible source used in the research methodology.
+  </p>
+
+
+  <p>
+    Weber contrast may be entered from a separate photometric
+    measurement and is defined as:
+  </p>
+
+
+  <div class="method-equation">
+
+    C<sub>W</sub>
+    =
+    (
+    I<sub>H</sub>
+    −
+    I<sub>T</sub>
+    )
+    /
+    I<sub>T</sub>
+    × 100%
+
+  </div>
+
+
+  <p>
+    where
+    <strong>I<sub>H</sub></strong>
+    is the mean intensity of the hilal aperture and
+    <strong>I<sub>T</sub></strong>
+    is the mean intensity of the representative twilight background.
+  </p>
+
+
+  <p>
+    Geometry and photometric contrast should be interpreted jointly
+    rather than treating a single geometric parameter as a complete
+    visibility criterion.
+  </p>
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+<script>
+"use strict";
+
+
+/* ============================================================
+   ELEMENT
+============================================================ */
+
+const el = id =>
+  document.getElementById(id);
+
+
+/* ============================================================
+   STORAGE
+============================================================ */
+
+const STORAGE_KEY =
+  "hilalVisibilityGeometrySeriesV1";
+
+
+let observations = [];
+
+
+/* ============================================================
+   PARAMETER DEFINITIONS
+============================================================ */
+
+const parameterInfo = {
+
+  altitude: {
+    label:
+      "Lunar altitude above the horizon (°)",
+    short:
+      "Lunar Altitude",
+    unit:
+      "°"
+  },
+
+  elongation: {
+    label:
+      "Elongation (°)",
+    short:
+      "Elongation",
+    unit:
+      "°"
+  },
+
+  moonAge: {
+    label:
+      "Moon age (hours)",
+    short:
+      "Moon Age",
+    unit:
+      "h"
+  },
+
+  lagTime: {
+    label:
+      "Lag time (minutes)",
+    short:
+      "Lag Time",
+    unit:
+      "min"
+  },
+
+  azimuthDiff: {
+    label:
+      "Azimuth difference (°)",
+    short:
+      "Azimuth Difference",
+    unit:
+      "°"
+  },
+
+  solarDepression: {
+    label:
+      "Solar depression (°)",
+    short:
+      "Solar Depression",
+    unit:
+      "°"
+  },
+
+  illumination: {
+    label:
+      "Illuminated fraction (%)",
+    short:
+      "Illuminated Fraction",
+    unit:
+      "%"
+  }
+
+};
+
+
+/* ============================================================
+   NUMBER FUNCTIONS
+============================================================ */
+
+function parseNumber(
+  id,
+  required = true
+) {
+
+  const text =
+    el(id)
+      .value
+      .trim();
+
+
+  if (!text) {
+
+    return required
+      ? null
+      : NaN;
+  }
+
+
+  if (
+    !/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(
+      text
+    )
+  ) {
+    return null;
+  }
+
+
+  const value =
+    Number(
+      text.replace(
+        ",",
+        "."
+      )
+    );
+
+
+  return Number.isFinite(value)
+    ? value
+    : null;
+}
+
+
+function fmt(
+  value,
+  digits = 3
+) {
+
+  if (
+    !Number.isFinite(
+      Number(value)
+    )
+  ) {
+    return "—";
+  }
+
+
+  return Number(value)
+    .toLocaleString(
+      "en-GB",
+      {
+        maximumFractionDigits:
+          digits
+      }
+    );
+}
+
+
+/* ============================================================
+   TIME
+============================================================ */
+
+function observationTimeRaw() {
+
+  return el("obsTime")
+    .value
+    .trim();
+}
+
+
+function observationTimeDisplay(
+  value
+) {
+
+  if (!value) {
+    return "";
+  }
+
+
+  const match =
+    value.match(
+      /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/
+    );
+
+
+  if (!match) {
+    return value.replace(
+      "T",
+      " "
+    );
+  }
+
+
+  return (
+    match[3] +
+    " " +
+    monthName(
+      Number(
+        match[2]
+      )
+    ) +
+    " " +
+    match[1] +
+    ", " +
+    match[4] +
+    ":" +
+    match[5]
+  );
+}
+
+
+function monthName(
+  month
+) {
+
+  return [
+    "",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ][month] || "";
+}
+
+
+/* ============================================================
+   READ FORM
+============================================================ */
+
+function readForm() {
+
+  const altitude =
+    parseNumber(
+      "altitude"
+    );
+
+
+  const elongation =
+    parseNumber(
+      "elongation"
+    );
+
+
+  const moonAge =
+    parseNumber(
+      "moonAge"
+    );
+
+
+  const lagTime =
+    parseNumber(
+      "lagTime"
+    );
+
+
+  const azimuthDiff =
+    parseNumber(
+      "azimuthDiff"
+    );
+
+
+  const solarDepression =
+    parseNumber(
+      "solarDepression"
+    );
+
+
+  const illumination =
+    parseNumber(
+      "illumination"
+    );
+
+
+  const contrast =
+    parseNumber(
+      "contrast",
+      false
+    );
+
+
+  const required = [
+    altitude,
+    elongation,
+    moonAge,
+    lagTime,
+    azimuthDiff,
+    solarDepression,
+    illumination
+  ];
+
+
+  if (
+    required.some(
+      value =>
+        value === null
+    )
+  ) {
+    return {
+      ok: false,
+      message:
+        "Complete all required geometric parameters using valid numeric values."
+    };
+  }
+
+
+  if (
+    altitude < -90 ||
+    altitude > 90
+  ) {
+    return {
+      ok: false,
+      message:
+        "Lunar altitude must be between −90° and +90°."
+    };
+  }
+
+
+  if (
+    elongation < 0 ||
+    elongation > 180
+  ) {
+    return {
+      ok: false,
+      message:
+        "Elongation must be between 0° and 180°."
+    };
+  }
+
+
+  if (
+    moonAge < 0
+  ) {
+    return {
+      ok: false,
+      message:
+        "Moon age cannot be negative."
+    };
+  }
+
+
+  if (
+    lagTime < 0
+  ) {
+    return {
+      ok: false,
+      message:
+        "Lag time cannot be negative."
+    };
+  }
+
+
+  if (
+    illumination < 0 ||
+    illumination > 100
+  ) {
+    return {
+      ok: false,
+      message:
+        "Illuminated fraction must be between 0% and 100%."
+    };
+  }
+
+
+  if (
+    el("contrast").value.trim() &&
+    contrast === null
+  ) {
+    return {
+      ok: false,
+      message:
+        "Weber contrast must be a valid number."
+    };
+  }
+
+
+  return {
+
+    ok: true,
+
+    data: {
+
+      id:
+        Date.now() +
+        "-" +
+        Math.random()
+          .toString(36)
+          .slice(2),
+
+      location:
+        el("location")
+          .value
+          .trim(),
+
+      timeRaw:
+        observationTimeRaw(),
+
+      timezone:
+        el("timezone")
+          .value,
+
+      altitude,
+
+      elongation,
+
+      moonAge,
+
+      lagTime,
+
+      azimuthDiff,
+
+      solarDepression,
+
+      illumination,
+
+      contrast:
+        Number.isFinite(
+          contrast
+        )
+          ? contrast
+          : null
+    }
+  };
+}
+
+
+/* ============================================================
+   SUMMARY
+============================================================ */
+
+function updateSummary() {
+
+  const result =
+    readForm();
+
+
+  if (!result.ok) {
+
+    el("status").textContent =
+      result.message;
+
+    return;
+  }
+
+
+  const data =
+    result.data;
+
+
+  el("sumAltitude").textContent =
+    fmt(
+      data.altitude
+    );
+
+
+  el("sumElongation").textContent =
+    fmt(
+      data.elongation
+    );
+
+
+  el("sumMoonAge").textContent =
+    fmt(
+      data.moonAge
+    );
+
+
+  el("sumLagTime").textContent =
+    fmt(
+      data.lagTime
+    );
+
+
+  el("sumAzimuth").textContent =
+    fmt(
+      data.azimuthDiff
+    );
+
+
+  el("sumSolar").textContent =
+    fmt(
+      data.solarDepression
+    );
+
+
+  el("sumIllumination").textContent =
+    fmt(
+      data.illumination
+    );
+
+
+  el("sumContrast").textContent =
+    Number.isFinite(
+      data.contrast
+    )
+      ? fmt(
+          data.contrast
+        )
+      : "—";
+
+
+  const site =
+    data.location ||
+    "unspecified site";
+
+
+  const time =
+    data.timeRaw
+      ? observationTimeDisplay(
+          data.timeRaw
+        ) +
+        " " +
+        data.timezone
+      : "time not specified";
+
+
+  el("summaryText").textContent =
+    "Observation at " +
+    site +
+    " · " +
+    time +
+    " · lunar altitude " +
+    fmt(
+      data.altitude
+    ) +
+    "° · elongation " +
+    fmt(
+      data.elongation
+    ) +
+    "° · moon age " +
+    fmt(
+      data.moonAge
+    ) +
+    " h · solar depression " +
+    fmt(
+      data.solarDepression
+    ) +
+    "°.";
+
+
+  el("status").textContent =
+    "Observation summary updated.";
+}
+
+
+/* ============================================================
+   SERIES
+============================================================ */
+
+function saveSeries() {
+
+  try {
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(
+        observations
+      )
+    );
+
+  } catch (
+    error
+  ) {
+
+    console.warn(
+      "Unable to save series locally.",
+      error
+    );
+  }
+}
+
+
+function loadSeries() {
+
+  try {
+
+    const saved =
+      localStorage.getItem(
+        STORAGE_KEY
+      );
+
+
+    if (!saved) {
+      return;
+    }
+
+
+    const parsed =
+      JSON.parse(
+        saved
+      );
+
+
+    if (
+      Array.isArray(
+        parsed
+      )
+    ) {
+
+      observations =
+        parsed.filter(
+          item =>
+            item &&
+            Number.isFinite(
+              Number(
+                item.altitude
+              )
+            )
+        );
+    }
+
+  } catch (
+    error
+  ) {
+
+    console.warn(
+      "Unable to load saved series.",
+      error
+    );
+  }
+}
+
+
+function addObservation() {
+
+  const result =
+    readForm();
+
+
+  if (!result.ok) {
+
+    el("status").textContent =
+      result.message;
+
+    return;
+  }
+
+
+  observations.push(
+    result.data
+  );
+
+
+  saveSeries();
+
+  renderSeries();
+
+  updateSummary();
+
+
+  el("status").textContent =
+    "Observation added to the series. Total observations: " +
+    observations.length +
+    ".";
+}
+
+
+function removeObservation(
+  id
+) {
+
+  observations =
+    observations.filter(
+      item =>
+        item.id !== id
+    );
+
+
+  saveSeries();
+  renderSeries();
+}
+
+
+function clearSeries() {
+
+  observations = [];
+
+  saveSeries();
+  renderSeries();
+
+  el("status").textContent =
+    "Observation series cleared.";
+}
+
+
+/* ============================================================
+   SERIES TABLE
+============================================================ */
+
+function renderSeries() {
+
+  const tbody =
+    el("seriesRows");
+
+
+  tbody.replaceChildren();
+
+
+  observations.forEach(
+    (
+      item,
+      index
+    ) => {
+
+      const row =
+        tbody.insertRow();
+
+
+      const values = [
+
+        index + 1,
+
+        item.location ||
+        "—",
+
+        item.timeRaw
+          ? observationTimeDisplay(
+              item.timeRaw
+            )
+          : "—",
+
+        item.timezone ||
+        "—",
+
+        fmt(
+          item.altitude
+        ),
+
+        fmt(
+          item.elongation
+        ),
+
+        fmt(
+          item.moonAge
+        ),
+
+        fmt(
+          item.lagTime
+        ),
+
+        fmt(
+          item.azimuthDiff
+        ),
+
+        fmt(
+          item.solarDepression
+        ),
+
+        fmt(
+          item.illumination
+        ),
+
+        Number.isFinite(
+          Number(
+            item.contrast
+          )
+        )
+          ? fmt(
+              item.contrast
+            )
+          : "—"
+      ];
+
+
+      values.forEach(
+        value => {
+
+          row.insertCell()
+            .textContent =
+            value;
+        }
+      );
+
+
+      const cell =
+        row.insertCell();
+
+
+      const button =
+        document.createElement(
+          "button"
+        );
+
+
+      button.textContent =
+        "Remove";
+
+
+      button.className =
+        "table-button button-danger";
+
+
+      button.addEventListener(
+        "click",
+        () =>
+          removeObservation(
+            item.id
+          )
+      );
+
+
+      cell.appendChild(
+        button
+      );
+    }
+  );
+
+
+  el("seriesStatus").textContent =
+    observations.length
+      ? "Number of observations in the series: " +
+        observations.length +
+        "."
+      : "No observations have yet been added.";
+
+
+  drawGeometryPlot();
+  drawContrastPlot();
+}
+
+
+/* ============================================================
+   CLEAR FORM
+============================================================ */
+
+function clearForm() {
+
+  [
+    "location",
+    "obsTime",
+    "altitude",
+    "elongation",
+    "moonAge",
+    "lagTime",
+    "azimuthDiff",
+    "solarDepression",
+    "illumination",
+    "contrast"
+  ]
+  .forEach(
+    id => {
+
+      el(id).value =
+        "";
+    }
+  );
+
+
+  el("timezone").value =
+    "WITA";
+
+
+  el("status").textContent =
+    "Form cleared.";
+}
+
+
+/* ============================================================
+   CHART SYSTEM
+============================================================ */
+
+const chartWidth =
+  800;
+
+
+const chartHeight =
+  480;
+
+
+const plotArea = {
+  left: 100,
+  right: 755,
+  top: 82,
+  bottom: 350
+};
+
+
+const colours = {
+  primary: "#145f7d",
+  secondary: "#a9551d",
+  ink: "#18313a",
+  muted: "#536970",
+  grid: "#dce5e6",
+  zero: "#91a4aa"
+};
+
+
+function startChart(
+  id,
+  title
+) {
+
+  const canvas =
+    el(id);
+
+
+  canvas.width =
+    2400;
+
+
+  canvas.height =
+    1440;
+
+
+  const g =
+    canvas.getContext(
+      "2d"
+    );
+
+
+  g.setTransform(
+    3,
+    0,
+    0,
+    3,
+    0,
+    0
+  );
+
+
+  g.clearRect(
+    0,
+    0,
+    chartWidth,
+    chartHeight
+  );
+
+
+  g.fillStyle =
+    "#ffffff";
+
+
+  g.fillRect(
+    0,
+    0,
+    chartWidth,
+    chartHeight
+  );
+
+
+  g.fillStyle =
+    colours.ink;
+
+
+  g.textAlign =
+    "center";
+
+
+  g.font =
+    "bold 22px Georgia, serif";
+
+
+  g.fillText(
+    title,
+    chartWidth / 2,
+    40
+  );
+
+
+  return g;
+}
+
+
+function chartLine(
+  g,
+  x1,
+  y1,
+  x2,
+  y2,
+  colour,
+  width = 1,
+  dash = []
+) {
+
+  g.beginPath();
+
+  g.strokeStyle =
+    colour;
+
+  g.lineWidth =
+    width;
+
+  g.setLineDash(
+    dash
+  );
+
+  g.moveTo(
+    x1,
+    y1
+  );
+
+  g.lineTo(
+    x2,
+    y2
+  );
+
+  g.stroke();
+
+  g.setLineDash([]);
+}
+
+
+function marker(
+  g,
+  x,
+  y,
+  colour,
+  radius = 4.5
+) {
+
+  g.beginPath();
+
+  g.fillStyle =
+    colour;
+
+  g.strokeStyle =
+    "#ffffff";
+
+  g.lineWidth =
+    1.3;
+
+  g.arc(
+    x,
+    y,
+    radius,
+    0,
+    Math.PI * 2
+  );
+
+  g.fill();
+
+  g.stroke();
+}
+
+
+/* ============================================================
+   NICE AXIS
+============================================================ */
+
+function niceAxis(
+  values,
+  includeZero = false
+) {
+
+  let finite =
+    values
+      .map(
+        Number
+      )
+      .filter(
+        Number.isFinite
+      );
+
+
+  if (
+    includeZero
+  ) {
+
+    finite.push(
+      0
+    );
+  }
+
+
+  if (
+    !finite.length
+  ) {
+
+    finite = [
+      0,
+      1
+    ];
+  }
+
+
+  let low =
+    Math.min(
+      ...finite
+    );
+
+
+  let high =
+    Math.max(
+      ...finite
+    );
+
+
+  if (
+    low === high
+  ) {
+
+    const expansion =
+      Math.max(
+        Math.abs(low) *
+        .2,
+        .5
+      );
+
+
+    low -=
+      expansion;
+
+    high +=
+      expansion;
+  }
+
+
+  const rawSpan =
+    high -
+    low;
+
+
+  const padding =
+    rawSpan *
+    .12;
+
+
+  low -=
+    padding;
+
+
+  high +=
+    padding;
+
+
+  const desiredStep =
+    (
+      high -
+      low
+    ) /
+    5;
+
+
+  const magnitude =
+    10 **
+    Math.floor(
+      Math.log10(
+        desiredStep ||
+        1
+      )
+    );
+
+
+  const normalised =
+    desiredStep /
+    magnitude;
+
+
+  let factor;
+
+
+  if (
+    normalised <= 1
+  ) {
+    factor = 1;
+
+  } else if (
+    normalised <= 2
+  ) {
+    factor = 2;
+
+  } else if (
+    normalised <= 2.5
+  ) {
+    factor = 2.5;
+
+  } else if (
+    normalised <= 5
+  ) {
+    factor = 5;
+
+  } else {
+    factor = 10;
+  }
+
+
+  const step =
+    factor *
+    magnitude;
+
+
+  const start =
+    Math.floor(
+      low /
+      step
+    ) *
+    step;
+
+
+  const end =
+    Math.ceil(
+      high /
+      step
+    ) *
+    step;
+
+
+  const ticks = [];
+
+
+  for (
+    let value = start;
+    value <= end + step * .5;
+    value += step
+  ) {
+
+    ticks.push(
+      Number(
+        value.toPrecision(
+          12
+        )
+      )
+    );
+  }
+
+
+  let decimals =
+    0;
+
+
+  while (
+    decimals < 6 &&
+    Math.abs(
+      step *
+      10 **
+      decimals -
+      Math.round(
+        step *
+        10 **
+        decimals
+      )
+    ) >
+    1e-8
+  ) {
+
+    decimals++;
+  }
+
+
+  return {
+    low: start,
+    high: end,
+    ticks,
+    decimals
+  };
+}
+
+
+/* ============================================================
+   DRAW AXES
+============================================================ */
+
+function drawAxes(
+  g,
+  xAxis,
+  yAxis,
+  xTitle,
+  yTitle
+) {
+
+  const x =
+    value =>
+      plotArea.left +
+      (
+        value -
+        xAxis.low
+      ) /
+      (
+        xAxis.high -
+        xAxis.low
+      ) *
+      (
+        plotArea.right -
+        plotArea.left
+      );
+
+
+  const y =
+    value =>
+      plotArea.bottom -
+      (
+        value -
+        yAxis.low
+      ) /
+      (
+        yAxis.high -
+        yAxis.low
+      ) *
+      (
+        plotArea.bottom -
+        plotArea.top
+      );
+
+
+  g.font =
+    "13px Arial, sans-serif";
+
+
+  yAxis.ticks.forEach(
+    tick => {
+
+      const py =
+        y(
+          tick
+        );
+
+
+      chartLine(
+        g,
+        plotArea.left,
+        py,
+        plotArea.right,
+        py,
+        Math.abs(tick) <
+        1e-12
+          ? colours.zero
+          : colours.grid,
+        Math.abs(tick) <
+        1e-12
+          ? 1.15
+          : .8
+      );
+
+
+      g.fillStyle =
+        colours.ink;
+
+
+      g.textAlign =
+        "right";
+
+
+      g.fillText(
+        Number(tick)
+          .toLocaleString(
+            "en-GB",
+            {
+              maximumFractionDigits:
+                yAxis.decimals
+            }
+          ),
+        plotArea.left -
+        10,
+        py +
+        4
+      );
+    }
+  );
+
+
+  xAxis.ticks.forEach(
+    tick => {
+
+      const px =
+        x(
+          tick
+        );
+
+
+      chartLine(
+        g,
+        px,
+        plotArea.bottom,
+        px,
+        plotArea.bottom +
+        5,
+        colours.ink,
+        1
+      );
+
+
+      g.fillStyle =
+        colours.ink;
+
+
+      g.textAlign =
+        "center";
+
+
+      g.fillText(
+        Number(tick)
+          .toLocaleString(
+            "en-GB",
+            {
+              maximumFractionDigits:
+                xAxis.decimals
+            }
+          ),
+        px,
+        plotArea.bottom +
+        23
+      );
+    }
+  );
+
+
+  chartLine(
+    g,
+    plotArea.left,
+    plotArea.top,
+    plotArea.left,
+    plotArea.bottom,
+    colours.ink,
+    1.2
+  );
+
+
+  chartLine(
+    g,
+    plotArea.left,
+    plotArea.bottom,
+    plotArea.right,
+    plotArea.bottom,
+    colours.ink,
+    1.2
+  );
+
+
+  g.font =
+    "15px Arial, sans-serif";
+
+
+  g.textAlign =
+    "center";
+
+
+  g.fillStyle =
+    colours.ink;
+
+
+  g.fillText(
+    xTitle,
+    (
+      plotArea.left +
+      plotArea.right
+    ) /
+    2,
+    plotArea.bottom +
+    53
+  );
+
+
+  g.save();
+
+
+  g.translate(
+    28,
+    (
+      plotArea.top +
+      plotArea.bottom
+    ) /
+    2
+  );
+
+
+  g.rotate(
+    -Math.PI /
+    2
+  );
+
+
+  g.fillText(
+    yTitle,
+    0,
+    0
+  );
+
+
+  g.restore();
+
+
+  return {
+    x,
+    y
+  };
+}
+
+
+/* ============================================================
+   EMPTY CHART
+============================================================ */
+
+function emptyChart(
+  g,
+  message
+) {
+
+  g.fillStyle =
+    colours.muted;
+
+
+  g.font =
+    "14px Arial, sans-serif";
+
+
+  g.textAlign =
+    "center";
+
+
+  g.fillText(
+    message,
+    chartWidth /
+    2,
+    chartHeight /
+    2
+  );
+}
+
+
+/* ============================================================
+   GEOMETRY PLOT
+============================================================ */
+
+function drawGeometryPlot() {
+
+  const g =
+    startChart(
+      "geometryPlot",
+      "Lunar Altitude versus Elongation"
+    );
+
+
+  if (
+    !observations.length
+  ) {
+
+    emptyChart(
+      g,
+      "Add observations to display the geometry plot."
+    );
+
+    return;
+  }
+
+
+  const xAxis =
+    niceAxis(
+      observations.map(
+        item =>
+          item.altitude
+      )
+    );
+
+
+  const yAxis =
+    niceAxis(
+      observations.map(
+        item =>
+          item.elongation
+      )
+    );
+
+
+  const scale =
+    drawAxes(
+      g,
+      xAxis,
+      yAxis,
+      "Lunar altitude above the horizon (°)",
+      "Elongation (°)"
+    );
+
+
+  const ordered =
+    [
+      ...observations
+    ]
+    .sort(
+      (
+        a,
+        b
+      ) =>
+        a.altitude -
+        b.altitude
+    );
+
+
+  if (
+    ordered.length >
+    1
+  ) {
+
+    g.beginPath();
+
+    g.strokeStyle =
+      colours.primary;
+
+    g.lineWidth =
+      1.8;
+
+
+    ordered.forEach(
+      (
+        item,
+        index
+      ) => {
+
+        const px =
+          scale.x(
+            item.altitude
+          );
+
+
+        const py =
+          scale.y(
+            item.elongation
+          );
+
+
+        if (
+          index === 0
+        ) {
+
+          g.moveTo(
+            px,
+            py
+          );
+
+        } else {
+
+          g.lineTo(
+            px,
+            py
+          );
+        }
+      }
+    );
+
+
+    g.stroke();
+  }
+
+
+  ordered.forEach(
+    item => {
+
+      marker(
+        g,
+        scale.x(
+          item.altitude
+        ),
+        scale.y(
+          item.elongation
+        ),
+        colours.primary
+      );
+    }
+  );
+
+
+  g.fillStyle =
+    colours.muted;
+
+
+  g.font =
+    "12px Arial, sans-serif";
+
+
+  g.textAlign =
+    "center";
+
+
+  g.fillText(
+    "Observations are connected in ascending order of lunar altitude.",
+    chartWidth /
+    2,
+    455
+  );
+}
+
+
+/* ============================================================
+   CONTRAST PLOT
+============================================================ */
+
+function drawContrastPlot() {
+
+  const selected =
+    el("contrastX").value;
+
+
+  const info =
+    parameterInfo[
+      selected
+    ];
+
+
+  const usable =
+    observations.filter(
+      item =>
+        Number.isFinite(
+          Number(
+            item[
+              selected
+            ]
+          )
+        ) &&
+        Number.isFinite(
+          Number(
+            item.contrast
+          )
+        )
+    );
+
+
+  const g =
+    startChart(
+      "contrastPlot",
+      info.short +
+      " versus Hilal–Twilight Weber Contrast"
+    );
+
+
+  if (
+    !usable.length
+  ) {
+
+    emptyChart(
+      g,
+      "Add observations containing Weber contrast values."
+    );
+
+    return;
+  }
+
+
+  const xAxis =
+    niceAxis(
+      usable.map(
+        item =>
+          item[
+            selected
+          ]
+      )
+    );
+
+
+  const yAxis =
+    niceAxis(
+      usable.map(
+        item =>
+          item.contrast
+      ),
+      true
+    );
+
+
+  const scale =
+    drawAxes(
+      g,
+      xAxis,
+      yAxis,
+      info.label,
+      "Hilal–twilight Weber contrast (%)"
+    );
+
+
+  const ordered =
+    [
+      ...usable
+    ]
+    .sort(
+      (
+        a,
+        b
+      ) =>
+        a[
+          selected
+        ] -
+        b[
+          selected
+        ]
+    );
+
+
+  if (
+    ordered.length >
+    1
+  ) {
+
+    g.beginPath();
+
+
+    g.strokeStyle =
+      colours.secondary;
+
+
+    g.lineWidth =
+      1.8;
+
+
+    ordered.forEach(
+      (
+        item,
+        index
+      ) => {
+
+        const px =
+          scale.x(
+            item[
+              selected
+            ]
+          );
+
+
+        const py =
+          scale.y(
+            item.contrast
+          );
+
+
+        if (
+          index === 0
+        ) {
+
+          g.moveTo(
+            px,
+            py
+          );
+
+        } else {
+
+          g.lineTo(
+            px,
+            py
+          );
+        }
+      }
+    );
+
+
+    g.stroke();
+  }
+
+
+  ordered.forEach(
+    item => {
+
+      marker(
+        g,
+        scale.x(
+          item[
+            selected
+          ]
+        ),
+        scale.y(
+          item.contrast
+        ),
+        colours.secondary
+      );
+    }
+  );
+
+
+  g.fillStyle =
+    colours.muted;
+
+
+  g.font =
+    "12px Arial, sans-serif";
+
+
+  g.textAlign =
+    "center";
+
+
+  g.fillText(
+    "The horizontal 0% reference represents equal hilal and twilight-background intensity.",
+    chartWidth /
+    2,
+    455
+  );
+}
+
+
+/* ============================================================
+   DOWNLOAD
+============================================================ */
+
+function download(
+  blob,
+  filename
+) {
+
+  const url =
+    URL.createObjectURL(
+      blob
+    );
+
+
+  const anchor =
+    document.createElement(
+      "a"
+    );
+
+
+  anchor.href =
+    url;
+
+
+  anchor.download =
+    filename;
+
+
+  document.body
+    .appendChild(
+      anchor
+    );
+
+
+  anchor.click();
+
+
+  anchor.remove();
+
+
+  setTimeout(
+    () =>
+      URL.revokeObjectURL(
+        url
+      ),
+    1000
+  );
+}
+
+
+function exportCanvas(
+  id,
+  filename
+) {
+
+  el(id)
+    .toBlob(
+      blob => {
+
+        if (
+          blob
+        ) {
+
+          download(
+            blob,
+            filename
+          );
+        }
+      },
+      "image/png"
+    );
+}
+
+
+/* ============================================================
+   CSV
+============================================================ */
+
+function csvField(
+  value
+) {
+
+  if (
+    value === null ||
+    value === undefined
+  ) {
+
+    return "";
+  }
+
+
+  if (
+    typeof value ===
+    "number"
+  ) {
+
+    return String(
+      value
+    );
+  }
+
+
+  return (
+    '"' +
+    String(
+      value
+    )
+    .replaceAll(
+      '"',
+      '""'
+    ) +
+    '"'
+  );
+}
+
+
+function exportCSV() {
+
+  const rows = [[
+
+    "observation_no",
+
+    "observation_site",
+
+    "observation_time",
+
+    "time_zone",
+
+    "lunar_altitude_deg",
+
+    "elongation_deg",
+
+    "moon_age_hours",
+
+    "lag_time_minutes",
+
+    "azimuth_difference_deg",
+
+    "solar_depression_deg",
+
+    "illuminated_fraction_percent",
+
+    "weber_contrast_percent"
+  ]];
+
+
+  observations.forEach(
+    (
+      item,
+      index
+    ) => {
+
+      rows.push([
+
+        index + 1,
+
+        item.location,
+
+        item.timeRaw,
+
+        item.timezone,
+
+        item.altitude,
+
+        item.elongation,
+
+        item.moonAge,
+
+        item.lagTime,
+
+        item.azimuthDiff,
+
+        item.solarDepression,
+
+        item.illumination,
+
+        item.contrast
+      ]);
+    }
+  );
+
+
+  const text =
+    rows
+      .map(
+        row =>
+          row
+            .map(
+              csvField
+            )
+            .join(",")
+      )
+      .join(
+        "\r\n"
+      );
+
+
+  download(
+
+    new Blob(
+      [
+        "\uFEFF",
+        text
+      ],
+      {
+        type:
+          "text/csv;charset=utf-8"
+      }
+    ),
+
+    "hilal-visibility-geometry-series.csv"
+  );
+}
+
+
+/* ============================================================
+   EVENTS
+============================================================ */
+
+el("previewButton")
+.addEventListener(
+  "click",
+  updateSummary
+);
+
+
+el("addButton")
+.addEventListener(
+  "click",
+  addObservation
+);
+
+
+el("clearFormButton")
+.addEventListener(
+  "click",
+  clearForm
+);
+
+
+el("clearSeriesButton")
+.addEventListener(
+  "click",
+  clearSeries
+);
+
+
+el("csvButton")
+.addEventListener(
+  "click",
+  exportCSV
+);
+
+
+el("contrastX")
+.addEventListener(
+  "change",
+  drawContrastPlot
+);
+
+
+el("geometryPngButton")
+.addEventListener(
+  "click",
+  () =>
+    exportCanvas(
+      "geometryPlot",
+      "hilal-visibility-geometry.png"
+    )
+);
+
+
+el("contrastPngButton")
+.addEventListener(
+  "click",
+  () =>
+    exportCanvas(
+      "contrastPlot",
+      "geometry-versus-hilal-twilight-contrast.png"
+    )
+);
+
+
+/* ============================================================
+   INITIALISE
+============================================================ */
+
+loadSeries();
+
+renderSeries();
+
+</script>
+
+</body>
+
+</html>
