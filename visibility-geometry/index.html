@@ -88,6 +88,14 @@ h2 {
     20px;
 }
 
+h3 {
+  margin:
+    0 0 12px;
+
+  font-size:
+    16px;
+}
+
 p {
   margin:
     9px 0 0;
@@ -113,6 +121,56 @@ section {
 [hidden] {
   display:
     none !important;
+}
+
+
+/* =========================================================
+   STEP BOX
+========================================================= */
+
+.step-block {
+  margin-top:
+    18px;
+
+  padding:
+    16px;
+
+  border:
+    1px solid var(--border-soft);
+
+  border-radius:
+    10px;
+
+  background:
+    #fafcfc;
+}
+
+.step-block:first-of-type {
+  margin-top:
+    0;
+}
+
+.step-label {
+  display:
+    inline-block;
+
+  margin-bottom:
+    8px;
+
+  color:
+    var(--accent);
+
+  font-size:
+    .72rem;
+
+  font-weight:
+    800;
+
+  letter-spacing:
+    .08em;
+
+  text-transform:
+    uppercase;
 }
 
 
@@ -156,6 +214,25 @@ label {
 
   font-size:
     0.88rem;
+}
+
+.required {
+  color:
+    var(--danger);
+}
+
+.helper {
+  margin-top:
+    3px;
+
+  color:
+    var(--muted);
+
+  font-size:
+    .76rem;
+
+  line-height:
+    1.45;
 }
 
 input,
@@ -640,145 +717,226 @@ td:first-child {
 </h2>
 
 
-<div class="form-grid">
+<!-- STEP 1 -->
 
+<div class="step-block">
 
-  <div class="field field-wide">
-
-    <label for="location">
-      Observation Site
-    </label>
-
-    <input
-      id="location"
-      type="text"
-      placeholder="e.g. Timau Observatory, Indonesia"
-    >
-
+  <div class="step-label">
+    Step 1 · Observation Location
   </div>
 
-
-  <div class="field">
-
-    <label for="latitude">
-      Latitude (°)
-    </label>
-
-    <input
-      id="latitude"
-      type="text"
-      inputmode="decimal"
-      placeholder="-9.5970"
-    >
-
-  </div>
+  <h3>
+    Enter the observing site
+  </h3>
 
 
-  <div class="field">
-
-    <label for="longitude">
-      Longitude (°)
-    </label>
-
-    <input
-      id="longitude"
-      type="text"
-      inputmode="decimal"
-      placeholder="123.9471"
-    >
-
-  </div>
+  <div class="form-grid">
 
 
-  <div class="field">
+    <div class="field field-wide">
 
-    <label for="elevation">
-      Elevation (m)
-    </label>
+      <label for="location">
+        Observation Site — Optional
+      </label>
 
-    <input
-      id="elevation"
-      type="text"
-      inputmode="decimal"
-      value="0"
-      placeholder="0"
-    >
-
-  </div>
-
-
-  <div class="field">
-
-    <label for="obsTime">
-      Observation Date & Time
-    </label>
-
-    <input
-      id="obsTime"
-      type="datetime-local"
-      step="60"
-    >
-
-  </div>
-
-
-  <div class="field">
-
-    <label for="timezone">
-      Time Zone
-    </label>
-
-    <select id="timezone">
-
-      <option value="7">
-        WIB (UTC+7)
-      </option>
-
-      <option
-        value="8"
-        selected
+      <input
+        id="location"
+        type="text"
+        placeholder="e.g. Timau National Observatory"
       >
-        WITA (UTC+8)
-      </option>
 
-      <option value="9">
-        WIT (UTC+9)
-      </option>
+    </div>
 
-      <option value="0">
-        UTC
-      </option>
 
-    </select>
+    <div class="field">
+
+      <label for="latitude">
+        Latitude (°)
+        <span class="required">*</span>
+      </label>
+
+      <input
+        id="latitude"
+        type="text"
+        inputmode="decimal"
+        placeholder="e.g. -9.5970"
+      >
+
+      <div class="helper">
+        South latitude uses a negative value.
+      </div>
+
+    </div>
+
+
+    <div class="field">
+
+      <label for="longitude">
+        Longitude (°)
+        <span class="required">*</span>
+      </label>
+
+      <input
+        id="longitude"
+        type="text"
+        inputmode="decimal"
+        placeholder="e.g. 123.9471"
+      >
+
+      <div class="helper">
+        West longitude uses a negative value.
+      </div>
+
+    </div>
+
+
+    <div class="field">
+
+      <label for="elevation">
+        Elevation (m) — Optional
+      </label>
+
+      <input
+        id="elevation"
+        type="text"
+        inputmode="decimal"
+        placeholder="e.g. 1300"
+      >
+
+      <div class="helper">
+        Leave blank if elevation is unknown.
+      </div>
+
+    </div>
+
 
   </div>
 
+</div>
 
-  <div class="field">
 
-    <label for="contrast">
-      Weber Contrast (%) — Optional
-    </label>
+<!-- STEP 2 -->
 
-    <input
-      id="contrast"
-      type="text"
-      inputmode="decimal"
-      placeholder="-0.98"
-    >
+<div class="step-block">
+
+  <div class="step-label">
+    Step 2 · Observation Time
+  </div>
+
+  <h3>
+    Enter the date, time, and time zone
+  </h3>
+
+
+  <div class="form-grid">
+
+
+    <div class="field field-wide">
+
+      <label for="obsTime">
+        Observation Date & Time
+        <span class="required">*</span>
+      </label>
+
+      <input
+        id="obsTime"
+        type="datetime-local"
+        step="60"
+      >
+
+      <div class="helper">
+        Use the exact image acquisition or observation time.
+      </div>
+
+    </div>
+
+
+    <div class="field">
+
+      <label for="timezone">
+        Time Zone
+        <span class="required">*</span>
+      </label>
+
+      <select id="timezone">
+
+        <option value="7">
+          WIB (UTC+7)
+        </option>
+
+        <option
+          value="8"
+          selected
+        >
+          WITA (UTC+8)
+        </option>
+
+        <option value="9">
+          WIT (UTC+9)
+        </option>
+
+        <option value="0">
+          UTC
+        </option>
+
+      </select>
+
+    </div>
+
 
   </div>
 
+</div>
+
+
+<!-- STEP 3 -->
+
+<div class="step-block">
+
+  <div class="step-label">
+    Step 3 · Optional Photometric Data
+  </div>
+
+  <h3>
+    Add Weber contrast if available
+  </h3>
+
+
+  <div class="form-grid">
+
+
+    <div class="field">
+
+      <label for="contrast">
+        Weber Contrast (%) — Optional
+      </label>
+
+      <input
+        id="contrast"
+        type="text"
+        inputmode="decimal"
+        placeholder="e.g. -0.98"
+      >
+
+      <div class="helper">
+        Enter the value obtained from the
+        Hilal–Twilight Contrast Analysis tool.
+      </div>
+
+    </div>
+
+
+  </div>
 
 </div>
 
 
 <div class="info-box">
 
-  Enter the observing site coordinates and observation time.
-  Lunar geometry will be calculated automatically.
-  Weber contrast is optional and may be entered from the
-  Hilal–Twilight Contrast Analysis tool.
+  Required fields are marked with
+  <strong>*</strong>.
+  The calculator will determine lunar geometry automatically
+  from the coordinates, observation time, and selected time zone.
 
 </div>
 
@@ -810,7 +968,7 @@ td:first-child {
   id="status"
   role="status"
 >
-  Enter the observing location and time to begin.
+  Step 1: enter the observing location and coordinates.
 </p>
 
 </section>
@@ -1329,21 +1487,12 @@ src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.
 "use strict";
 
 
-/* ============================================================
-   BASIC
-============================================================ */
-
 const el = id =>
   document.getElementById(id);
 
 
-/* ============================================================
-   STORAGE
-   NEW KEY: old test data will not be loaded
-============================================================ */
-
 const STORAGE_KEY =
-  "hilalAutomaticGeometrySeriesV2Clean";
+  "hilalAutomaticGeometrySeriesV3UI";
 
 
 let observations = [];
@@ -1352,10 +1501,6 @@ let currentResult =
   null;
 
 
-/* ============================================================
-   TIME ZONES
-============================================================ */
-
 const zoneNames = {
   "0": "UTC",
   "7": "WIB",
@@ -1363,10 +1508,6 @@ const zoneNames = {
   "9": "WIT"
 };
 
-
-/* ============================================================
-   PARAMETER INFORMATION
-============================================================ */
 
 const parameterInfo = {
 
@@ -1430,7 +1571,7 @@ const parameterInfo = {
 
 
 /* ============================================================
-   VALID NUMBER
+   NUMBER HELPERS
 ============================================================ */
 
 function isValidNumber(
@@ -1449,10 +1590,6 @@ function isValidNumber(
   );
 }
 
-
-/* ============================================================
-   FORMAT
-============================================================ */
 
 function fmt(
   value,
@@ -1479,10 +1616,6 @@ function fmt(
     );
 }
 
-
-/* ============================================================
-   INPUT NUMBER
-============================================================ */
 
 function parseInputNumber(
   id
@@ -1544,7 +1677,7 @@ function optionalNumber(
 
 
 /* ============================================================
-   LOCAL TIME -> UTC
+   TIME
 ============================================================ */
 
 function localDateTimeToUtc() {
@@ -1622,10 +1755,6 @@ function localDateTimeToUtc() {
 }
 
 
-/* ============================================================
-   START OF LOCAL DAY -> UTC
-============================================================ */
-
 function localDayStartUtc() {
 
   const value =
@@ -1671,10 +1800,6 @@ function localDayStartUtc() {
   );
 }
 
-
-/* ============================================================
-   LOCAL DISPLAY TIME
-============================================================ */
 
 function formatLocalDate(
   date,
@@ -1774,10 +1899,6 @@ function formatLocalDate(
 }
 
 
-/* ============================================================
-   INPUT TIME LABEL
-============================================================ */
-
 function observationTimeLabel() {
 
   const value =
@@ -1816,7 +1937,7 @@ function observationTimeLabel() {
 
 
 /* ============================================================
-   AZIMUTH DIFFERENCE
+   GEOMETRY
 ============================================================ */
 
 function angularDifference(
@@ -1846,10 +1967,6 @@ function angularDifference(
   return difference;
 }
 
-
-/* ============================================================
-   POSITION
-============================================================ */
 
 function horizontalPosition(
   body,
@@ -1907,10 +2024,18 @@ function calculateGeometry() {
     );
 
 
+  const elevationText =
+    el("elevation")
+      .value
+      .trim();
+
+
   const elevation =
-    parseInputNumber(
-      "elevation"
-    );
+    elevationText
+      ? parseInputNumber(
+          "elevation"
+        )
+      : 0;
 
 
   const contrast =
@@ -1934,7 +2059,7 @@ function calculateGeometry() {
   ) {
 
     el("status").textContent =
-      "Enter a valid latitude between −90° and +90°.";
+      "Step 1: enter a valid latitude between −90° and +90°.";
 
     return;
   }
@@ -1947,7 +2072,7 @@ function calculateGeometry() {
   ) {
 
     el("status").textContent =
-      "Enter a valid longitude between −180° and +180°.";
+      "Step 1: enter a valid longitude between −180° and +180°.";
 
     return;
   }
@@ -1959,7 +2084,7 @@ function calculateGeometry() {
   ) {
 
     el("status").textContent =
-      "Enter a valid elevation.";
+      "Step 1: enter a valid elevation or leave it blank.";
 
     return;
   }
@@ -1968,7 +2093,7 @@ function calculateGeometry() {
   if (!date) {
 
     el("status").textContent =
-      "Enter the observation date and time.";
+      "Step 2: select the observation date and time.";
 
     return;
   }
@@ -1982,7 +2107,7 @@ function calculateGeometry() {
   ) {
 
     el("status").textContent =
-      "Enter a valid Weber contrast value.";
+      "Step 3: enter a valid Weber contrast value or leave it blank.";
 
     return;
   }
@@ -2245,7 +2370,7 @@ function calculateGeometry() {
 
 
     el("status").textContent =
-      "Visibility geometry calculated successfully.";
+      "Geometry calculated. Review the summary, then click Add Observation to Series.";
 
 
   } catch (
@@ -2401,7 +2526,7 @@ function renderSummary(
 
 
 /* ============================================================
-   ADD OBSERVATION
+   SERIES
 ============================================================ */
 
 function addObservation() {
@@ -2444,15 +2569,11 @@ function addObservation() {
 
 
   el("status").textContent =
-    "Observation added to series. Total observations: " +
+    "Observation added successfully. Total observations: " +
     observations.length +
     ".";
 }
 
-
-/* ============================================================
-   STORAGE
-============================================================ */
 
 function saveSeries() {
 
@@ -2530,10 +2651,6 @@ function loadSeries() {
 }
 
 
-/* ============================================================
-   REMOVE
-============================================================ */
-
 function removeObservation(
   id
 ) {
@@ -2550,10 +2667,6 @@ function removeObservation(
   renderSeries();
 }
 
-
-/* ============================================================
-   CLEAR SERIES
-============================================================ */
 
 function clearSeries() {
 
@@ -2594,6 +2707,7 @@ function clearForm() {
     "location",
     "latitude",
     "longitude",
+    "elevation",
     "obsTime",
     "contrast"
   ]
@@ -2604,10 +2718,6 @@ function clearForm() {
         "";
     }
   );
-
-
-  el("elevation").value =
-    "0";
 
 
   currentResult =
@@ -2646,12 +2756,12 @@ function clearForm() {
 
 
   el("status").textContent =
-    "Form cleared.";
+    "Step 1: enter the observing location and coordinates.";
 }
 
 
 /* ============================================================
-   SERIES TABLE
+   TABLE
 ============================================================ */
 
 function renderSeries() {
@@ -2837,7 +2947,7 @@ function updateChartVisibility() {
 
 
 /* ============================================================
-   CHART SETTINGS
+   CHART SYSTEM
 ============================================================ */
 
 const chartWidth =
@@ -2877,10 +2987,6 @@ const colours = {
     "#91a4aa"
 };
 
-
-/* ============================================================
-   START CHART
-============================================================ */
 
 function startChart(
   id,
@@ -2968,10 +3074,6 @@ function startChart(
 }
 
 
-/* ============================================================
-   LINE
-============================================================ */
-
 function chartLine(
   g,
   x1,
@@ -2984,34 +3086,25 @@ function chartLine(
 
   g.beginPath();
 
-
   g.strokeStyle =
     colour;
 
-
   g.lineWidth =
     width;
-
 
   g.moveTo(
     x1,
     y1
   );
 
-
   g.lineTo(
     x2,
     y2
   );
 
-
   g.stroke();
 }
 
-
-/* ============================================================
-   MARKER
-============================================================ */
 
 function marker(
   g,
@@ -3023,18 +3116,14 @@ function marker(
 
   g.beginPath();
 
-
   g.fillStyle =
     colour;
-
 
   g.strokeStyle =
     "#ffffff";
 
-
   g.lineWidth =
     1.3;
-
 
   g.arc(
     x,
@@ -3045,17 +3134,11 @@ function marker(
     2
   );
 
-
   g.fill();
-
 
   g.stroke();
 }
 
-
-/* ============================================================
-   NICE AXIS
-============================================================ */
 
 function niceAxis(
   values,
@@ -3298,10 +3381,6 @@ function niceAxis(
 }
 
 
-/* ============================================================
-   AXES
-============================================================ */
-
 function drawAxes(
   g,
   xAxis,
@@ -3536,10 +3615,6 @@ function drawAxes(
 }
 
 
-/* ============================================================
-   EMPTY CHART
-============================================================ */
-
 function emptyChart(
   g,
   text
@@ -3565,10 +3640,6 @@ function emptyChart(
   );
 }
 
-
-/* ============================================================
-   GEOMETRY PLOT
-============================================================ */
 
 function drawGeometryPlot() {
 
@@ -3737,10 +3808,6 @@ function drawGeometryPlot() {
   );
 }
 
-
-/* ============================================================
-   CONTRAST PLOT
-============================================================ */
 
 function drawContrastPlot() {
 
