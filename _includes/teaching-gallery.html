@@ -1,0 +1,487 @@
+
+<style>
+/* ==========================================
+   UNIVERSAL AUTOMATIC TEACHING GALLERY
+========================================== */
+
+.tg-container {
+  width: 100%;
+  margin: 1rem 0 2rem;
+}
+
+.tg-gallery {
+  position: relative;
+  width: 100%;
+}
+
+.tg-window {
+  width: 100%;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.tg-window::-webkit-scrollbar {
+  display: none;
+}
+
+.tg-track {
+  display: flex;
+  gap: 15px;
+}
+
+.tg-track a {
+  display: block;
+  flex: 0 0 calc((100% - 30px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tg-track img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: zoom-in;
+  transition: filter 0.25s ease;
+}
+
+.tg-track a:hover img {
+  filter: brightness(1.12);
+}
+
+/* NAVIGATION */
+
+.tg-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.65);
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.tg-arrow:hover {
+  background: rgba(0,0,0,0.90);
+}
+
+.tg-prev {
+  left: 8px;
+}
+
+.tg-next {
+  right: 8px;
+}
+
+/* GALLERY CONTROLS */
+
+.tg-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 0.75rem;
+}
+
+.tg-pause {
+  background: transparent;
+  color: inherit;
+  border: 1px solid rgba(127,127,127,0.45);
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.tg-pause:hover {
+  color: #00b8d9;
+  border-color: #00b8d9;
+}
+
+.tg-caption {
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  opacity: 0.75;
+  margin: 12px 0 20px;
+}
+
+.tg-empty {
+  padding: 15px;
+  border: 1px dashed rgba(127,127,127,0.35);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.tg-container [hidden] {
+  display: none !important;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .tg-track a {
+    flex-basis: calc((100% - 15px) / 2);
+  }
+
+  .tg-track img {
+    height: 170px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tg-track a {
+    flex-basis: 100%;
+  }
+
+  .tg-track img {
+    height: 220px;
+  }
+
+  .tg-arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tg-window {
+    scroll-behavior: auto;
+  }
+
+  .tg-track img {
+    transition: none;
+  }
+}
+</style>
+
+{% assign tg_files = site.static_files | sort: "path" %}
+{% assign tg_count = 0 %}
+
+<div class="tg-container">
+
+  <div class="tg-gallery">
+
+    <div class="tg-window">
+
+      <div class="tg-track">
+
+{% for photo in tg_files %}
+{% assign photo_folder = photo.path | remove: photo.name %}
+{% assign photo_ext = photo.extname | downcase %}
+{% if photo_folder == include.folder %}
+{% if photo_ext == ".jpg" or photo_ext == ".jpeg" or photo_ext == ".png" or photo_ext == ".webp" or photo_ext == ".gif" %}
+{% assign tg_count = tg_count | plus: 1 %}
+<a href="{{ photo.path | relative_url | escape }}"
+   target="_blank"
+   rel="noopener noreferrer"
+   title="View full-size photograph">
+  <img src="{{ photo.path | relative_url | escape }}"
+       alt="Lecture photograph {{ tg_count }}"
+       loading="lazy"
+       decoding="async">
+</a>
+{% endif %}
+{% endif %}
+{% endfor %}
+
+      </div>
+
+    </div>
+
+    {% if tg_count > 0 %}
+
+    <button type="button"
+            class="tg-arrow tg-prev"
+            aria-label="Previous photograph">
+      &#10094;
+    </button>
+
+    <button type="button"
+            class="tg-arrow tg-next"
+            aria-label="Next photograph">
+      &#10095;
+    </button>
+
+    {% endif %}
+
+  </div>
+
+  {% if tg_count > 0 %}
+
+  <div class="tg-controls">
+
+    <span class="tg-counter">
+      {{ tg_count }} photographs
+    </span>
+
+    <button type="button" class="tg-pause">
+      Pause
+    </button>
+
+  </div>
+
+  <p class="tg-caption">
+    Classroom activities and learning experiences.
+    Click any photograph to enlarge.
+  </p>
+
+  {% else %}
+
+  <p class="tg-empty">
+    Lecture photographs will be available soon.
+  </p>
+
+  {% endif %}
+
+</div>
+
+<script>
+(function () {
+
+  function initialiseGalleries() {
+
+    document.querySelectorAll('.tg-container')
+      .forEach(function(container) {
+
+        if (container.dataset.initialised) return;
+
+        container.dataset.initialised = 'true';
+
+        const gallery = container.querySelector('.tg-gallery');
+        const viewport = container.querySelector('.tg-window');
+        const track = container.querySelector('.tg-track');
+
+        const slides = Array.from(
+          track.querySelectorAll('a')
+        );
+
+        const prev = container.querySelector('.tg-prev');
+        const next = container.querySelector('.tg-next');
+        const pause = container.querySelector('.tg-pause');
+        const counter = container.querySelector('.tg-counter');
+
+        if (!slides.length ||
+            !prev || !next || !pause || !counter) {
+          return;
+        }
+
+        const total = slides.length;
+
+        const reducedMotion = window.matchMedia(
+          '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        let index = 0;
+        let timer = null;
+        let scrollTimer = null;
+        let paused = reducedMotion;
+        let hovered = false;
+
+        function visiblePhotos() {
+          if (window.innerWidth <= 480) return 1;
+          if (window.innerWidth <= 768) return 2;
+          return 3;
+        }
+
+        function maxIndex() {
+          return Math.max(0, total - visiblePhotos());
+        }
+
+        function stepWidth() {
+
+          const gap = parseFloat(
+            getComputedStyle(track).columnGap
+          ) || 15;
+
+          return slides[0].getBoundingClientRect().width + gap;
+        }
+
+        function updateCounter() {
+
+          counter.textContent =
+            (index + 1) + '–' +
+            Math.min(total, index + visiblePhotos()) +
+            ' / ' + total;
+
+        }
+
+        function moveTo(position) {
+
+          index = Math.max(
+            0,
+            Math.min(position, maxIndex())
+          );
+
+          viewport.scrollTo({
+            left: index * stepWidth(),
+            behavior: reducedMotion ? 'auto' : 'smooth'
+          });
+
+          updateCounter();
+        }
+
+        function nextPhoto() {
+
+          moveTo(
+            index >= maxIndex() ? 0 : index + 1
+          );
+
+        }
+
+        function previousPhoto() {
+
+          moveTo(
+            index <= 0 ? maxIndex() : index - 1
+          );
+
+        }
+
+        function stop() {
+
+          clearInterval(timer);
+
+          timer = null;
+
+        }
+
+        function start() {
+
+          stop();
+
+          if (
+            !paused &&
+            !hovered &&
+            !document.hidden &&
+            !gallery.contains(document.activeElement) &&
+            maxIndex() > 0
+          ) {
+
+            timer = setInterval(nextPhoto, 4000);
+
+          }
+
+        }
+
+        function updateControls() {
+
+          const hasMore = maxIndex() > 0;
+
+          prev.hidden = !hasMore;
+          next.hidden = !hasMore;
+          pause.hidden = !hasMore;
+
+          pause.textContent = paused ? 'Play' : 'Pause';
+
+          updateCounter();
+
+        }
+
+        next.addEventListener('click', nextPhoto);
+
+        prev.addEventListener('click', previousPhoto);
+
+        pause.addEventListener('click', function () {
+
+          paused = !paused;
+
+          updateControls();
+
+          start();
+
+        });
+
+        gallery.addEventListener('mouseenter', function () {
+
+          hovered = true;
+
+          stop();
+
+        });
+
+        gallery.addEventListener('mouseleave', function () {
+
+          hovered = false;
+
+          start();
+
+        });
+
+        gallery.addEventListener('focusin', stop);
+
+        gallery.addEventListener('focusout', function () {
+
+          setTimeout(start, 0);
+
+        });
+
+        viewport.addEventListener('scroll', function () {
+
+          clearTimeout(scrollTimer);
+
+          scrollTimer = setTimeout(function () {
+
+            index = Math.max(
+              0,
+              Math.min(
+                maxIndex(),
+                Math.round(viewport.scrollLeft / stepWidth())
+              )
+            );
+
+            updateCounter();
+
+          }, 150);
+
+        }, { passive: true });
+
+        window.addEventListener('resize', function () {
+
+          moveTo(Math.min(index, maxIndex()));
+
+          updateControls();
+
+          start();
+
+        });
+
+        document.addEventListener('visibilitychange', start);
+
+        updateControls();
+
+        start();
+
+      });
+
+  }
+
+  if (document.readyState === 'loading') {
+
+    document.addEventListener(
+      'DOMContentLoaded',
+      initialiseGalleries
+    );
+
+  } else {
+
+    initialiseGalleries();
+
+  }
+
+})();
+</script>
