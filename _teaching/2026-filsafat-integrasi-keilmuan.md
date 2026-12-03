@@ -543,4 +543,9 @@ Students develop a conceptual model integrating philosophy of science with Islam
 - **Assignment and Assessment Rubrics** — Coming soon
 
 
+## Lecture Gallery
+
+{% include teaching-gallery.html folder="/images/teaching/filsafat-integrasi-keilmuan/" %}
+
 {% include teaching-navigation.html position="bottom" %}
+
