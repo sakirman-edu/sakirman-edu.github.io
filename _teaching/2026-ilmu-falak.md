@@ -137,88 +137,21 @@ It also introduces contemporary developments in astronomical instrumentation, di
 
 </div>
 
-
 ## Islamic Astronomy Learning Workflow
 
-<div class="falak-workflow">
+{% capture falak_steps %}
+Astronomical Foundations::Earth–Moon–Sun system, celestial sphere, coordinates, apparent motions, horizon, equator, and ecliptic.||
+Astronomical Calculation::Qibla azimuth, prayer times, lunar position, conjunction, elongation, altitude, and related calculations.||
+Observation::Field observation of qibla direction, prayer-time phenomena, crescent visibility, eclipses, and other celestial events.||
+Digital Imaging::Use of telescopes, cameras, CCD/CMOS sensors, astronomical photography, and image documentation.||
+Quantitative Analysis::Image processing, photometric analysis, contrast, sky brightness, and observational data evaluation.||
+Astronomical Interpretation::Evaluate astronomical evidence, visibility criteria, observational uncertainty, and scientific implications.||
+Islamic Legal Application::Relate astronomical evidence to hisab–rukyat, Hijri calendar determination, religious practice, and Islamic legal reasoning.
+{% endcapture %}
 
-  <div class="falak-step">
-    <div class="falak-number">1</div>
-    <strong>Astronomical Foundations</strong>
-    <span>
-      Earth–Moon–Sun system, celestial sphere, coordinates,
-      apparent motions, horizon, equator, and ecliptic.
-    </span>
-  </div>
+{% include teaching-workflow.html steps=falak_steps interval=4000 lang="en" %}
 
-  <div class="falak-arrow">→</div>
 
-  <div class="falak-step">
-    <div class="falak-number">2</div>
-    <strong>Astronomical Calculation</strong>
-    <span>
-      Qibla azimuth, prayer times, lunar position,
-      conjunction, elongation, altitude, and related calculations.
-    </span>
-  </div>
-
-  <div class="falak-arrow">→</div>
-
-  <div class="falak-step">
-    <div class="falak-number">3</div>
-    <strong>Observation</strong>
-    <span>
-      Field observation of qibla direction, prayer-time phenomena,
-      crescent visibility, eclipses, and other celestial events.
-    </span>
-  </div>
-
-  <div class="falak-arrow">→</div>
-
-  <div class="falak-step">
-    <div class="falak-number">4</div>
-    <strong>Digital Imaging</strong>
-    <span>
-      Use of telescopes, cameras, CCD/CMOS sensors,
-      astronomical photography, and image documentation.
-    </span>
-  </div>
-
-  <div class="falak-arrow">→</div>
-
-  <div class="falak-step">
-    <div class="falak-number">5</div>
-    <strong>Quantitative Analysis</strong>
-    <span>
-      Image processing, photometric analysis, contrast,
-      sky brightness, and observational data evaluation.
-    </span>
-  </div>
-
-  <div class="falak-arrow">→</div>
-
-  <div class="falak-step">
-    <div class="falak-number">6</div>
-    <strong>Astronomical Interpretation</strong>
-    <span>
-      Evaluate astronomical evidence, visibility criteria,
-      observational uncertainty, and scientific implications.
-    </span>
-  </div>
-
-  <div class="falak-arrow">→</div>
-
-  <div class="falak-step">
-    <div class="falak-number">7</div>
-    <strong>Islamic Legal Application</strong>
-    <span>
-      Relate astronomical evidence to hisab–rukyat,
-      Hijri calendar determination, religious practice,
-      and Islamic legal reasoning.
-    </span>
-  </div>
-
-</div>
 
 
 ## Course Learning Outcomes
