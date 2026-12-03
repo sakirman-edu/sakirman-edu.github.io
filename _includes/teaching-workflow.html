@@ -2,6 +2,7 @@
 <style>
 /* =========================================
    TEACHING WORKFLOW AUTO SLIDER
+   THREE FULL CARDS - RESPONSIVE LAYOUT
    ========================================= */
 
 .tw-wrapper {
@@ -9,6 +10,7 @@
   width: 100%;
   margin: 1.5rem 0 2.2rem;
   color: inherit;
+  container-type: inline-size;
 }
 
 .tw-viewport {
@@ -27,13 +29,18 @@
 .tw-track {
   display: flex;
   align-items: stretch;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
   padding: 4px 0;
 }
 
+/* =========================================
+   WORKFLOW CARDS
+   Desktop: Three Full Cards
+   ========================================= */
+
 .tw-step {
-  flex: 0 0 calc((100% - 168px) / 4);
+  flex: 0 0 calc((100% - 96px) / 3);
   min-width: 0;
   box-sizing: border-box;
   border: 1px solid rgba(127,127,127,0.30);
@@ -79,13 +86,13 @@
 .tw-description {
   display: block;
   font-size: 0.82rem;
-  line-height: 1.65;
+  line-height: 1.6;
   opacity: 0.8;
   overflow-wrap: break-word;
 }
 
 .tw-arrow {
-  flex: 0 0 35px;
+  flex: 0 0 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -147,6 +154,10 @@
   margin-left: 5px;
 }
 
+/* =========================================
+   PAGINATION DOTS
+   ========================================= */
+
 .tw-dots {
   display: flex;
   justify-content: center;
@@ -176,26 +187,28 @@
 
 /* =========================================
    RESPONSIVE LAYOUT
+   Tablet: Two Full Cards
    ========================================= */
 
-@media (max-width: 1200px) {
-  .tw-step {
-    flex-basis: calc((100% - 126px) / 3);
-  }
-}
+@container (max-width: 600px) {
 
-@media (max-width: 768px) {
   .tw-step {
-    flex-basis: calc((100% - 63px) / 2);
+    flex-basis: calc((100% - 48px) / 2);
     padding: 15px;
   }
 
   .tw-arrow {
-    flex-basis: 21px;
+    flex-basis: 24px;
   }
+
 }
 
-@media (max-width: 480px) {
+/* =========================================
+   Smartphone: One Full Card
+   ========================================= */
+
+@container (max-width: 380px) {
+
   .tw-step {
     flex-basis: 100%;
     padding: 18px;
@@ -204,9 +217,45 @@
   .tw-arrow {
     display: none;
   }
+
 }
 
+/* =========================================
+   FALLBACK FOR OLDER BROWSERS
+   ========================================= */
+
+@supports not (container-type: inline-size) {
+
+  @media (max-width: 768px) {
+
+    .tw-step {
+      flex-basis: calc((100% - 48px) / 2);
+      padding: 15px;
+    }
+
+  }
+
+  @media (max-width: 480px) {
+
+    .tw-step {
+      flex-basis: 100%;
+      padding: 18px;
+    }
+
+    .tw-arrow {
+      display: none;
+    }
+
+  }
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+
 @media (prefers-reduced-motion: reduce) {
+
   .tw-viewport {
     scroll-behavior: auto;
   }
@@ -216,6 +265,7 @@
   .tw-dot {
     transition: none;
   }
+
 }
 </style>
 
