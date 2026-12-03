@@ -1,0 +1,708 @@
+
+<style>
+/* =========================================
+   TEACHING WORKFLOW AUTO SLIDER
+   ========================================= */
+
+.tw-wrapper {
+  position: relative;
+  width: 100%;
+  margin: 1.5rem 0 2.2rem;
+  color: inherit;
+}
+
+.tw-viewport {
+  width: 100%;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.tw-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.tw-track {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  padding: 4px 0;
+}
+
+.tw-step {
+  flex: 0 0 calc((100% - 168px) / 4);
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid rgba(127,127,127,0.30);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-snap-align: start;
+  background: rgba(127,127,127,0.035);
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.tw-step:hover {
+  border-color: #0099b5;
+  background: rgba(0,153,181,0.045);
+}
+
+.tw-number {
+  width: 34px;
+  height: 34px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.tw-step strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.tw-description {
+  display: block;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  opacity: 0.8;
+  overflow-wrap: break-word;
+}
+
+.tw-arrow {
+  flex: 0 0 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  opacity: 0.5;
+  user-select: none;
+}
+
+/* =========================================
+   NAVIGATION CONTROLS
+   ========================================= */
+
+.tw-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.tw-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid rgba(127,127,127,0.35);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tw-button:hover {
+  background: rgba(0,153,181,0.12);
+  border-color: #0099b5;
+  color: #0099b5;
+}
+
+.tw-button:focus-visible {
+  outline: 2px solid #0099b5;
+  outline-offset: 3px;
+}
+
+.tw-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.tw-counter {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+  margin-left: 5px;
+}
+
+.tw-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.tw-dot {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: rgba(127,127,127,0.35);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tw-dot.active {
+  width: 22px;
+  border-radius: 8px;
+  background: #0099b5;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+   ========================================= */
+
+@media (max-width: 1200px) {
+  .tw-step {
+    flex-basis: calc((100% - 126px) / 3);
+  }
+}
+
+@media (max-width: 768px) {
+  .tw-step {
+    flex-basis: calc((100% - 63px) / 2);
+    padding: 15px;
+  }
+
+  .tw-arrow {
+    flex-basis: 21px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tw-step {
+    flex-basis: 100%;
+    padding: 18px;
+  }
+
+  .tw-arrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-viewport {
+    scroll-behavior: auto;
+  }
+
+  .tw-step,
+  .tw-button,
+  .tw-dot {
+    transition: none;
+  }
+}
+</style>
+
+{% assign workflow_steps = include.steps | split: "||" %}
+
+<div class="tw-wrapper"
+     data-interval="{{ include.interval | default: 4000 }}"
+     data-language="{{ include.lang | default: 'en' }}">
+
+  <div class="tw-viewport"
+       tabindex="0"
+       aria-label="Learning workflow">
+
+    <div class="tw-track">
+
+      {% for item in workflow_steps %}
+
+        {% assign step = item | split: "::" %}
+
+        <div class="tw-step">
+
+          <div class="tw-number">
+            {{ forloop.index }}
+          </div>
+
+          <strong>
+            {{ step[0] | strip | escape }}
+          </strong>
+
+          <span class="tw-description">
+            {{ step[1] | strip | escape }}
+          </span>
+
+        </div>
+
+        {% unless forloop.last %}
+          <div class="tw-arrow" aria-hidden="true">
+            &rarr;
+          </div>
+        {% endunless %}
+
+      {% endfor %}
+
+    </div>
+  </div>
+
+  <div class="tw-dots"></div>
+
+  <div class="tw-controls">
+
+    <button type="button"
+            class="tw-button tw-prev"
+            aria-label="Previous">
+      &#10094;
+    </button>
+
+    <button type="button"
+            class="tw-button tw-toggle">
+      &#10074;&#10074; Pause
+    </button>
+
+    <button type="button"
+            class="tw-button tw-next"
+            aria-label="Next">
+      &#10095;
+    </button>
+
+    <span class="tw-counter"></span>
+
+  </div>
+
+</div>
+
+<script>
+(function () {
+
+  function initializeWorkflows() {
+
+    const workflows =
+      document.querySelectorAll(".tw-wrapper");
+
+    workflows.forEach(function (root) {
+
+      if (root.dataset.initialized === "true") {
+        return;
+      }
+
+      root.dataset.initialized = "true";
+
+      const viewport =
+        root.querySelector(".tw-viewport");
+
+      const steps =
+        Array.from(root.querySelectorAll(".tw-step"));
+
+      const prev =
+        root.querySelector(".tw-prev");
+
+      const next =
+        root.querySelector(".tw-next");
+
+      const toggle =
+        root.querySelector(".tw-toggle");
+
+      const counter =
+        root.querySelector(".tw-counter");
+
+      const dots =
+        root.querySelector(".tw-dots");
+
+      const interval =
+        Math.max(1000, Number(root.dataset.interval) || 4000);
+
+      const isIndonesian =
+        root.dataset.language === "id";
+
+      const reducedMotion =
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+      let index = 0;
+      let timer = null;
+      let scrollTimer = null;
+      let playing = !reducedMotion;
+      let hovering = false;
+      let focusing = false;
+      let targets = [];
+
+      if (steps.length === 0) return;
+
+      viewport.setAttribute(
+        "aria-label",
+        isIndonesian
+          ? "Alur pembelajaran"
+          : "Learning workflow"
+      );
+
+      prev.setAttribute(
+        "aria-label",
+        isIndonesian ? "Sebelumnya" : "Previous"
+      );
+
+      next.setAttribute(
+        "aria-label",
+        isIndonesian ? "Selanjutnya" : "Next"
+      );
+
+      function buildTargets() {
+
+        const maximum =
+          Math.max(
+            0,
+            viewport.scrollWidth -
+            viewport.clientWidth
+          );
+
+        const first =
+          steps[0].offsetLeft;
+
+        targets = [];
+
+        steps.forEach(function (step) {
+
+          const position =
+            Math.min(
+              maximum,
+              Math.max(0, step.offsetLeft - first)
+            );
+
+          if (
+            targets.length === 0 ||
+            Math.abs(
+              targets[targets.length - 1] - position
+            ) > 2
+          ) {
+            targets.push(position);
+          }
+
+        });
+
+        index = Math.min(
+          index,
+          targets.length - 1
+        );
+
+        prev.disabled = targets.length <= 1;
+        next.disabled = targets.length <= 1;
+        toggle.disabled = targets.length <= 1;
+
+        createDots();
+      }
+
+      function createDots() {
+
+        dots.innerHTML = "";
+
+        targets.forEach(function (_, i) {
+
+          const button =
+            document.createElement("button");
+
+          button.type = "button";
+          button.className = "tw-dot";
+
+          button.setAttribute(
+            "aria-label",
+            (isIndonesian ? "Posisi " : "Position ") +
+            (i + 1)
+          );
+
+          button.addEventListener("click", function () {
+            goTo(i);
+            startAuto();
+          });
+
+          dots.appendChild(button);
+
+        });
+
+      }
+
+      function updateCounter() {
+
+        const viewportRect =
+          viewport.getBoundingClientRect();
+
+        const visible = [];
+
+        steps.forEach(function (step, i) {
+
+          const rect =
+            step.getBoundingClientRect();
+
+          const overlap =
+            Math.min(rect.right, viewportRect.right) -
+            Math.max(rect.left, viewportRect.left);
+
+          if (overlap >= rect.width * 0.5) {
+            visible.push(i + 1);
+          }
+
+        });
+
+        if (visible.length > 0) {
+
+          const first = visible[0];
+
+          const last =
+            visible[visible.length - 1];
+
+          counter.textContent =
+            (first === last
+              ? first
+              : first + "–" + last) +
+            " / " + steps.length;
+
+        }
+
+        Array.from(dots.children)
+          .forEach(function (dot, i) {
+
+            dot.classList.toggle(
+              "active",
+              i === index
+            );
+
+            dot.setAttribute(
+              "aria-current",
+              i === index ? "true" : "false"
+            );
+
+          });
+
+      }
+
+      function goTo(position, instant) {
+
+        if (targets.length === 0) return;
+
+        index =
+          (position + targets.length) %
+          targets.length;
+
+        viewport.scrollTo({
+          left: targets[index],
+          behavior:
+            instant || reducedMotion
+              ? "instant"
+              : "smooth"
+        });
+
+        updateCounter();
+
+      }
+
+      function nextSlide() {
+        goTo(index + 1);
+      }
+
+      function previousSlide() {
+        goTo(index - 1);
+      }
+
+      function stopAuto() {
+
+        if (timer !== null) {
+          clearInterval(timer);
+          timer = null;
+        }
+
+      }
+
+      function startAuto() {
+
+        stopAuto();
+
+        if (
+          !playing ||
+          hovering ||
+          focusing ||
+          document.hidden ||
+          targets.length <= 1
+        ) {
+          return;
+        }
+
+        timer = setInterval(
+          nextSlide,
+          interval
+        );
+
+      }
+
+      function updateToggle() {
+
+        toggle.textContent = playing
+          ? (isIndonesian
+              ? "❚❚ Jeda"
+              : "❚❚ Pause")
+          : (isIndonesian
+              ? "▶ Putar"
+              : "▶ Play");
+
+        toggle.setAttribute(
+          "aria-label",
+          playing
+            ? (isIndonesian
+                ? "Jeda animasi"
+                : "Pause animation")
+            : (isIndonesian
+                ? "Putar animasi"
+                : "Play animation")
+        );
+
+      }
+
+      prev.addEventListener("click", function () {
+
+        previousSlide();
+        startAuto();
+
+      });
+
+      next.addEventListener("click", function () {
+
+        nextSlide();
+        startAuto();
+
+      });
+
+      toggle.addEventListener("click", function () {
+
+        playing = !playing;
+
+        updateToggle();
+        startAuto();
+
+      });
+
+      root.addEventListener("mouseenter", function () {
+
+        hovering = true;
+        stopAuto();
+
+      });
+
+      root.addEventListener("mouseleave", function () {
+
+        hovering = false;
+        startAuto();
+
+      });
+
+      root.addEventListener("focusin", function () {
+
+        focusing = true;
+        stopAuto();
+
+      });
+
+      root.addEventListener("focusout", function (event) {
+
+        if (!root.contains(event.relatedTarget)) {
+
+          focusing = false;
+          startAuto();
+
+        }
+
+      });
+
+      viewport.addEventListener(
+        "scroll",
+        function () {
+
+          clearTimeout(scrollTimer);
+
+          scrollTimer = setTimeout(function () {
+
+            let closest = 0;
+            let distance = Infinity;
+
+            targets.forEach(function (target, i) {
+
+              const difference =
+                Math.abs(
+                  viewport.scrollLeft - target
+                );
+
+              if (difference < distance) {
+
+                closest = i;
+                distance = difference;
+
+              }
+
+            });
+
+            index = closest;
+            updateCounter();
+
+          }, 120);
+
+        },
+        { passive: true }
+      );
+
+      document.addEventListener(
+        "visibilitychange",
+        function () {
+          startAuto();
+        }
+      );
+
+      function refresh() {
+
+        buildTargets();
+        goTo(index, true);
+        updateToggle();
+        startAuto();
+
+      }
+
+      window.addEventListener(
+        "resize",
+        refresh
+      );
+
+      refresh();
+
+    });
+
+  }
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      initializeWorkflows
+    );
+
+  } else {
+
+    initializeWorkflows();
+
+  }
+
+})();
+</script>
