@@ -436,4 +436,10 @@ Assessment may include:
 - **Assessment Rubrics** — Coming soon
 
 
+
+## Lecture Gallery
+
+{% include teaching-gallery.html folder="/images/teaching/fiqih-ekoteologi/" %}
+
 {% include teaching-navigation.html position="bottom" %}
+
