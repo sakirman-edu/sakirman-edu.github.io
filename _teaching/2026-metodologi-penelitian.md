@@ -485,4 +485,10 @@ Assessment may include:
 - **Research Ethics and Academic Integrity Guide** — Coming soon
 
 
+
+## Lecture Gallery
+
+{% include teaching-gallery.html folder="/images/teaching/metodologi-penelitian-disertasi/" %}
+
 {% include teaching-navigation.html position="bottom" %}
+
