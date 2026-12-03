@@ -418,4 +418,10 @@ Assessment may include:
 - **Assessment Rubrics** — Coming soon
 
 
+
+## Lecture Gallery
+
+{% include teaching-gallery.html folder="/images/teaching/filsafat-hukum-islam/" %}
+
 {% include teaching-navigation.html position="bottom" %}
+
