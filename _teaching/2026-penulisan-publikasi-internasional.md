@@ -447,4 +447,10 @@ Assessment may include:
 - **Assessment Rubrics** — Coming soon
 
 
+
+## Lecture Gallery
+
+{% include teaching-gallery.html folder="/images/teaching/penulisan-publikasi-internasional/" %}
+
 {% include teaching-navigation.html position="bottom" %}
+
