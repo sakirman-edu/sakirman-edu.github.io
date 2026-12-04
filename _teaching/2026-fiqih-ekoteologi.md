@@ -144,86 +144,22 @@ The course addresses sustainable consumption, reproductive health, climate chang
 </div>
 
 
+
 ## Ecotheological Framework
 
-<div class="ecotheology-workflow">
+{% capture ecotheology_steps %}
+Theology::Establishes the ethical and theological relationship between humans, family life, creation, and environmental responsibility.||
+Maqāṣid al-Syarī‘ah::Connects ecological responsibility with protection, welfare, justice, and the objectives of Islamic law.||
+Qawā‘id Fiqhiyyah::Provides Islamic legal maxims for evaluating harm, benefit, responsibility, and ecological conduct.||
+Family::Places ecological ethics within consumption, reproduction, marriage, family resilience, and intergenerational responsibility.||
+Ecology::Examines climate change, environmental degradation, natural resources, disasters, and ecological vulnerability.||
+Justice::Integrates ecological justice, gender justice, social protection, and equitable access to environmental resources.||
+Sustainability::Develops a contemporary Islamic family-law framework oriented toward sustainable and responsible family life.
+{% endcapture %}
 
-  <div class="ecotheology-step">
-    <div class="ecotheology-number">1</div>
-    <strong>Theology</strong>
-    <span>
-      Establishes the ethical and theological relationship between
-      humans, family life, creation, and environmental responsibility.
-    </span>
-  </div>
+{% include teaching-workflow.html steps=ecotheology_steps interval=4000 lang="en" %}
 
-  <div class="ecotheology-arrow">→</div>
 
-  <div class="ecotheology-step">
-    <div class="ecotheology-number">2</div>
-    <strong>Maqāṣid al-Syarī‘ah</strong>
-    <span>
-      Connects ecological responsibility with protection,
-      welfare, justice, and the objectives of Islamic law.
-    </span>
-  </div>
-
-  <div class="ecotheology-arrow">→</div>
-
-  <div class="ecotheology-step">
-    <div class="ecotheology-number">3</div>
-    <strong>Qawā‘id Fiqhiyyah</strong>
-    <span>
-      Provides Islamic legal maxims for evaluating harm,
-      benefit, responsibility, and ecological conduct.
-    </span>
-  </div>
-
-  <div class="ecotheology-arrow">→</div>
-
-  <div class="ecotheology-step">
-    <div class="ecotheology-number">4</div>
-    <strong>Family</strong>
-    <span>
-      Places ecological ethics within consumption, reproduction,
-      marriage, family resilience, and intergenerational responsibility.
-    </span>
-  </div>
-
-  <div class="ecotheology-arrow">→</div>
-
-  <div class="ecotheology-step">
-    <div class="ecotheology-number">5</div>
-    <strong>Ecology</strong>
-    <span>
-      Examines climate change, environmental degradation,
-      natural resources, disasters, and ecological vulnerability.
-    </span>
-  </div>
-
-  <div class="ecotheology-arrow">→</div>
-
-  <div class="ecotheology-step">
-    <div class="ecotheology-number">6</div>
-    <strong>Justice</strong>
-    <span>
-      Integrates ecological justice, gender justice, social protection,
-      and equitable access to environmental resources.
-    </span>
-  </div>
-
-  <div class="ecotheology-arrow">→</div>
-
-  <div class="ecotheology-step">
-    <div class="ecotheology-number">7</div>
-    <strong>Sustainability</strong>
-    <span>
-      Develops a contemporary Islamic family-law framework
-      oriented toward sustainable and responsible family life.
-    </span>
-  </div>
-
-</div>
 
 
 ## Course Learning Outcomes
