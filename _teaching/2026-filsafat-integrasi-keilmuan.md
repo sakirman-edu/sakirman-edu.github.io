@@ -184,6 +184,7 @@ Particular emphasis is placed on the relevance of these perspectives to **Islami
 </div>
 
 
+
 ## Integration of Knowledge Framework
 
 <div class="integration-sources">
@@ -210,51 +211,16 @@ Particular emphasis is placed on the relevance of these perspectives to **Islami
   ↓
 </div>
 
-<div class="integration-workflow">
+{% capture integration_steps %}
+Integration–Interconnection::Establishes dialogue and interaction between religious knowledge, social sciences, humanities, and other disciplines.||
+Interdisciplinary Approach::Combines multiple disciplinary perspectives to analyze complex legal, social, cultural, ecological, and family issues.||
+Contextual Analysis::Connects philosophical and theoretical foundations with contemporary Muslim social realities.||
+Islamic Family Law Research::Produces integrative research frameworks for contemporary issues in Hukum Keluarga Islam.
+{% endcapture %}
 
-  <div class="integration-step">
-    <div class="integration-number">1</div>
-    <strong>Integration–Interconnection</strong>
-    <span>
-      Establishes dialogue and interaction between religious knowledge,
-      social sciences, humanities, and other disciplines.
-    </span>
-  </div>
+{% include teaching-workflow.html steps=integration_steps interval=4000 lang="en" %}
 
-  <div class="integration-arrow">→</div>
 
-  <div class="integration-step">
-    <div class="integration-number">2</div>
-    <strong>Interdisciplinary Approach</strong>
-    <span>
-      Combines multiple disciplinary perspectives to analyze complex
-      legal, social, cultural, ecological, and family issues.
-    </span>
-  </div>
-
-  <div class="integration-arrow">→</div>
-
-  <div class="integration-step">
-    <div class="integration-number">3</div>
-    <strong>Contextual Analysis</strong>
-    <span>
-      Connects philosophical and theoretical foundations with
-      contemporary Muslim social realities.
-    </span>
-  </div>
-
-  <div class="integration-arrow">→</div>
-
-  <div class="integration-step">
-    <div class="integration-number">4</div>
-    <strong>Islamic Family Law Research</strong>
-    <span>
-      Produces integrative research frameworks for contemporary
-      issues in Hukum Keluarga Islam.
-    </span>
-  </div>
-
-</div>
 
 
 ## Course Learning Outcomes
