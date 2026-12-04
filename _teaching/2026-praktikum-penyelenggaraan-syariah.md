@@ -150,74 +150,20 @@ Particular emphasis is placed on administrative procedures, document analysis, c
 </div>
 
 
+
 ## Service and Practice Workflow
 
-<div class="practice-workflow">
+{% capture practice_steps %}
+KUA Services::Marriage registration, document verification, guidance, guardianship, and family services.||
+SIMKAH Administration::Digital data entry, identity verification, marriage records, and administrative reporting.||
+Religious Court Practice::Case registration, pleadings, mediation, evidence, decisions, and court administration.||
+Institutional Services::Ministry of Religious Affairs, Hajj and Umrah, zakat, waqf, BP4, and related services.||
+Field Practice and Portfolio::Observation, case simulation, institutional analysis, and comprehensive practicum portfolio.
+{% endcapture %}
 
-  <div class="practice-step">
-    <div class="practice-number">1</div>
-    <div class="practice-content">
-      <strong>KUA Services</strong>
-      <span>
-        Marriage registration, document verification, guidance,
-        guardianship, and family services
-      </span>
-    </div>
-  </div>
+{% include teaching-workflow.html steps=practice_steps interval=4000 lang="en" %}
 
-  <div class="practice-arrow">→</div>
 
-  <div class="practice-step">
-    <div class="practice-number">2</div>
-    <div class="practice-content">
-      <strong>SIMKAH Administration</strong>
-      <span>
-        Digital data entry, identity verification, marriage records,
-        and administrative reporting
-      </span>
-    </div>
-  </div>
-
-  <div class="practice-arrow">→</div>
-
-  <div class="practice-step">
-    <div class="practice-number">3</div>
-    <div class="practice-content">
-      <strong>Religious Court Practice</strong>
-      <span>
-        Case registration, pleadings, mediation, evidence,
-        decisions, and court administration
-      </span>
-    </div>
-  </div>
-
-  <div class="practice-arrow">→</div>
-
-  <div class="practice-step">
-    <div class="practice-number">4</div>
-    <div class="practice-content">
-      <strong>Institutional Services</strong>
-      <span>
-        Ministry of Religious Affairs, Hajj and Umrah,
-        zakat, waqf, BP4, and related services
-      </span>
-    </div>
-  </div>
-
-  <div class="practice-arrow">→</div>
-
-  <div class="practice-step">
-    <div class="practice-number">5</div>
-    <div class="practice-content">
-      <strong>Field Practice and Portfolio</strong>
-      <span>
-        Observation, case simulation, institutional analysis,
-        and comprehensive practicum portfolio
-      </span>
-    </div>
-  </div>
-
-</div>
 
 
 ## Course Learning Outcomes
