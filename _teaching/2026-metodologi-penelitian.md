@@ -1,3 +1,4 @@
+
 ---
 title: "Metodologi Penelitian Disertasi"
 collection: teaching
@@ -10,78 +11,7 @@ location: "Metro, Lampung, Indonesia"
 description: "Doctoral course on advanced dissertation research methodology, academic integrity, research ethics, literature review, research design, data analysis, and dissertation proposal development."
 ---
 
-<style>
-.research-workflow {
-  display: flex;
-  align-items: stretch;
-  gap: 0.65rem;
-  margin: 1.5rem 0 2.2rem 0;
-  overflow-x: auto;
-  padding-bottom: 0.4rem;
-}
-
-.research-step {
-  flex: 1 1 155px;
-  min-width: 150px;
-  border: 1px solid rgba(127, 127, 127, 0.28);
-  border-radius: 12px;
-  padding: 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-}
-
-.research-number {
-  width: 30px;
-  height: 30px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.82rem;
-  font-weight: 700;
-  opacity: 0.8;
-}
-
-.research-step strong {
-  font-size: 0.92rem;
-  line-height: 1.35;
-}
-
-.research-step span {
-  font-size: 0.78rem;
-  line-height: 1.5;
-  opacity: 0.75;
-}
-
-.research-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
-  opacity: 0.5;
-}
-
-@media (max-width: 900px) {
-  .research-workflow {
-    flex-direction: column;
-  }
-
-  .research-step {
-    min-width: 0;
-  }
-
-  .research-arrow {
-    transform: rotate(90deg);
-    height: 20px;
-  }
-}
-</style>
-
-
 {% include teaching-navigation.html position="top" %}
-
 
 ## Course Overview
 
@@ -90,7 +20,6 @@ Doctoral course in the **Islamic Law (Ilmu Syariah)** program focusing on advanc
 The course equips doctoral students with the conceptual, methodological, ethical, and technical foundations required to design rigorous and original dissertation research. It covers **academic integrity, research ethics, epistemological paradigms, quantitative, qualitative, and mixed-methods approaches, systematic literature review, research gap identification, theoretical construction, sampling, instrument development, data analysis, validity, reliability, and triangulation**.
 
 Particular emphasis is placed on transforming an academic problem into a defensible dissertation proposal with clear originality, methodological coherence, interdisciplinary relevance, and scholarly contribution.
-
 
 ## Course Information
 
@@ -144,88 +73,19 @@ Particular emphasis is placed on transforming an academic problem into a defensi
 
 </div>
 
-
 ## Dissertation Research Workflow
 
-<div class="research-workflow">
+{% capture dissertation_steps %}
+Academic Problem::Identify a significant scholarly problem, empirical tension, or theoretical issue requiring doctoral investigation.||
+Literature & Research Gap::Map reputable literature, previous findings, debates, limitations, and unresolved questions.||
+Novelty::Establish the original contribution, new perspective, conceptual development, or methodological contribution.||
+Theoretical Framework::Develop the theoretical foundation, conceptual model, hypotheses, propositions, or analytical framework.||
+Research Design::Determine paradigm, approach, unit of analysis, sampling, instruments, data sources, and procedures.||
+Data Analysis::Apply appropriate quantitative, qualitative, or mixed-methods analytical techniques.||
+Dissertation Proposal::Integrate the academic problem, novelty, theory, method, ethics, and contribution into a defensible proposal.
+{% endcapture %}
 
-  <div class="research-step">
-    <div class="research-number">1</div>
-    <strong>Academic Problem</strong>
-    <span>
-      Identify a significant scholarly problem, empirical tension,
-      or theoretical issue requiring doctoral investigation.
-    </span>
-  </div>
-
-  <div class="research-arrow">→</div>
-
-  <div class="research-step">
-    <div class="research-number">2</div>
-    <strong>Literature & Research Gap</strong>
-    <span>
-      Map reputable literature, previous findings, debates,
-      limitations, and unresolved questions.
-    </span>
-  </div>
-
-  <div class="research-arrow">→</div>
-
-  <div class="research-step">
-    <div class="research-number">3</div>
-    <strong>Novelty</strong>
-    <span>
-      Establish the original contribution, new perspective,
-      conceptual development, or methodological contribution.
-    </span>
-  </div>
-
-  <div class="research-arrow">→</div>
-
-  <div class="research-step">
-    <div class="research-number">4</div>
-    <strong>Theoretical Framework</strong>
-    <span>
-      Develop the theoretical foundation, conceptual model,
-      hypotheses, propositions, or analytical framework.
-    </span>
-  </div>
-
-  <div class="research-arrow">→</div>
-
-  <div class="research-step">
-    <div class="research-number">5</div>
-    <strong>Research Design</strong>
-    <span>
-      Determine paradigm, approach, unit of analysis,
-      sampling, instruments, data sources, and procedures.
-    </span>
-  </div>
-
-  <div class="research-arrow">→</div>
-
-  <div class="research-step">
-    <div class="research-number">6</div>
-    <strong>Data Analysis</strong>
-    <span>
-      Apply appropriate quantitative, qualitative,
-      or mixed-methods analytical techniques.
-    </span>
-  </div>
-
-  <div class="research-arrow">→</div>
-
-  <div class="research-step">
-    <div class="research-number">7</div>
-    <strong>Dissertation Proposal</strong>
-    <span>
-      Integrate the academic problem, novelty, theory,
-      method, ethics, and contribution into a defensible proposal.
-    </span>
-  </div>
-
-</div>
-
+{% include teaching-workflow.html steps=dissertation_steps interval=4000 lang="en" %}
 
 ## Course Learning Outcomes
 
@@ -243,7 +103,6 @@ By the end of the course, students are expected to be able to:
 10. Evaluate validity, reliability, trustworthiness, and triangulation in doctoral research.
 11. Prepare an integrated, methodologically coherent dissertation proposal.
 12. Present and defend a dissertation proposal in an academic seminar setting.
-
 
 ## Course Materials
 
@@ -413,7 +272,6 @@ By the end of the course, students are expected to be able to:
 
 </div>
 
-
 ## Learning Approach
 
 The course emphasizes doctoral-level research competence through:
@@ -429,7 +287,6 @@ The course emphasizes doctoral-level research competence through:
 - Peer review
 - Dissertation proposal development
 - Proposal seminar simulation
-
 
 ## Key Assignments
 
@@ -453,7 +310,6 @@ Students prepare a complete dissertation proposal demonstrating originality, met
 
 Students present and defend their dissertation proposals in a simulated doctoral seminar.
 
-
 ## Assessment
 
 Assessment may include:
@@ -467,7 +323,6 @@ Assessment may include:
 - Dissertation proposal project
 - Proposal seminar presentation
 - Final Examination (UAS)
-
 
 ## Learning Resources
 
@@ -484,11 +339,8 @@ Assessment may include:
 - **Proposal Seminar Rubric** — Coming soon
 - **Research Ethics and Academic Integrity Guide** — Coming soon
 
-
-
 ## Lecture Gallery
 
 {% include teaching-gallery.html folder="/images/teaching/metodologi-penelitian-disertasi/" %}
 
 {% include teaching-navigation.html position="bottom" %}
-
