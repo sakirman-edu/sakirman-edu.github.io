@@ -144,86 +144,22 @@ Particular emphasis is placed on producing academically rigorous manuscripts tha
 </div>
 
 
+
 ## International Publication Workflow
 
-<div class="publication-workflow">
+{% capture publication_steps %}
+Research Idea::Identify a focused academic problem and define the article's scholarly direction.||
+Literature Mapping::Search, organize, compare, and map relevant international literature and previous studies.||
+Research Gap & Novelty::Identify unresolved issues and formulate the article's original contribution.||
+Manuscript Development::Develop the introduction, literature review, method, findings, discussion, conclusion, and abstract.||
+Target Journal::Select an appropriate journal based on scope, audience, indexing, format, and author guidelines.||
+Peer Review & Revision::Conduct internal review, peer feedback, editing, formatting, and manuscript refinement.||
+Submission::Prepare the final files and submit the manuscript through the target journal's submission system.
+{% endcapture %}
 
-  <div class="publication-step">
-    <div class="publication-number">1</div>
-    <strong>Research Idea</strong>
-    <span>
-      Identify a focused academic problem and define the article's
-      scholarly direction.
-    </span>
-  </div>
+{% include teaching-workflow.html steps=publication_steps interval=4000 lang="en" %}
 
-  <div class="publication-arrow">→</div>
 
-  <div class="publication-step">
-    <div class="publication-number">2</div>
-    <strong>Literature Mapping</strong>
-    <span>
-      Search, organize, compare, and map relevant international
-      literature and previous studies.
-    </span>
-  </div>
-
-  <div class="publication-arrow">→</div>
-
-  <div class="publication-step">
-    <div class="publication-number">3</div>
-    <strong>Research Gap & Novelty</strong>
-    <span>
-      Identify unresolved issues and formulate the article's
-      original contribution.
-    </span>
-  </div>
-
-  <div class="publication-arrow">→</div>
-
-  <div class="publication-step">
-    <div class="publication-number">4</div>
-    <strong>Manuscript Development</strong>
-    <span>
-      Develop the introduction, literature review, method,
-      findings, discussion, conclusion, and abstract.
-    </span>
-  </div>
-
-  <div class="publication-arrow">→</div>
-
-  <div class="publication-step">
-    <div class="publication-number">5</div>
-    <strong>Target Journal</strong>
-    <span>
-      Select an appropriate journal based on scope, audience,
-      indexing, format, and author guidelines.
-    </span>
-  </div>
-
-  <div class="publication-arrow">→</div>
-
-  <div class="publication-step">
-    <div class="publication-number">6</div>
-    <strong>Peer Review & Revision</strong>
-    <span>
-      Conduct internal review, peer feedback, editing,
-      formatting, and manuscript refinement.
-    </span>
-  </div>
-
-  <div class="publication-arrow">→</div>
-
-  <div class="publication-step">
-    <div class="publication-number">7</div>
-    <strong>Submission</strong>
-    <span>
-      Prepare the final files and submit the manuscript
-      through the target journal's submission system.
-    </span>
-  </div>
-
-</div>
 
 
 ## Course Learning Outcomes
