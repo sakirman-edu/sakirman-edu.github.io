@@ -144,69 +144,20 @@ Particular emphasis is placed on **maqāṣid al-syarī‘ah, theories of justic
 </div>
 
 
+
 ## Philosophical Framework
 
-<div class="philosophy-workflow">
+{% capture philosophy_steps %}
+Ontology::Examines the nature, existence, scope, and fundamental reality of Islamic law.||
+Epistemology::Explores the sources, methods, authority, and justification of Islamic legal knowledge.||
+Axiology::Analyzes the values, purposes, justice, ethics, and social orientation of Islamic law.||
+Maqāṣid al-Syarī‘ah::Connects Islamic legal reasoning with objectives, welfare, justice, and public interest.||
+Ijtihad::Applies philosophical and methodological reasoning to derive and reconstruct legal responses.||
+Contemporary Islamic Law::Reconstructs Islamic legal thought in response to contemporary legal, social, and ethical challenges.
+{% endcapture %}
 
-  <div class="philosophy-step">
-    <div class="philosophy-number">1</div>
-    <strong>Ontology</strong>
-    <span>
-      Examines the nature, existence, scope, and fundamental reality of Islamic law.
-    </span>
-  </div>
+{% include teaching-workflow.html steps=philosophy_steps interval=4000 lang="en" %}
 
-  <div class="philosophy-arrow">→</div>
-
-  <div class="philosophy-step">
-    <div class="philosophy-number">2</div>
-    <strong>Epistemology</strong>
-    <span>
-      Explores the sources, methods, authority, and justification of Islamic legal knowledge.
-    </span>
-  </div>
-
-  <div class="philosophy-arrow">→</div>
-
-  <div class="philosophy-step">
-    <div class="philosophy-number">3</div>
-    <strong>Axiology</strong>
-    <span>
-      Analyzes the values, purposes, justice, ethics, and social orientation of Islamic law.
-    </span>
-  </div>
-
-  <div class="philosophy-arrow">→</div>
-
-  <div class="philosophy-step">
-    <div class="philosophy-number">4</div>
-    <strong>Maqāṣid al-Syarī‘ah</strong>
-    <span>
-      Connects Islamic legal reasoning with objectives, welfare, justice, and public interest.
-    </span>
-  </div>
-
-  <div class="philosophy-arrow">→</div>
-
-  <div class="philosophy-step">
-    <div class="philosophy-number">5</div>
-    <strong>Ijtihad</strong>
-    <span>
-      Applies philosophical and methodological reasoning to derive and reconstruct legal responses.
-    </span>
-  </div>
-
-  <div class="philosophy-arrow">→</div>
-
-  <div class="philosophy-step">
-    <div class="philosophy-number">6</div>
-    <strong>Contemporary Islamic Law</strong>
-    <span>
-      Reconstructs Islamic legal thought in response to contemporary legal, social, and ethical challenges.
-    </span>
-  </div>
-
-</div>
 
 
 ## Course Learning Outcomes
