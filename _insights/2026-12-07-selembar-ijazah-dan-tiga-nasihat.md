@@ -1,4 +1,3 @@
-
 ---
 title: "Enam Tahun Berselang: Selembar Ijazah dan Tiga Nasihat Kehidupan"
 date: 2026-12-07
