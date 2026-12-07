@@ -2,11 +2,9 @@
 ---
 title: "Enam Tahun Berselang: Selembar Ijazah dan Tiga Nasihat Kehidupan"
 date: 2026-12-07
-category: "Reflection"
+category: "Opinion"
 excerpt: "Kembali ke almamater setelah enam tahun kelulusan, menjemput selembar ijazah dan menemukan tiga nasihat berharga tentang ikhtiar, ketulusan, dan integritas."
 ---
-
-*Semarang, 7 Desember 2026*
 
 Waktu rupanya berjalan lebih cepat daripada yang kita sadari. Enam tahun telah berlalu sejak saya menyelesaikan studi pada Program Doktor Studi Islam UIN Walisongo Semarang, Oktober 2020. Hari ini, saya kembali menapaki halaman kampus yang pernah menjadi bagian penting dari perjalanan intelektual saya. Bukan untuk mengikuti perkuliahan, menemui promotor, ataupun mempertahankan argumentasi di hadapan para penguji, melainkan untuk mengambil selembar ijazah yang baru sempat saya jemput setelah enam tahun kelulusan.
 
