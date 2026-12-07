@@ -1,10 +1,10 @@
+
 # Welcome to Jekyll!
 #
 # Global configuration for:
 # https://sakirman-edu.github.io/
 #
 # Academic profile of Dr. Sakirman, M.S.I.
-
 
 # =========================================================
 # BASIC SITE SETTINGS
@@ -24,7 +24,6 @@ baseurl                  : ""
 
 repository               : "sakirman-edu/sakirman-edu.github.io"
 
-
 # =========================================================
 # SITE AUTHOR
 # =========================================================
@@ -32,123 +31,71 @@ repository               : "sakirman-edu/sakirman-edu.github.io"
 author:
 
   avatar           : "sakirman-profile.jpg"
-
   name             : "Dr. Sakirman, M.S.I."
-
   pronouns         :
-
   bio              : "Researcher in Islamic Law and Islamic Astronomy, focusing on crescent visibility, twilight (syafaq), hisab-rukyat, and Hijri calendar studies."
-
   location         : "Metro, Lampung, Indonesia"
-
   employer         : "UIN Jurai Siwo Lampung"
-
   uri              : "https://sakirman-edu.github.io/"
-
   email            : "sakirman@metrouniv.ac.id"
-
 
   # =======================================================
   # ACADEMIC PROFILES
   # =======================================================
 
   academia         :
-
   arxiv            :
-
   googlescholar    : "https://scholar.google.com/citations?hl=en&user=eCtpuO8AAAAJ"
-
   inspire-hep      :
-
   impactstory      :
-
   orcid            : "https://orcid.org/0000-0002-9867-6505"
-
   semantic         :
-
   ssrn             :
-
   pubmed           :
-
   researchgate     : "https://www.researchgate.net/profile/Sakirman-Msi"
-
   scopus           : "https://www.scopus.com/authid/detail.uri?authorId=58665475300"
-
   zotero           :
-
 
   # =======================================================
   # REPOSITORIES
   # =======================================================
 
   bitbucket        :
-
   codepen          :
-
   dribbble         :
-
   github           : "sakirman-edu"
-
   kaggle           :
-
   stackoverflow    :
-
 
   # =======================================================
   # SOCIAL MEDIA
   # =======================================================
 
   artstation       :
-
   bluesky          :
-
   facebook         :
-
   flickr           :
-
   foursquare       :
-
   goodreads        :
-
   google_plus      :
-
   keybase          :
-
   instagram        :
-
   lastfm           :
-
   linkedin         :
-
   mastodon         :
-
   medium           :
-
   pinterest        :
-
   soundcloud       :
-
   steam            :
-
   telegram         :
-
   tumblr           :
-
   twitter          :
-
   vine             :
-
   weibo            :
-
   wikipedia        :
-
   xing             :
-
   youtube          :
-
   zhihu            :
-
-
 
 # =========================================================
 # PUBLICATION CATEGORY
@@ -165,8 +112,6 @@ publication_category:
   conferences:
     title: "Conference Papers"
 
-
-
 # =========================================================
 # GENERAL SITE SETTINGS
 # =========================================================
@@ -177,14 +122,12 @@ breadcrumbs              : false
 
 words_per_minute         : 160
 
-# Do not publish future-dated template/example posts
-future                   : false
+# Temporarily allow future-dated content for publication testing
+future                   : true
 
 read_more                : "disabled"
 
 talkmap_link             : false
-
-
 
 # =========================================================
 # COMMENTS
@@ -204,8 +147,6 @@ comments:
     appid                :
     num_posts            :
     colorscheme          :
-
-
 
 # =========================================================
 # STATICMAN
@@ -250,8 +191,6 @@ staticman:
 
         format           : "iso8601"
 
-
-
 # =========================================================
 # ATOM FEED
 # =========================================================
@@ -261,8 +200,6 @@ atom_feed:
   hide                   : false
 
   path                   :
-
-
 
 # =========================================================
 # SEO VERIFICATION
@@ -281,8 +218,6 @@ alexa_site_verification  :
 
 yandex_site_verification :
 
-
-
 # =========================================================
 # SOCIAL SHARING / OPEN GRAPH
 # =========================================================
@@ -291,15 +226,11 @@ twitter:
 
   username               : &twitter
 
-
 facebook:
 
   username               :
-
   app_id                 :
-
   publisher              :
-
 
 # Default image used when a page has no specific image.
 # File location:
@@ -308,8 +239,6 @@ facebook:
 og_image                 : imagesog-sakirman.jpg
 
 og_description           : "Academic profile of Dr. Sakirman, M.S.I. in Islamic Law and Islamic Astronomy."
-
-
 
 # =========================================================
 # SOCIAL / PERSON ENTITY
@@ -324,16 +253,10 @@ social:
   links:
 
     - "https://scholar.google.com/citations?hl=en&user=eCtpuO8AAAAJ"
-
     - "https://orcid.org/0000-0002-9867-6505"
-
     - "https://www.researchgate.net/profile/Sakirman-Msi"
-
     - "https://www.scopus.com/authid/detail.uri?authorId=58665475300"
-
     - "https://github.com/sakirman-edu"
-
-
 
 # =========================================================
 # ANALYTICS
@@ -347,8 +270,6 @@ analytics:
 
     tracking_id          :
 
-
-
 # =========================================================
 # READING FILES
 # =========================================================
@@ -356,98 +277,60 @@ analytics:
 include:
 
   - .htaccess
-
   - _pages
-
   - files
-
-
 
 exclude:
 
   - "*.sublime-project"
-
   - "*.sublime-workspace"
-
   - .asset-cache
-
   - .bundle
-
   - .github
-
   - .jekyll-assets-cache
-
   - .sass-cache
-
   - assets/js/_main.js
-
   - assets/js/plugins
-
   - assets/js/vendor
-
   - CHANGELOG
-
   - Capfile
-
   - config
-
   - Dockerfile
-
   - Gemfile
-
   - Gruntfile.js
-
   - gulpfile.js
-
   - LICENSE
-
   - local
-
   - log
-
   - node_modules
-
   - package.json*
-
   - Rakefile
-
   - README
-
   - tmp
-
   - vendor
-
-
 
 keep_files:
 
   - .git
-
   - .svn
-
-
 
 encoding                 : "utf-8"
 
 markdown_ext             : "markdown,mkdown,mkdn,mkd,md"
 
-
-
 # =========================================================
 # CONVERSION
 # =========================================================
 
-markdown                  : kramdown
+markdown                 : kramdown
 
-highlighter               : rouge
+highlighter              : rouge
 
-lsi                       : false
+lsi                      : false
 
-excerpt_separator         : "\n\n"
+excerpt_separator        : "\n\n"
 
-incremental               : false
-
-
+incremental              : false
 
 # =========================================================
 # MARKDOWN PROCESSING
@@ -455,23 +338,21 @@ incremental               : false
 
 kramdown:
 
-  input                   : GFM
+  input                  : GFM
 
-  hard_wrap               : false
+  hard_wrap              : false
 
-  auto_ids                : true
+  auto_ids               : true
 
-  footnote_nr             : 1
+  footnote_nr            : 1
 
-  entity_output           : as_char
+  entity_output          : as_char
 
-  toc_levels              : 1..6
+  toc_levels             : 1..6
 
-  smart_quotes            : lsquo,rsquo,ldquo,rdquo
+  smart_quotes           : lsquo,rsquo,ldquo,rdquo
 
-  enable_coderay          : false
-
-
+  enable_coderay         : false
 
 # =========================================================
 # COLLECTIONS
@@ -479,27 +360,20 @@ kramdown:
 
 collections:
 
-
   teaching:
 
-    output                : true
-
-    permalink             : /:collection/:path/
-
+    output               : true
+    permalink            : /:collection/:path/
 
   publications:
 
-    output                : true
-
-    permalink             : /:collection/:path/
-
+    output               : true
+    permalink            : /:collection/:path/
 
   insights:
 
-    output                : true
-
-    permalink             : /insights/:path/
-
+    output               : true
+    permalink            : /insights/:path/
 
   # Retained for AcademicPages compatibility.
   # Content is prevented from appearing in sitemap
@@ -507,25 +381,19 @@ collections:
 
   portfolio:
 
-    output                : true
-
-    permalink             : /:collection/:path/
-
+    output               : true
+    permalink            : /:collection/:path/
 
   talks:
 
-    output                : true
-
-    permalink             : /:collection/:path/
-
-
+    output               : true
+    permalink            : /:collection/:path/
 
 # =========================================================
 # DEFAULTS
 # =========================================================
 
 defaults:
-
 
   # =======================================================
   # POSTS
@@ -536,27 +404,18 @@ defaults:
 
   - scope:
 
-      path                : ""
-
-      type                : posts
+      path               : ""
+      type               : posts
 
     values:
 
-      layout              : single
-
-      author_profile      : true
-
-      read_time           : true
-
-      comments            : true
-
-      share               : true
-
-      related             : true
-
-      sitemap             : false
-
-
+      layout             : single
+      author_profile     : true
+      read_time          : true
+      comments           : true
+      share              : true
+      related            : true
+      sitemap            : false
 
   # =======================================================
   # PAGES
@@ -564,17 +423,13 @@ defaults:
 
   - scope:
 
-      path                : ""
-
-      type                : pages
+      path               : ""
+      type               : pages
 
     values:
 
-      layout              : single
-
-      author_profile      : true
-
-
+      layout             : single
+      author_profile     : true
 
   # =======================================================
   # TEACHING
@@ -582,21 +437,15 @@ defaults:
 
   - scope:
 
-      path                : ""
-
-      type                : teaching
+      path               : ""
+      type               : teaching
 
     values:
 
-      layout              : single
-
-      author_profile      : true
-
-      share               : true
-
-      comments            : true
-
-
+      layout             : single
+      author_profile     : true
+      share              : true
+      comments           : true
 
   # =======================================================
   # PUBLICATIONS
@@ -604,21 +453,15 @@ defaults:
 
   - scope:
 
-      path                : ""
-
-      type                : publications
+      path               : ""
+      type               : publications
 
     values:
 
-      layout              : single
-
-      author_profile      : true
-
-      share               : true
-
-      comments            : true
-
-
+      layout             : single
+      author_profile     : true
+      share              : true
+      comments           : true
 
   # =======================================================
   # INSIGHTS
@@ -626,23 +469,16 @@ defaults:
 
   - scope:
 
-      path                : ""
-
-      type                : insights
+      path               : ""
+      type               : insights
 
     values:
 
-      layout              : single
-
-      author_profile      : true
-
-      read_time           : true
-
-      share               : true
-
-      comments            : false
-
-
+      layout             : single
+      author_profile     : true
+      read_time          : true
+      share              : true
+      comments           : false
 
   # =======================================================
   # PORTFOLIO
@@ -653,23 +489,16 @@ defaults:
 
   - scope:
 
-      path                : ""
-
-      type                : portfolio
+      path               : ""
+      type               : portfolio
 
     values:
 
-      layout              : single
-
-      author_profile      : true
-
-      share               : true
-
-      comment             : true
-
-      sitemap             : false
-
-
+      layout             : single
+      author_profile     : true
+      share              : true
+      comment            : true
+      sitemap            : false
 
   # =======================================================
   # TALKS
@@ -680,21 +509,15 @@ defaults:
 
   - scope:
 
-      path                : ""
-
-      type                : talks
+      path               : ""
+      type               : talks
 
     values:
 
-      layout              : talk
-
-      author_profile      : true
-
-      share               : true
-
-      sitemap             : false
-
-
+      layout             : talk
+      author_profile     : true
+      share              : true
+      sitemap            : false
 
 # =========================================================
 # SASS / SCSS
@@ -702,26 +525,20 @@ defaults:
 
 sass:
 
-  sass_dir                : _sass
+  sass_dir               : _sass
 
-  style                   : compressed
-
-
+  style                  : compressed
 
 # =========================================================
 # OUTPUTTING
 # =========================================================
 
-permalink                 : /:categories/:title/
+permalink                : /:categories/:title/
 
-# paginate                : 5
+# paginate               : 5
+# paginate_path          : /page:num/
 
-# paginate_path           : /page:num/
-
-
-timezone                  : Asia/Jakarta
-
-
+timezone                 : Asia/Jakarta
 
 # =========================================================
 # PLUGINS
@@ -730,18 +547,11 @@ timezone                  : Asia/Jakarta
 plugins:
 
   - jekyll-feed
-
   - jekyll-gist
-
   - jekyll-paginate
-
   - jekyll-sitemap
-
   - jekyll-redirect-from
-
   - jemoji
-
-
 
 # =========================================================
 # GITHUB PAGES SAFE MODE
@@ -750,18 +560,11 @@ plugins:
 whitelist:
 
   - jekyll-feed
-
   - jekyll-gist
-
   - jekyll-paginate
-
   - jekyll-sitemap
-
   - jekyll-redirect-from
-
   - jemoji
-
-
 
 # =========================================================
 # ARCHIVES
@@ -769,18 +572,13 @@ whitelist:
 
 category_archive:
 
-  type                    : liquid
-
-  path                    : /categories/
-
+  type                   : liquid
+  path                   : /categories/
 
 tag_archive:
 
-  type                    : liquid
-
-  path                    : /tags/
-
-
+  type                   : liquid
+  path                   : /tags/
 
 # =========================================================
 # HTML COMPRESSION
@@ -788,14 +586,13 @@ tag_archive:
 
 compress_html:
 
-  clippings               : all
+  clippings              : all
 
-  comments                :
+  comments               :
 
     - "<!-- "
-
     - " -->"
 
   ignore:
 
-    envs                  : development
+    envs                 : development
