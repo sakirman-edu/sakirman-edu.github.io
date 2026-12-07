@@ -1,10 +1,16 @@
 
 ---
 title: "Enam Tahun Berselang: Selembar Ijazah dan Tiga Nasihat Kehidupan"
-date: 2026-12-07
+collection: insights
+layout: single
+permalink: /insights/2026-12-07-selembar-ijazah-dan-tiga-nasihat/
+date: 2026-12-07 00:00:00 +0700
+published: true
 category: "Academic Reflection"
+author_profile: true
 excerpt: "Kembali ke almamater setelah enam tahun kelulusan, menjemput selembar ijazah dan menemukan tiga nasihat berharga tentang ikhtiar, ketulusan, dan integritas."
 ---
+
 
 
 <style>
