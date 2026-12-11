@@ -1,1 +1,59 @@
-[]
+[
+  {
+    "id": "HOD-2026-001",
+    "hijri_year": 1448,
+    "hijri_month": 7,
+    "date_local": "2026-12-10",
+    "time_local": "18:45 WIB (UTC+07:00)",
+    "timestamp_utc": "2026-12-10T11:45:00Z",
+    "site": "OAIL ITERA, Lampung, Indonesia",
+    "observer": "Dr. Sakirman",
+    "latitude_deg": null,
+    "longitude_deg": null,
+    "elevation_m": null,
+    "visibility": "unknown",
+    "geometry": {
+      "altitude_deg": null,
+      "elongation_deg": null,
+      "azimuth_deg": null,
+      "solar_altitude_deg": null,
+      "arcv_deg": null,
+      "arcl_deg": null,
+      "daz_deg": null,
+      "lunar_age_h": null,
+      "lag_min": null,
+      "convention": null
+    },
+    "instrument": {
+      "telescope": null,
+      "camera": null,
+      "exposure_s": null,
+      "iso_gain": null,
+      "bit_depth": null
+    },
+    "atmosphere": {
+      "weather": "Partly cloudy (image-based assessment)",
+      "cloud_pct": null,
+      "transparency": null
+    },
+    "photometry": {
+      "crescent_dn": null,
+      "twilight_dn": null,
+      "weber_contrast_pct": null,
+      "aperture_radius_px": null,
+      "channel": null,
+      "method": null
+    },
+    "images": [
+      {
+        "src": "images/2026-12-10-1101_6-Moon_0000.webp",
+        "label": "Rajab 1448 AH Observation",
+        "type": "Original"
+      }
+    ],
+    "datasets": [],
+    "notes": "Observation conducted at OAIL ITERA, Lampung, Indonesia, for the beginning of Rajab 1448 AH. Clouds are present in the image. Crescent detection status has not yet been confirmed.",
+    "licence": null,
+    "reference": "Sakirman (2026). Hilal Observation Database. Observation record HOD-2026-001."
+  }
+]
