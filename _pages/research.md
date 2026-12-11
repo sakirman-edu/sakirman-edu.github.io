@@ -667,7 +667,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
 }
 
 
-/* SOFTWARE IMAGE — SAME STYLE AS THEME */
+/* SOFTWARE IMAGE â€” SAME STYLE AS THEME */
 
 .software-image-link {
   position: relative;
@@ -1081,7 +1081,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
       <div class="research-card-content">
 
         <h3>
-          Hijri Calendar and Hisab–Rukyat
+          Hijri Calendar and Hisabâ€“Rukyat
         </h3>
 
         <p>
@@ -1197,7 +1197,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
         </span>
 
         <span class="loop-node-meta">
-          hilal · twilight · geometry
+          hilal Â· twilight Â· geometry
         </span>
 
         <p class="loop-node-description">
@@ -1219,7 +1219,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
         </span>
 
         <span class="loop-node-meta">
-          camera · telescope · RAW
+          camera Â· telescope Â· RAW
         </span>
 
         <p class="loop-node-description">
@@ -1241,7 +1241,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
         </span>
 
         <span class="loop-node-meta">
-          calibration · Siril
+          calibration Â· Siril
         </span>
 
         <p class="loop-node-description">
@@ -1263,13 +1263,13 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
         </span>
 
         <span class="loop-node-meta">
-          IRIS · Hilal–Twilight tool · Weber contrast
+          IRIS Â· Hilalâ€“Twilight tool Â· Weber contrast
         </span>
 
         <p class="loop-node-description">
           Measurement of crescent intensity, twilight brightness,
           paired-aperture variation, and Weber contrast using IRIS
-          and the Hilal–Twilight Contrast Analysis tool.
+          and the Hilalâ€“Twilight Contrast Analysis tool.
         </p>
 
       </div>
@@ -1286,7 +1286,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
         </span>
 
         <span class="loop-node-meta">
-          visibility · atmosphere
+          visibility Â· atmosphere
         </span>
 
         <p class="loop-node-description">
@@ -1308,12 +1308,12 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
         </span>
 
         <span class="loop-node-meta">
-          hisab–rukyat · maqāṣid
+          hisabâ€“rukyat Â· maqÄá¹£id
         </span>
 
         <p class="loop-node-description">
           Interpretation of astronomical evidence through
-          hisab–rukyat, fiqh, and maqāṣid al-sharīʿah.
+          hisabâ€“rukyat, fiqh, and maqÄá¹£id al-sharÄ«Ê¿ah.
         </p>
 
       </div>
@@ -1351,7 +1351,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
   <div class="software-grid">
 
 
-    <!-- SOFTWARE 01 — SIRIL -->
+    <!-- SOFTWARE 01 â€” SIRIL -->
 
     <article class="software-card">
 
@@ -1396,7 +1396,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
     </article>
 
 
-    <!-- SOFTWARE 02 — IRIS -->
+    <!-- SOFTWARE 02 â€” IRIS -->
 
     <article class="software-card">
 
@@ -1442,14 +1442,14 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
     </article>
 
 
-    <!-- RESEARCH TOOL 03 — HILAL–TWILIGHT CONTRAST ANALYSIS -->
+    <!-- RESEARCH TOOL 03 â€” HILALâ€“TWILIGHT CONTRAST ANALYSIS -->
 
     <article class="software-card">
 
       <a
         href="/kontras-hilal/"
         class="software-image-link"
-        aria-label="Open Hilal–Twilight Contrast Analysis"
+        aria-label="Open Hilalâ€“Twilight Contrast Analysis"
       >
 
         <span class="software-badge">
@@ -1465,7 +1465,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
             </span>
 
             <span class="software-tool-title">
-              Hilal–Twilight Contrast Analysis
+              Hilalâ€“Twilight Contrast Analysis
             </span>
 
             <div class="software-tool-metrics">
@@ -1483,7 +1483,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
               </span>
 
               <span>
-                Mean ± SD
+                Mean Â± SD
               </span>
 
             </div>
@@ -1498,7 +1498,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
 
         <h3>
           <a href="/kontras-hilal/">
-            Hilal–Twilight Contrast Analysis
+            Hilalâ€“Twilight Contrast Analysis
           </a>
         </h3>
 
@@ -1506,6 +1506,70 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
           A browser-based research tool for aperture photometry and quantitative
           analysis of hilal intensity, twilight background intensity, Weber contrast,
           paired-aperture variation, and contrast changes with lunar crescent altitude.
+        </p>
+
+      </div>
+
+    </article>
+
+
+    <!-- RESEARCH TOOL 04 â€” HILAL OBSERVATION DATABASE -->
+
+    <article class="software-card">
+
+      <a
+        href="/hilal-database/"
+        class="software-image-link"
+        aria-label="Open Hilal Observation Database"
+      >
+
+        <span class="software-badge">
+          RESEARCH TOOL 04
+        </span>
+
+        <div class="software-tool-visual">
+
+          <div class="software-tool-visual-inner">
+
+            <span class="software-tool-kicker">
+              Scientific Observation Archive
+            </span>
+
+            <span class="software-tool-title">
+              Hilal Observation Database
+            </span>
+
+            <div class="software-tool-metrics">
+
+              <span>Hijri Archive</span>
+
+              <span>Digital Imaging</span>
+
+              <span>Visibility Geometry</span>
+
+              <span>Photometry &amp; Datasets</span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </a>
+
+      <div class="software-content">
+
+        <h3>
+          <a href="/hilal-database/">
+            Hilal Observation Database
+          </a>
+        </h3>
+
+        <p>
+          A scientific archive of lunar crescent observations,
+          digital images, astronomical geometry, visibility
+          conditions, and crescentâ€“twilight photometric
+          measurements.
         </p>
 
       </div>
@@ -1621,7 +1685,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
         Development of interdisciplinary frameworks
         connecting empirical astronomical evidence
         with Islamic legal methodology
-        and maqāṣid al-sharīʿah.
+        and maqÄá¹£id al-sharÄ«Ê¿ah.
       </p>
 
     </div>
@@ -1743,7 +1807,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
       </h3>
 
       <p>
-        Study of astronomical criteria, hisab–rukyat,
+        Study of astronomical criteria, hisabâ€“rukyat,
         Islamic jurisprudence, institutional authority,
         and social acceptance of Hijri calendar systems.
       </p>
@@ -1790,7 +1854,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
     <li>
       Interdisciplinary studies connecting astronomy,
       environmental science, Islamic jurisprudence,
-      and maqāṣid al-sharīʿah.
+      and maqÄá¹£id al-sharÄ«Ê¿ah.
     </li>
 
     <li>
@@ -1814,7 +1878,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
     href="/"
     class="research-footer-button"
   >
-    ← Back to Home
+    â† Back to Home
   </a>
 
   <a
@@ -1828,7 +1892,7 @@ description: "Research program of Dr. Sakirman in Islamic astronomy, crescent vi
     href="/cv/"
     class="research-footer-button"
   >
-    Academic CV →
+    Academic CV â†’
   </a>
 
 </div>
