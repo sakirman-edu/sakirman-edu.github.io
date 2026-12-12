@@ -112,5 +112,62 @@
     "notes": null,
     "licence": null,
     "reference": null
+  },
+  {
+    "id": "HOD-2026-003",
+    "hijri_year": 1448,
+    "hijri_month": 2,
+    "date_local": "2026-02-27",
+    "site": "Indonesia",
+    "observer": "Dr. Sakirman",
+    "latitude_deg": null,
+    "longitude_deg": null,
+    "elevation_m": null,
+    "visibility": "unknown",
+    "geometry": {
+      "altitude_deg": null,
+      "elongation_deg": null,
+      "azimuth_deg": null,
+      "solar_altitude_deg": null,
+      "arcv_deg": null,
+      "arcl_deg": null,
+      "daz_deg": null,
+      "lunar_age_h": null,
+      "lag_min": null,
+      "convention": null
+    },
+    "instrument": {
+      "telescope": null,
+      "camera": null,
+      "exposure_s": null,
+      "iso_gain": null,
+      "bit_depth": null
+    },
+    "atmosphere": {
+      "weather": null,
+      "cloud_pct": null,
+      "transparency": null
+    },
+    "photometry": {
+      "crescent_dn": null,
+      "twilight_dn": null,
+      "weber_contrast_pct": null,
+      "aperture_radius_px": null,
+      "channel": null,
+      "method": null
+    },
+    "timestamp_utc": "2026-02-27T11:47:00.000Z",
+    "time_local": "18:47 (UTC+07:00)",
+    "images": [
+      {
+        "src": "images/e85841ab-8e5b-4416-817a-6c0ed3d6a19b.jpg",
+        "label": "hilal-twilight.jpg",
+        "type": "Original"
+      }
+    ],
+    "datasets": [],
+    "notes": null,
+    "licence": null,
+    "reference": null
   }
 ]
