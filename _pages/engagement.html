@@ -1,30 +1,42 @@
+
 ---
 layout: single
 title: "Community Engagement"
 permalink: /engagement/
 author_profile: true
+description: "Community engagement, public education, community service, and institutional collaboration."
 ---
-{% assign activities = site.engagement | sort: "date" | reverse %}
-{% assign activity_count = activities | size %}
 
 <style>
 /* =====================================================
    COMMUNITY ENGAGEMENT
    Dr. Sakirman, M.S.I.
+   UIN Jurai Siwo Lampung
 ===================================================== */
 
 .engagement-wrapper {
   --eng-accent: #00b5d5;
-  --eng-border: rgba(150,150,150,.35);
+  --eng-border: rgba(180,180,180,.25);
   --eng-bg: rgba(128,128,128,.06);
   width: 100%;
+  box-sizing: border-box;
 }
 
-/* INTRODUCTION */
+.engagement-wrapper * {
+  box-sizing: border-box;
+}
+
+.engagement-wrapper [hidden] {
+  display: none !important;
+}
+
+/* =====================================================
+   INTRODUCTION
+===================================================== */
 
 .eng-hero {
-  padding: 25px 28px;
-  margin: 15px 0 28px;
+  padding: 26px 28px;
+  margin: 20px 0 28px;
   border: 1px solid var(--eng-border);
   border-left: 4px solid var(--eng-accent);
   border-radius: 10px;
@@ -44,6 +56,7 @@ author_profile: true
   font-size: 25px;
   line-height: 1.4;
   margin: 0 0 15px;
+  padding: 0;
   border: none;
 }
 
@@ -57,41 +70,35 @@ author_profile: true
   margin-bottom: 0;
 }
 
-/* SECTION TITLE */
-
-.eng-section-title {
-  margin: 38px 0 18px;
-  padding-bottom: 12px;
-  font-size: 22px;
-  border-bottom: 1px solid var(--eng-border);
-}
-
-/* STATISTICS */
+/* =====================================================
+   STATISTICS
+===================================================== */
 
 .eng-stats {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0,1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 15px;
-  margin: 25px 0;
+  margin: 25px 0 35px;
 }
 
 .eng-stat {
   text-align: center;
-  padding: 22px 12px;
+  padding: 24px 12px;
   border: 1px solid var(--eng-border);
   border-radius: 10px;
   background: var(--eng-bg);
 }
 
 .eng-stat i {
-  font-size: 23px;
+  display: block;
+  font-size: 25px;
   color: var(--eng-accent);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .eng-stat-number {
   display: block;
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 700;
   color: var(--eng-accent);
   line-height: 1.3;
@@ -99,11 +106,30 @@ author_profile: true
 
 .eng-stat-label {
   font-size: 12px;
-  margin-top: 6px;
-  opacity: .85;
+  margin-top: 8px;
+  opacity: .9;
 }
 
-/* AREAS OF ENGAGEMENT */
+/* =====================================================
+   SECTION TITLE
+===================================================== */
+
+.eng-section-title {
+  margin: 38px 0 18px !important;
+  padding-bottom: 12px;
+  font-size: 22px !important;
+  border-bottom: 1px solid var(--eng-border);
+}
+
+.eng-section-description {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* =====================================================
+   AREAS OF ENGAGEMENT
+===================================================== */
 
 .eng-areas {
   display: grid;
@@ -112,9 +138,9 @@ author_profile: true
 }
 
 .eng-area {
+  padding: 22px 18px;
   border: 1px solid var(--eng-border);
   border-radius: 10px;
-  padding: 20px;
   background: var(--eng-bg);
   transition: transform .25s ease,
               border-color .25s ease;
@@ -126,9 +152,10 @@ author_profile: true
 }
 
 .eng-area i {
-  font-size: 27px;
+  display: block;
+  font-size: 28px;
   color: var(--eng-accent);
-  margin-bottom: 14px;
+  margin-bottom: 15px;
 }
 
 .eng-area h3 {
@@ -139,18 +166,20 @@ author_profile: true
 
 .eng-area p {
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.75;
   margin: 0;
   opacity: .9;
 }
 
-/* FILTER AND SEARCH */
+/* =====================================================
+   SEARCH AND FILTER
+===================================================== */
 
 .eng-controls {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  gap: 10px;
-  margin: 20px 0;
+  gap: 12px;
+  margin: 20px 0 15px;
 }
 
 .eng-controls input,
@@ -159,12 +188,12 @@ author_profile: true
   min-width: 0;
   height: 44px;
   padding: 10px 12px;
+  margin: 0;
   border: 1px solid var(--eng-border);
   border-radius: 7px;
   background: #383838;
   color: #eeeeee;
   font-size: 13px;
-  box-sizing: border-box;
 }
 
 .eng-controls input::placeholder {
@@ -180,10 +209,12 @@ author_profile: true
 .eng-result-count {
   font-size: 12px;
   opacity: .8;
-  margin-bottom: 15px;
+  margin-bottom: 18px;
 }
 
-/* ACTIVITY GRID */
+/* =====================================================
+   ACTIVITY CARDS
+===================================================== */
 
 .eng-activity-grid {
   display: grid;
@@ -209,6 +240,7 @@ author_profile: true
 }
 
 .eng-card-image {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -216,23 +248,23 @@ author_profile: true
 }
 
 .eng-card-image img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
   transition: transform .4s ease;
 }
 
 .eng-card:hover .eng-card-image img {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .eng-placeholder {
-  width: 100%;
-  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  height: 100%;
   color: #999999;
   font-size: 38px;
 }
@@ -248,14 +280,14 @@ author_profile: true
   display: inline-block;
   align-self: flex-start;
   color: var(--eng-accent);
-  background: rgba(0,181,213,.09);
+  background: rgba(0,181,213,.10);
   border-radius: 4px;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .5px;
   text-transform: uppercase;
   padding: 5px 8px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .eng-card h3 {
@@ -274,15 +306,15 @@ author_profile: true
 }
 
 .eng-meta {
-  font-size: 11px;
-  line-height: 1.8;
+  font-size: 12px;
+  line-height: 1.9;
   opacity: .85;
   margin-bottom: 12px;
 }
 
 .eng-meta i {
   color: var(--eng-accent);
-  width: 16px;
+  width: 17px;
 }
 
 .eng-description {
@@ -305,11 +337,14 @@ author_profile: true
   text-decoration: underline !important;
 }
 
-/* EMPTY STATE */
+/* =====================================================
+   EMPTY STATE
+===================================================== */
 
 .eng-empty {
   text-align: center;
-  padding: 40px 20px;
+  padding: 42px 20px;
+  margin-top: 20px;
   border: 1px dashed var(--eng-border);
   border-radius: 10px;
   background: var(--eng-bg);
@@ -317,7 +352,7 @@ author_profile: true
 
 .eng-empty i {
   color: var(--eng-accent);
-  font-size: 35px;
+  font-size: 38px;
   margin-bottom: 12px;
 }
 
@@ -328,41 +363,55 @@ author_profile: true
 
 .eng-empty p {
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.8;
   opacity: .85;
+  margin: 0;
 }
 
-/* CLOSING */
+/* =====================================================
+   ACADEMIC COMMITMENT
+===================================================== */
 
 .eng-commitment {
   margin-top: 40px;
   padding: 24px;
+  border: 1px solid var(--eng-border);
   border-left: 4px solid var(--eng-accent);
-  border-radius: 6px;
+  border-radius: 8px;
   background: var(--eng-bg);
 }
 
 .eng-commitment h3 {
   font-size: 17px;
-  margin: 0 0 10px;
+  margin: 0 0 12px;
+}
+
+.eng-commitment i {
+  color: var(--eng-accent);
+  margin-right: 5px;
 }
 
 .eng-commitment p {
   font-size: 14px;
-  line-height: 1.8;
+  line-height: 1.85;
   margin: 0;
 }
 
-/* RESPONSIVE */
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
 
 @media (max-width: 1000px) {
+
   .eng-areas,
   .eng-activity-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
+
 }
 
 @media (max-width: 650px) {
+
   .eng-areas,
   .eng-activity-grid,
   .eng-controls {
@@ -374,11 +423,11 @@ author_profile: true
   }
 
   .eng-stat {
-    padding: 15px 6px;
+    padding: 16px 6px;
   }
 
   .eng-stat-number {
-    font-size: 23px;
+    font-size: 24px;
   }
 
   .eng-stat-label {
@@ -392,12 +441,33 @@ author_profile: true
   .eng-hero h2 {
     font-size: 21px;
   }
+
 }
+
+@media (prefers-reduced-motion: reduce) {
+
+  .eng-area,
+  .eng-card,
+  .eng-card-image img {
+    transition: none;
+  }
+
+  .eng-area:hover,
+  .eng-card:hover,
+  .eng-card:hover .eng-card-image img {
+    transform: none;
+  }
+
+}
+
 </style>
+
 
 <div class="engagement-wrapper">
 
-  <!-- INTRODUCTION -->
+  <!-- ================================================
+       INTRODUCTION
+  ================================================= -->
 
   <section class="eng-hero">
 
@@ -428,57 +498,69 @@ author_profile: true
 
   </section>
 
-  <!-- AUTOMATIC STATISTICS -->
 
-  {% assign activity_years = activities
-     | group_by_exp: "item", "item.date | date: '%Y'" %}
-
-  {% assign partners = activities
-     | map: "partner" | compact | uniq %}
-
-  {% assign partner_count = 0 %}
-
-  {% for partner in partners %}
-    {% if partner != "" %}
-      {% assign partner_count = partner_count | plus: 1 %}
-    {% endif %}
-  {% endfor %}
+  <!-- ================================================
+       AUTOMATIC STATISTICS
+  ================================================= -->
 
   <div class="eng-stats">
 
     <div class="eng-stat">
-      <i class="fa-solid fa-handshake"></i>
-      <span class="eng-stat-number">
-        {{ activity_count }}
+
+      <i class="fa-solid fa-handshake"
+         aria-hidden="true"></i>
+
+      <span class="eng-stat-number"
+            id="engTotalActivities">
+        0
       </span>
+
       <div class="eng-stat-label">
         Documented Activities
       </div>
+
     </div>
 
+
     <div class="eng-stat">
-      <i class="fa-solid fa-building-columns"></i>
-      <span class="eng-stat-number">
-        {{ partner_count }}
+
+      <i class="fa-solid fa-building-columns"
+         aria-hidden="true"></i>
+
+      <span class="eng-stat-number"
+            id="engTotalPartners">
+        0
       </span>
+
       <div class="eng-stat-label">
         Partner Organisations
       </div>
+
     </div>
 
+
     <div class="eng-stat">
-      <i class="fa-solid fa-calendar-days"></i>
-      <span class="eng-stat-number">
-        {{ activity_years | size }}
+
+      <i class="fa-solid fa-calendar-days"
+         aria-hidden="true"></i>
+
+      <span class="eng-stat-number"
+            id="engTotalYears">
+        0
       </span>
+
       <div class="eng-stat-label">
         Years Documented
       </div>
+
     </div>
 
   </div>
 
-  <!-- AREAS OF ENGAGEMENT -->
+
+  <!-- ================================================
+       AREAS OF ENGAGEMENT
+  ================================================= -->
 
   <h2 class="eng-section-title">
     Areas of Engagement
@@ -486,105 +568,152 @@ author_profile: true
 
   <div class="eng-areas">
 
+
     <div class="eng-area">
-      <i class="fa-solid fa-moon"></i>
-      <h3>Islamic Astronomy Outreach</h3>
+
+      <i class="fa-solid fa-moon"
+         aria-hidden="true"></i>
+
+      <h3>
+        Islamic Astronomy Outreach
+      </h3>
+
       <p>
         Public education on crescent observation,
         Islamic calendars, prayer times, Qibla
         direction, and astronomical literacy.
       </p>
+
     </div>
 
+
     <div class="eng-area">
-      <i class="fa-solid fa-scale-balanced"></i>
-      <h3>Islamic Legal Education</h3>
+
+      <i class="fa-solid fa-scale-balanced"
+         aria-hidden="true"></i>
+
+      <h3>
+        Islamic Legal Education
+      </h3>
+
       <p>
         Dissemination of Islamic legal knowledge
         and education on contemporary religious
         and social issues.
       </p>
+
     </div>
 
+
     <div class="eng-area">
-      <i class="fa-solid fa-chalkboard-user"></i>
-      <h3>Training &amp; Workshops</h3>
+
+      <i class="fa-solid fa-chalkboard-user"
+         aria-hidden="true"></i>
+
+      <h3>
+        Training &amp; Workshops
+      </h3>
+
       <p>
         Capacity building for educators, students,
         researchers, and community organisations.
       </p>
+
     </div>
 
+
     <div class="eng-area">
-      <i class="fa-solid fa-people-group"></i>
-      <h3>Community Empowerment</h3>
+
+      <i class="fa-solid fa-people-group"
+         aria-hidden="true"></i>
+
+      <h3>
+        Community Empowerment
+      </h3>
+
       <p>
         Knowledge-based community development
         through education, mentoring, and
         participatory programmes.
       </p>
+
     </div>
 
+
     <div class="eng-area">
-      <i class="fa-solid fa-microphone"></i>
-      <h3>Public Lectures</h3>
+
+      <i class="fa-solid fa-microphone"
+         aria-hidden="true"></i>
+
+      <h3>
+        Public Lectures
+      </h3>
+
       <p>
         Public discussions, seminars, religious
         lectures, and scientific knowledge
         dissemination.
       </p>
+
     </div>
 
+
     <div class="eng-area">
-      <i class="fa-solid fa-handshake"></i>
-      <h3>Institutional Collaboration</h3>
+
+      <i class="fa-solid fa-handshake"
+         aria-hidden="true"></i>
+
+      <h3>
+        Institutional Collaboration
+      </h3>
+
       <p>
         Partnerships with educational institutions,
         religious organisations, government agencies,
         and local communities.
       </p>
+
     </div>
 
   </div>
 
-  <!-- ACTIVITY ARCHIVE -->
+
+  <!-- ================================================
+       COMMUNITY ENGAGEMENT ACTIVITIES
+  ================================================= -->
 
   <h2 class="eng-section-title">
     Community Engagement Activities
   </h2>
 
-  <p style="font-size:14px;line-height:1.8;">
+  <p class="eng-section-description">
+
     Documentation of community service programmes,
     public education, training, workshops, and
     collaborative initiatives.
+
   </p>
 
-  {% if activity_count > 0 %}
 
   <!-- SEARCH AND FILTER -->
 
-  <div class="eng-controls">
+  <div class="eng-controls"
+       id="engControls"
+       hidden>
 
     <input
       type="search"
       id="engSearch"
-      aria-label="Search activities"
-      placeholder="Search activities...">
+      placeholder="Search activities..."
+      aria-label="Search activities">
 
     <select
       id="engYear"
       aria-label="Filter by year">
 
-      <option value="">All Years</option>
-
-      {% assign sorted_years = activity_years
-         | sort: "name" | reverse %}
-
-      {% for year in sorted_years %}
-        <option value="{{ year.name }}">
-          {{ year.name }}
-        </option>
-      {% endfor %}
+      <option value="">
+        All Years
+      </option>
 
     </select>
 
@@ -592,66 +721,56 @@ author_profile: true
       id="engCategory"
       aria-label="Filter by category">
 
-      <option value="">All Categories</option>
-
-      {% assign categories = activities
-         | map: "category" | compact | uniq | sort %}
-
-      {% for category in categories %}
-        {% if category != "" %}
-          <option value="{{ category | escape }}">
-            {{ category | escape }}
-          </option>
-        {% endif %}
-      {% endfor %}
+      <option value="">
+        All Categories
+      </option>
 
     </select>
 
   </div>
 
-  <div
-    class="eng-result-count"
-    id="engResultCount"
-    aria-live="polite">
 
-    Showing {{ activity_count }} activities
-
+  <div class="eng-result-count"
+       id="engResultCount"
+       aria-live="polite">
   </div>
 
-  <!-- AUTOMATIC ACTIVITY CARDS -->
 
-  <div class="eng-activity-grid" id="engGrid">
+  <!-- ================================================
+       AUTOMATIC ACTIVITY CARDS
+  ================================================= -->
 
-    {% for activity in activities %}
+  <div class="eng-activity-grid"
+       id="engGrid">
+
+    {% for activity in site.engagement %}
 
     <article
       class="eng-card"
+      data-date="{{ activity.date | date: '%Y-%m-%d' }}"
       data-year="{{ activity.date | date: '%Y' }}"
-      data-category="{{ activity.category | escape }}"
-      data-search="{{ activity.title | escape }} {{ activity.location | escape }} {{ activity.partner | escape }} {{ activity.description | escape }} {{ activity.category | escape }}">
+      data-category="{{ activity.category | default: 'Community Service' | escape }}"
+      data-partner="{{ activity.partner | escape }}">
 
-      <a
-        href="{{ activity.url | relative_url }}"
-        aria-label="{{ activity.title | escape }}">
+
+      <a href="{{ activity.url | relative_url }}"
+         aria-label="{{ activity.title | escape }}">
 
         <div class="eng-card-image">
 
-          {% assign card_image = activity.image
-             | default: activity.header.teaser %}
+          {% if activity.image %}
 
-          {% if card_image %}
-
-            {% if card_image contains '://' %}
+            {% if activity.image contains '://' %}
 
               <img
-                src="{{ card_image | escape }}"
+                src="{{ activity.image | escape }}"
                 alt="{{ activity.title | escape }}"
                 loading="lazy">
 
             {% else %}
 
               <img
-                src="{{ card_image | relative_url }}"
+                src="{{ activity.image | relative_url }}"
                 alt="{{ activity.title | escape }}"
                 loading="lazy">
 
@@ -660,7 +779,10 @@ author_profile: true
           {% else %}
 
             <div class="eng-placeholder">
-              <i class="fa-solid fa-handshake"></i>
+
+              <i class="fa-solid fa-handshake"
+                 aria-hidden="true"></i>
+
             </div>
 
           {% endif %}
@@ -669,69 +791,96 @@ author_profile: true
 
       </a>
 
+
       <div class="eng-card-body">
 
         <span class="eng-category">
+
           {{ activity.category | default: "Community Service" | escape }}
+
         </span>
 
+
         <h3>
+
           <a href="{{ activity.url | relative_url }}">
+
             {{ activity.title | escape }}
+
           </a>
+
         </h3>
+
 
         <div class="eng-meta">
 
           {% if activity.date %}
+
           <div>
-            <i class="fa-solid fa-calendar-days"></i>
+
+            <i class="fa-solid fa-calendar-days"
+               aria-hidden="true"></i>
+
             {{ activity.date | date: "%d %B %Y" }}
+
           </div>
+
           {% endif %}
+
 
           {% if activity.location %}
+
           <div>
-            <i class="fa-solid fa-location-dot"></i>
+
+            <i class="fa-solid fa-location-dot"
+               aria-hidden="true"></i>
+
             {{ activity.location | escape }}
+
           </div>
+
           {% endif %}
 
+
           {% if activity.partner %}
+
           <div>
-            <i class="fa-solid fa-building-columns"></i>
+
+            <i class="fa-solid fa-building-columns"
+               aria-hidden="true"></i>
+
             {{ activity.partner | escape }}
+
           </div>
+
           {% endif %}
 
         </div>
+
 
         <div class="eng-description">
 
           {% if activity.description %}
 
-            {{ activity.description
-               | strip_html
-               | truncatewords: 25
-               | escape }}
+            {{ activity.description | strip_html | truncatewords: 25 | escape }}
 
           {% else %}
 
-            {{ activity.excerpt
-               | strip_html
-               | truncatewords: 25
-               | escape }}
+            {{ activity.content | strip_html | truncatewords: 25 | escape }}
 
           {% endif %}
 
         </div>
+
 
         <a
           class="eng-read-more"
           href="{{ activity.url | relative_url }}">
 
           Read more
-          <i class="fa-solid fa-arrow-right"></i>
+
+          <i class="fa-solid fa-arrow-right"
+             aria-hidden="true"></i>
 
         </a>
 
@@ -743,30 +892,21 @@ author_profile: true
 
   </div>
 
-  <div
-    id="engNoResults"
-    class="eng-empty"
-    style="display:none;">
 
-    <i class="fa-solid fa-magnifying-glass"></i>
+  <!-- ================================================
+       EMPTY COLLECTION
+  ================================================= -->
 
-    <h3>No matching activities</h3>
+  <div class="eng-empty"
+       id="engEmpty"
+       hidden>
 
-    <p>
-      Try another keyword, year, or category.
-    </p>
+    <i class="fa-solid fa-folder-open"
+       aria-hidden="true"></i>
 
-  </div>
-
-  {% else %}
-
-  <!-- EMPTY COLLECTION -->
-
-  <div class="eng-empty">
-
-    <i class="fa-solid fa-folder-open"></i>
-
-    <h3>Activity Documentation</h3>
+    <h3>
+      Activity Documentation
+    </h3>
 
     <p>
       Community engagement activities and supporting
@@ -775,16 +915,50 @@ author_profile: true
 
   </div>
 
-  {% endif %}
 
-  <!-- ACADEMIC COMMITMENT -->
+  <!-- NO SEARCH RESULTS -->
+
+  <div class="eng-empty"
+       id="engNoResults"
+       hidden>
+
+    <i class="fa-solid fa-magnifying-glass"
+       aria-hidden="true"></i>
+
+    <h3>
+      No matching activities
+    </h3>
+
+    <p>
+      Try another keyword, year, or category.
+    </p>
+
+  </div>
+
+
+  <noscript>
+
+    <p>
+      Enable JavaScript to use activity statistics,
+      search, and filters.
+    </p>
+
+  </noscript>
+
+
+  <!-- ================================================
+       ACADEMIC COMMITMENT
+  ================================================= -->
 
   <section class="eng-commitment">
 
     <h3>
+
       <i class="fa-solid fa-hand-holding-heart"
-         style="color:#00b5d5;"></i>
+         aria-hidden="true"></i>
+
       Academic Commitment
+
     </h3>
 
     <p>
@@ -800,46 +974,205 @@ author_profile: true
 
 </div>
 
+
 <script>
 (function () {
 
-  const search = document.getElementById("engSearch");
-  const year = document.getElementById("engYear");
-  const category = document.getElementById("engCategory");
-  const resultCount = document.getElementById("engResultCount");
-  const noResults = document.getElementById("engNoResults");
+  "use strict";
 
-  if (!search || !year || !category) {
+  const grid =
+    document.getElementById("engGrid");
+
+  if (!grid) {
     return;
   }
 
   const cards = Array.from(
-    document.querySelectorAll(".eng-card")
+    grid.querySelectorAll(".eng-card")
   );
+
+  const controls =
+    document.getElementById("engControls");
+
+  const search =
+    document.getElementById("engSearch");
+
+  const yearSelect =
+    document.getElementById("engYear");
+
+  const categorySelect =
+    document.getElementById("engCategory");
+
+  const empty =
+    document.getElementById("engEmpty");
+
+  const noResults =
+    document.getElementById("engNoResults");
+
+  const resultCount =
+    document.getElementById("engResultCount");
+
+
+  /* ================================================
+     SORT ACTIVITIES: NEWEST FIRST
+  ================================================= */
+
+  cards.sort(function (a, b) {
+
+    const dateA = a.dataset.date || "";
+    const dateB = b.dataset.date || "";
+
+    return dateB.localeCompare(dateA);
+
+  });
+
+  cards.forEach(function (card) {
+
+    grid.appendChild(card);
+
+  });
+
+
+  /* ================================================
+     AUTOMATIC STATISTICS
+  ================================================= */
+
+  const years = new Set();
+  const partners = new Set();
+  const categories = new Set();
+
+  cards.forEach(function (card) {
+
+    const year =
+      (card.dataset.year || "").trim();
+
+    const partner =
+      (card.dataset.partner || "").trim();
+
+    const category =
+      (card.dataset.category || "").trim();
+
+    if (year) {
+      years.add(year);
+    }
+
+    if (partner) {
+      partners.add(partner.toLowerCase());
+    }
+
+    if (category) {
+      categories.add(category);
+    }
+
+  });
+
+  document.getElementById(
+    "engTotalActivities"
+  ).textContent = cards.length;
+
+  document.getElementById(
+    "engTotalPartners"
+  ).textContent = partners.size;
+
+  document.getElementById(
+    "engTotalYears"
+  ).textContent = years.size;
+
+
+  /* ================================================
+     EMPTY COLLECTION
+  ================================================= */
+
+  if (cards.length === 0) {
+
+    empty.hidden = false;
+
+    controls.hidden = true;
+
+    resultCount.textContent = "";
+
+    return;
+
+  }
+
+  empty.hidden = true;
+
+  controls.hidden = false;
+
+
+  /* ================================================
+     GENERATE YEAR FILTER
+  ================================================= */
+
+  Array.from(years)
+    .sort(function (a, b) {
+      return Number(b) - Number(a);
+    })
+    .forEach(function (year) {
+
+      const option =
+        document.createElement("option");
+
+      option.value = year;
+
+      option.textContent = year;
+
+      yearSelect.appendChild(option);
+
+    });
+
+
+  /* ================================================
+     GENERATE CATEGORY FILTER
+  ================================================= */
+
+  Array.from(categories)
+    .sort()
+    .forEach(function (category) {
+
+      const option =
+        document.createElement("option");
+
+      option.value = category;
+
+      option.textContent = category;
+
+      categorySelect.appendChild(option);
+
+    });
+
+
+  /* ================================================
+     SEARCH AND FILTER ACTIVITIES
+  ================================================= */
 
   function filterActivities() {
 
-    const keyword = search.value
-      .toLowerCase()
-      .trim();
+    const keyword =
+      search.value.toLowerCase().trim();
 
-    const selectedYear = year.value;
-    const selectedCategory = category.value;
+    const selectedYear =
+      yearSelect.value;
+
+    const selectedCategory =
+      categorySelect.value;
 
     let visible = 0;
 
     cards.forEach(function (card) {
 
-      const text = (card.dataset.search || "")
-        .toLowerCase();
+      const text =
+        card.textContent.toLowerCase();
 
-      const cardYear = card.dataset.year || "";
+      const cardYear =
+        card.dataset.year || "";
 
       const cardCategory =
         card.dataset.category || "";
 
       const matchSearch =
-        !keyword || text.includes(keyword);
+        !keyword ||
+        text.includes(keyword);
 
       const matchYear =
         !selectedYear ||
@@ -854,7 +1187,7 @@ author_profile: true
         matchYear &&
         matchCategory;
 
-      card.style.display = show ? "" : "none";
+      card.hidden = !show;
 
       if (show) {
         visible++;
@@ -862,31 +1195,83 @@ author_profile: true
 
     });
 
-    if (resultCount) {
-      resultCount.textContent =
-        "Showing " + visible +
-        " of " + cards.length +
-        " activities";
-    }
+    resultCount.textContent =
+      "Showing " +
+      visible +
+      " of " +
+      cards.length +
+      " activities";
 
-    if (noResults) {
-      noResults.style.display =
-        visible === 0 ? "block" : "none";
-    }
+    noResults.hidden =
+      visible !== 0;
 
   }
+
+
+  /* ================================================
+     IMAGE ERROR HANDLING
+  ================================================= */
+
+  grid.querySelectorAll("img").forEach(
+    function (image) {
+
+      function replaceImage() {
+
+        const placeholder =
+          document.createElement("div");
+
+        placeholder.className =
+          "eng-placeholder";
+
+        const icon =
+          document.createElement("i");
+
+        icon.className =
+          "fa-solid fa-handshake";
+
+        icon.setAttribute(
+          "aria-hidden",
+          "true"
+        );
+
+        placeholder.appendChild(icon);
+
+        image.replaceWith(placeholder);
+
+      }
+
+      image.addEventListener(
+        "error",
+        replaceImage,
+        { once: true }
+      );
+
+      if (
+        image.complete &&
+        image.naturalWidth === 0
+      ) {
+        replaceImage();
+      }
+
+    }
+  );
+
+
+  /* ================================================
+     EVENT LISTENERS
+  ================================================= */
 
   search.addEventListener(
     "input",
     filterActivities
   );
 
-  year.addEventListener(
+  yearSelect.addEventListener(
     "change",
     filterActivities
   );
 
-  category.addEventListener(
+  categorySelect.addEventListener(
     "change",
     filterActivities
   );
