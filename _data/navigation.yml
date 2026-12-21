@@ -1,8 +1,5 @@
 main:
-  - title: "Main Publications"
-    url: /main-publications/
-
-  - title: "Full Publications"
+  - title: "Publications"
     url: /publications/
 
   - title: "Research"
