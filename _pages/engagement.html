@@ -3,16 +3,24 @@ layout: single
 title: "Community Engagement"
 permalink: /engagement/
 author_profile: true
-description: "Community engagement, public education, community service, and institutional collaboration."
+classes: wide
+description: "Community engagement, public education, academic service, and institutional collaboration."
 ---
 
 <style>
+
+/* ========================================
+   COMMUNITY ENGAGEMENT
+   Dr. Sakirman, M.S.I.
+======================================== */
+
 .engagement-wrapper {
   --eng-accent: #38bce8;
-  --eng-border: rgba(190,190,190,.24);
-  --eng-bg: #393939;
+  --eng-border: rgba(190,190,190,.23);
+  --eng-bg: #363636;
   --eng-text: #f2f2f2;
   --eng-muted: #d0d0d0;
+
   width: 100%;
   color: var(--eng-text);
   box-sizing: border-box;
@@ -26,190 +34,211 @@ description: "Community engagement, public education, community service, and ins
   display: none !important;
 }
 
-/* INTRODUCTION */
+/* HIDE DEFAULT PAGE TITLE */
 
-.eng-hero {
-  padding: 25px 26px;
-  margin: 18px 0 24px;
-  border: 1px solid var(--eng-border);
-  border-left: 4px solid var(--eng-accent);
-  border-radius: 10px;
-  background: linear-gradient(
-    135deg,
-    #414141,
-    #383838
-  );
+.page__title {
+  display: none;
+}
+
+/* ========================================
+   PAGE HEADER
+======================================== */
+
+.eng-header {
+  margin: 0 0 36px;
+  padding: 0;
+  background: transparent;
+  border: none;
 }
 
 .eng-eyebrow {
-  color: var(--eng-accent);
-  font-size: 11px;
+  color: #bcbcbc;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.8px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin: 0 0 12px;
 }
 
-.eng-hero h2 {
+.eng-header h1 {
   color: var(--eng-text);
-  font-size: 25px;
-  line-height: 1.4;
-  margin: 0 0 12px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 18px;
   padding: 0;
   border: none;
 }
 
-.eng-hero p {
-  font-size: 15px;
-  line-height: 1.8;
-  color: var(--eng-muted);
-  margin: 0;
+.eng-header h2 {
+  color: var(--eng-text);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0 0 20px;
+  padding: 0;
+  border: none;
 }
 
-.eng-pillars {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
+.eng-header p {
+  color: var(--eng-text);
+  font-size: 16px;
+  line-height: 1.85;
+  margin: 0 0 19px;
 }
 
-.eng-pillars span {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 11px;
-  border: 1px solid var(--eng-border);
-  border-radius: 5px;
-  font-size: 11px;
-  color: var(--eng-muted);
-}
-
-.eng-pillars i {
-  color: var(--eng-accent);
-}
-
-/* AUTOMATIC STATISTICS */
+/* ========================================
+   AUTOMATIC STATISTICS
+======================================== */
 
 .eng-stats {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 14px;
-  margin: 22px 0 30px;
+  gap: 16px;
+  margin: 28px 0 44px;
 }
 
 .eng-stat {
-  padding: 18px 10px;
+  padding: 22px 12px;
   text-align: center;
-  border: 1px solid var(--eng-border);
-  border-radius: 9px;
   background: var(--eng-bg);
+  border: 1px solid var(--eng-border);
+  border-radius: 10px;
+  transition: border-color .25s ease,
+              transform .25s ease;
+}
+
+.eng-stat:hover {
+  transform: translateY(-3px);
+  border-color: var(--eng-accent);
 }
 
 .eng-stat i {
   display: block;
   color: var(--eng-accent);
-  font-size: 23px;
-  margin-bottom: 9px;
+  font-size: 25px;
+  margin-bottom: 12px;
 }
 
 .eng-stat-number {
   display: block;
   color: var(--eng-accent);
-  font-size: 29px;
+  font-size: 32px;
   font-weight: 700;
   line-height: 1.3;
 }
 
 .eng-stat-label {
   color: var(--eng-muted);
-  font-size: 11px;
-  margin-top: 6px;
+  font-size: 12px;
+  margin-top: 7px;
 }
 
-/* SECTION HEADINGS */
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.eng-section {
+  margin: 42px 0;
+}
+
+.eng-section-eyebrow {
+  color: #bcbcbc;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
 
 .eng-section-title {
   color: var(--eng-text);
-  font-size: 21px !important;
-  margin: 30px 0 17px !important;
-  padding-bottom: 11px;
+  font-size: 23px !important;
+  line-height: 1.4;
+  margin: 0 0 12px !important;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--eng-border);
 }
 
 .eng-section-description {
-  font-size: 14px;
-  line-height: 1.75;
   color: var(--eng-muted);
-  margin-bottom: 18px;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0 0 23px;
 }
 
-/* AREAS OF ENGAGEMENT */
+/* ========================================
+   AREAS OF ENGAGEMENT
+======================================== */
 
 .eng-areas {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 13px;
+  gap: 16px;
 }
 
 .eng-area {
-  padding: 18px 15px;
+  padding: 21px 18px;
   min-width: 0;
+  background: var(--eng-bg);
   border: 1px solid var(--eng-border);
-  border-radius: 9px;
-  background: #363636;
-  transition:
-    transform .25s ease,
-    border-color .25s ease,
-    box-shadow .25s ease;
+  border-radius: 10px;
+
+  transition: transform .25s ease,
+              border-color .25s ease,
+              box-shadow .25s ease;
 }
 
 .eng-area:hover {
   transform: translateY(-4px);
   border-color: var(--eng-accent);
-  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+  box-shadow: 0 7px 20px rgba(0,0,0,.15);
 }
 
 .eng-area i {
   display: block;
   color: var(--eng-accent);
-  font-size: 28px;
-  margin-bottom: 13px;
+  font-size: 30px;
+  margin-bottom: 15px;
 }
 
 .eng-area h3 {
   color: var(--eng-text);
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 700;
   line-height: 1.45;
-  margin: 0 0 9px;
+  margin: 0 0 10px;
 }
 
 .eng-area p {
   color: var(--eng-muted);
-  font-size: 13px;
-  line-height: 1.65;
+  font-size: 14px;
+  line-height: 1.7;
   margin: 0;
 }
 
-/* SEARCH AND FILTER */
+/* ========================================
+   SEARCH AND FILTER
+======================================== */
 
 .eng-controls {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
-  gap: 10px;
-  margin: 18px 0 12px;
+  gap: 12px;
+  margin: 20px 0 12px;
 }
 
 .eng-controls input,
 .eng-controls select {
   width: 100%;
   min-width: 0;
-  height: 43px;
-  padding: 9px 12px;
+  height: 44px;
+  padding: 10px 13px;
   margin: 0;
-  border: 1px solid var(--eng-border);
-  border-radius: 6px;
-  background: #353535;
   color: #eeeeee;
+  background: #353535;
+  border: 1px solid var(--eng-border);
+  border-radius: 7px;
   font-size: 13px;
 }
 
@@ -224,37 +253,39 @@ description: "Community engagement, public education, community service, and ins
 }
 
 .eng-result-count {
-  font-size: 12px;
   color: var(--eng-muted);
-  margin-bottom: 16px;
+  font-size: 12px;
+  margin-bottom: 17px;
 }
 
-/* ACTIVITY GALLERY */
+/* ========================================
+   ACTIVITY GALLERY
+======================================== */
 
 .eng-activity-grid {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 16px;
+  gap: 18px;
 }
 
 .eng-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  background: var(--eng-bg);
   border: 1px solid var(--eng-border);
-  border-radius: 10px;
+  border-radius: 11px;
   overflow: hidden;
-  background: #363636;
-  transition:
-    transform .25s ease,
-    border-color .25s ease,
-    box-shadow .25s ease;
+
+  transition: transform .25s ease,
+              border-color .25s ease,
+              box-shadow .25s ease;
 }
 
 .eng-card:hover {
   transform: translateY(-4px);
   border-color: var(--eng-accent);
-  box-shadow: 0 7px 20px rgba(0,0,0,.18);
+  box-shadow: 0 7px 22px rgba(0,0,0,.2);
 }
 
 .eng-image-link {
@@ -289,36 +320,36 @@ description: "Community engagement, public education, community service, and ins
   width: 100%;
   height: 100%;
   color: var(--eng-accent);
-  font-size: 35px;
   background: #303030;
+  font-size: 38px;
 }
 
 .eng-card-body {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: 15px;
+  padding: 17px;
 }
 
 .eng-category {
   display: inline-block;
   align-self: flex-start;
-  padding: 5px 8px;
-  margin-bottom: 10px;
-  border-radius: 4px;
-  background: rgba(56,188,232,.10);
+  padding: 5px 9px;
+  margin-bottom: 12px;
   color: var(--eng-accent);
+  background: rgba(56,188,232,.10);
+  border-radius: 4px;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: .4px;
+  letter-spacing: .5px;
   text-transform: uppercase;
 }
 
 .eng-card h3 {
   color: var(--eng-text);
-  font-size: 16px;
-  line-height: 1.45;
-  margin: 0 0 11px;
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 0 0 12px;
 }
 
 .eng-card h3 a {
@@ -334,19 +365,19 @@ description: "Community engagement, public education, community service, and ins
   color: var(--eng-muted);
   font-size: 12px;
   line-height: 1.9;
-  margin-bottom: 12px;
+  margin-bottom: 13px;
 }
 
 .eng-meta i {
   color: var(--eng-accent);
-  width: 17px;
+  width: 18px;
 }
 
 .eng-description {
   color: var(--eng-muted);
   font-size: 13px;
-  line-height: 1.7;
-  margin-bottom: 15px;
+  line-height: 1.75;
+  margin-bottom: 17px;
   overflow-wrap: anywhere;
 }
 
@@ -354,7 +385,7 @@ description: "Community engagement, public education, community service, and ins
   display: inline-block;
   margin-top: auto;
   color: var(--eng-accent) !important;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none !important;
 }
@@ -363,78 +394,88 @@ description: "Community engagement, public education, community service, and ins
   text-decoration: underline !important;
 }
 
-/* EMPTY STATE */
+/* ========================================
+   EMPTY STATE
+======================================== */
 
 .eng-empty {
-  padding: 35px 20px;
-  text-align: center;
+  padding: 38px 20px;
   margin-top: 18px;
+  text-align: center;
+  background: var(--eng-bg);
   border: 1px dashed var(--eng-border);
   border-radius: 10px;
-  background: var(--eng-bg);
 }
 
 .eng-empty i {
   color: var(--eng-accent);
-  font-size: 32px;
-  margin-bottom: 10px;
+  font-size: 34px;
+  margin-bottom: 13px;
 }
 
 .eng-empty h3 {
-  font-size: 17px;
+  color: var(--eng-text);
+  font-size: 18px;
   margin: 8px 0;
 }
 
 .eng-empty p {
   color: var(--eng-muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.75;
   margin: 0;
 }
 
-/* ACADEMIC COMMITMENT */
+/* ========================================
+   ACADEMIC COMMITMENT
+======================================== */
 
 .eng-commitment {
-  margin-top: 32px;
-  padding: 22px;
-  border: 1px solid var(--eng-border);
-  border-left: 4px solid var(--eng-accent);
-  border-radius: 9px;
-  background: linear-gradient(
-    135deg,
-    #3c3c3c,
-    #353535
-  );
+  margin: 45px 0 15px;
+  padding-top: 25px;
+  border-top: 1px solid var(--eng-border);
 }
 
 .eng-commitment h3 {
   color: var(--eng-text);
-  font-size: 17px;
-  margin: 0 0 10px;
-}
-
-.eng-commitment i {
-  color: var(--eng-accent);
-  margin-right: 7px;
+  font-size: 21px;
+  margin: 0 0 13px;
 }
 
 .eng-commitment p {
   color: var(--eng-muted);
-  font-size: 14px;
-  line-height: 1.8;
+  font-size: 15px;
+  line-height: 1.85;
   margin: 0;
 }
 
-/* RESPONSIVE DESIGN */
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
 
 @media (max-width: 1000px) {
+
   .eng-areas,
   .eng-activity-grid {
     grid-template-columns: repeat(2,minmax(0,1fr));
   }
+
 }
 
 @media (max-width: 650px) {
+
+  .eng-header h1 {
+    font-size: 26px;
+  }
+
+  .eng-header h2 {
+    font-size: 19px;
+  }
+
+  .eng-header p {
+    font-size: 15px;
+  }
+
   .eng-areas,
   .eng-activity-grid,
   .eng-controls {
@@ -442,92 +483,92 @@ description: "Community engagement, public education, community service, and ins
   }
 
   .eng-stats {
-    gap: 7px;
+    gap: 8px;
   }
 
   .eng-stat {
-    padding: 15px 5px;
+    padding: 17px 6px;
   }
 
   .eng-stat-number {
-    font-size: 23px;
+    font-size: 25px;
   }
 
   .eng-stat-label {
     font-size: 10px;
   }
 
-  .eng-hero {
-    padding: 19px;
+  .eng-section-title {
+    font-size: 21px !important;
   }
 
-  .eng-hero h2 {
-    font-size: 21px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .eng-area,
   .eng-card,
+  .eng-stat,
   .eng-card-image img {
     transition: none;
   }
 
   .eng-area:hover,
   .eng-card:hover,
+  .eng-stat:hover,
   .eng-card:hover .eng-card-image img {
     transform: none;
   }
+
 }
+
 </style>
 
 
 <div class="engagement-wrapper">
 
-  <!-- INTRODUCTION -->
+  <!-- =====================================
+       PAGE HEADER
+  ====================================== -->
 
-  <section class="eng-hero">
+  <section class="eng-header">
 
     <div class="eng-eyebrow">
       Academic Service &amp; Social Impact
     </div>
 
-    <h2>Connecting Scholarship with Society</h2>
+    <h1>Community Engagement</h1>
+
+    <h2>
+      Connecting scholarship with society
+    </h2>
 
     <p>
-      Bridging academic knowledge, Islamic scholarship,
-      and contemporary science with societal needs
-      through public education, capacity building,
-      community empowerment, and meaningful
-      institutional collaboration.
+      My community engagement focuses on the
+      integration of <strong>Islamic scholarship,
+      contemporary science, and community
+      development</strong> through public education,
+      knowledge dissemination, capacity building,
+      community empowerment, and institutional
+      collaboration.
     </p>
 
-    <div class="eng-pillars">
-
-      <span>
-        <i class="fa-solid fa-graduation-cap"
-           aria-hidden="true"></i>
-        Teaching
-      </span>
-
-      <span>
-        <i class="fa-solid fa-microscope"
-           aria-hidden="true"></i>
-        Research
-      </span>
-
-      <span>
-        <i class="fa-solid fa-handshake"
-           aria-hidden="true"></i>
-        Community Service
-      </span>
-
-    </div>
+    <p>
+      As part of my commitment to the Three Pillars
+      of Higher Education in Indonesia
+      (<em>Tridharma Perguruan Tinggi</em>),
+      these initiatives seek to translate academic
+      knowledge into meaningful and sustainable
+      social impact, connecting teaching and research
+      with the needs of wider society.
+    </p>
 
   </section>
 
 
-  <!-- AUTOMATIC STATISTICS -->
+  <!-- =====================================
+       AUTOMATIC STATISTICS
+  ====================================== -->
 
   <div class="eng-stats">
 
@@ -545,6 +586,7 @@ description: "Community engagement, public education, community service, and ins
 
     </div>
 
+
     <div class="eng-stat">
 
       <i class="fa-solid fa-building-columns"
@@ -558,6 +600,7 @@ description: "Community engagement, public education, community service, and ins
       </div>
 
     </div>
+
 
     <div class="eng-stat">
 
@@ -576,369 +619,426 @@ description: "Community engagement, public education, community service, and ins
   </div>
 
 
-  <!-- AREAS OF ENGAGEMENT -->
+  <!-- =====================================
+       AREAS OF ENGAGEMENT
+  ====================================== -->
 
-  <h2 class="eng-section-title">
-    Areas of Engagement
-  </h2>
+  <section class="eng-section">
 
-  <div class="eng-areas">
-
-    <div class="eng-area">
-
-      <i class="fa-solid fa-moon"
-         aria-hidden="true"></i>
-
-      <h3>Islamic Astronomy Outreach</h3>
-
-      <p>
-        Crescent observation, Islamic calendars,
-        prayer times, Qibla direction, and
-        astronomical literacy.
-      </p>
-
+    <div class="eng-section-eyebrow">
+      Community Service Themes
     </div>
 
-    <div class="eng-area">
+    <h2 class="eng-section-title">
+      Areas of Engagement
+    </h2>
 
-      <i class="fa-solid fa-scale-balanced"
-         aria-hidden="true"></i>
+    <p class="eng-section-description">
+      My community engagement initiatives are
+      organised around six interconnected areas
+      of academic service, public education,
+      and social impact.
+    </p>
 
-      <h3>Islamic Legal Education</h3>
 
-      <p>
-        Public education on Islamic law,
-        religious practices, and contemporary
-        social issues.
-      </p>
+    <div class="eng-areas">
 
-    </div>
+      <!-- AREA 01 -->
 
-    <div class="eng-area">
+      <div class="eng-area">
 
-      <i class="fa-solid fa-graduation-cap"
-         aria-hidden="true"></i>
+        <i class="fa-solid fa-moon"
+           aria-hidden="true"></i>
 
-      <h3>Training &amp; Workshops</h3>
+        <h3>Islamic Astronomy Outreach</h3>
 
-      <p>
-        Academic and professional capacity
-        building for educators, researchers,
-        and communities.
-      </p>
-
-    </div>
-
-    <div class="eng-area">
-
-      <i class="fa-solid fa-people-group"
-         aria-hidden="true"></i>
-
-      <h3>Community Empowerment</h3>
-
-      <p>
-        Community-based development through
-        education, mentoring, and participatory
-        programmes.
-      </p>
-
-    </div>
-
-    <div class="eng-area">
-
-      <i class="fa-solid fa-microphone"
-         aria-hidden="true"></i>
-
-      <h3>Public Lectures</h3>
-
-      <p>
-        Religious, educational, and scientific
-        lectures for wider public understanding.
-      </p>
-
-    </div>
-
-    <div class="eng-area">
-
-      <i class="fa-solid fa-handshake"
-         aria-hidden="true"></i>
-
-      <h3>Institutional Collaboration</h3>
-
-      <p>
-        Partnerships with educational institutions,
-        religious organisations, government agencies,
-        and local communities.
-      </p>
-
-    </div>
-
-  </div>
-
-
-  <!-- COMMUNITY ENGAGEMENT ACTIVITIES -->
-
-  <h2 class="eng-section-title">
-    Community Engagement Activities
-  </h2>
-
-  <p class="eng-section-description">
-    Selected community service programmes,
-    public education, training, workshops,
-    and collaborative initiatives.
-  </p>
-
-
-  <!-- SEARCH AND FILTER -->
-
-  <div class="eng-controls"
-       id="engControls"
-       hidden>
-
-    <input
-      type="search"
-      id="engSearch"
-      placeholder="Search activities..."
-      aria-label="Search activities">
-
-    <select
-      id="engYear"
-      aria-label="Filter by year">
-
-      <option value="">All Years</option>
-
-    </select>
-
-    <select
-      id="engCategory"
-      aria-label="Filter by category">
-
-      <option value="">All Categories</option>
-
-    </select>
-
-  </div>
-
-  <div class="eng-result-count"
-       id="engResultCount"
-       aria-live="polite">
-  </div>
-
-
-  <!-- AUTOMATIC ACTIVITY CARDS -->
-
-  <div class="eng-activity-grid"
-       id="engGrid">
-
-    {% for activity in site.engagement %}
-
-    <article
-      class="eng-card"
-      data-date="{{ activity.date | date: '%Y-%m-%d' }}"
-      data-year="{{ activity.date | date: '%Y' }}"
-      data-category="{{ activity.category | default: 'Community Service' | escape }}"
-      data-partner="{{ activity.partner | escape }}">
-
-      <a class="eng-image-link"
-         href="{{ activity.url | relative_url }}"
-         aria-label="{{ activity.title | escape }}">
-
-        <div class="eng-card-image">
-
-          {% if activity.image %}
-
-            {% if activity.image contains '://' %}
-
-              <img
-                src="{{ activity.image | escape }}"
-                alt="{{ activity.title | escape }}"
-                loading="lazy">
-
-            {% else %}
-
-              <img
-                src="{{ activity.image | relative_url }}"
-                alt="{{ activity.title | escape }}"
-                loading="lazy">
-
-            {% endif %}
-
-          {% else %}
-
-            <div class="eng-placeholder">
-
-              <i class="fa-solid fa-handshake"
-                 aria-hidden="true"></i>
-
-            </div>
-
-          {% endif %}
-
-        </div>
-
-      </a>
-
-      <div class="eng-card-body">
-
-        <span class="eng-category">
-
-          {{ activity.category | default: "Community Service" | escape }}
-
-        </span>
-
-        <h3>
-
-          <a href="{{ activity.url | relative_url }}">
-
-            {{ activity.title | escape }}
-
-          </a>
-
-        </h3>
-
-        <div class="eng-meta">
-
-          {% if activity.date %}
-
-          <div>
-
-            <i class="fa-solid fa-calendar-days"
-               aria-hidden="true"></i>
-
-            {{ activity.date | date: "%d %B %Y" }}
-
-          </div>
-
-          {% endif %}
-
-          {% if activity.location %}
-
-          <div>
-
-            <i class="fa-solid fa-location-dot"
-               aria-hidden="true"></i>
-
-            {{ activity.location | escape }}
-
-          </div>
-
-          {% endif %}
-
-          {% if activity.partner %}
-
-          <div>
-
-            <i class="fa-solid fa-building-columns"
-               aria-hidden="true"></i>
-
-            {{ activity.partner | escape }}
-
-          </div>
-
-          {% endif %}
-
-        </div>
-
-        <div class="eng-description">
-
-          {% if activity.description %}
-
-            {{ activity.description | strip_html | truncatewords: 25 | escape }}
-
-          {% else %}
-
-            {{ activity.content | strip_html | truncatewords: 25 | escape }}
-
-          {% endif %}
-
-        </div>
-
-        <a class="eng-read-more"
-           href="{{ activity.url | relative_url }}">
-
-          Read more
-
-          <i class="fa-solid fa-arrow-right"
-             aria-hidden="true"></i>
-
-        </a>
+        <p>
+          Crescent observation, Islamic calendars,
+          prayer times, Qibla direction, and
+          astronomical literacy.
+        </p>
 
       </div>
 
-    </article>
 
-    {% endfor %}
+      <!-- AREA 02 -->
 
-  </div>
+      <div class="eng-area">
+
+        <i class="fa-solid fa-scale-balanced"
+           aria-hidden="true"></i>
+
+        <h3>Islamic Legal Education</h3>
+
+        <p>
+          Public education on Islamic law,
+          religious practices, and contemporary
+          social issues.
+        </p>
+
+      </div>
 
 
-  <!-- EMPTY COLLECTION -->
+      <!-- AREA 03 -->
 
-  <div class="eng-empty"
-       id="engEmpty"
-       hidden>
+      <div class="eng-area">
 
-    <i class="fa-solid fa-folder-open"
-       aria-hidden="true"></i>
+        <i class="fa-solid fa-graduation-cap"
+           aria-hidden="true"></i>
 
-    <h3>Activity Documentation</h3>
+        <h3>Training &amp; Workshops</h3>
 
-    <p>
-      Community engagement activities and supporting
-      documentation will be added to this archive.
+        <p>
+          Academic and professional capacity
+          building for educators, researchers,
+          and communities.
+        </p>
+
+      </div>
+
+
+      <!-- AREA 04 -->
+
+      <div class="eng-area">
+
+        <i class="fa-solid fa-people-group"
+           aria-hidden="true"></i>
+
+        <h3>Community Empowerment</h3>
+
+        <p>
+          Community-based development through
+          education, mentoring, and participatory
+          programmes.
+        </p>
+
+      </div>
+
+
+      <!-- AREA 05 -->
+
+      <div class="eng-area">
+
+        <i class="fa-solid fa-microphone"
+           aria-hidden="true"></i>
+
+        <h3>Public Lectures</h3>
+
+        <p>
+          Religious, educational, and scientific
+          lectures for wider public understanding.
+        </p>
+
+      </div>
+
+
+      <!-- AREA 06 -->
+
+      <div class="eng-area">
+
+        <i class="fa-solid fa-handshake"
+           aria-hidden="true"></i>
+
+        <h3>Institutional Collaboration</h3>
+
+        <p>
+          Partnerships with educational institutions,
+          religious organisations, government agencies,
+          and local communities.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       COMMUNITY ENGAGEMENT ACTIVITIES
+  ====================================== -->
+
+  <section class="eng-section">
+
+    <div class="eng-section-eyebrow">
+      Activities &amp; Documentation
+    </div>
+
+    <h2 class="eng-section-title">
+      Community Engagement Activities
+    </h2>
+
+    <p class="eng-section-description">
+      Selected community service programmes,
+      public lectures, training, workshops,
+      astronomical outreach, and collaborative
+      initiatives with communities and partner
+      institutions.
     </p>
 
-  </div>
+
+    <!-- SEARCH AND FILTER -->
+
+    <div class="eng-controls"
+         id="engControls"
+         hidden>
+
+      <input
+        type="search"
+        id="engSearch"
+        placeholder="Search activities..."
+        aria-label="Search activities">
+
+      <select
+        id="engYear"
+        aria-label="Filter by year">
+
+        <option value="">All Years</option>
+
+      </select>
+
+      <select
+        id="engCategory"
+        aria-label="Filter by category">
+
+        <option value="">All Categories</option>
+
+      </select>
+
+    </div>
 
 
-  <!-- NO SEARCH RESULTS -->
-
-  <div class="eng-empty"
-       id="engNoResults"
-       hidden>
-
-    <i class="fa-solid fa-magnifying-glass"
-       aria-hidden="true"></i>
-
-    <h3>No matching activities</h3>
-
-    <p>
-      Try another keyword, year, or category.
-    </p>
-
-  </div>
-
-  <noscript>
-
-    <p>
-      Enable JavaScript to use activity statistics,
-      search, and filters.
-    </p>
-
-  </noscript>
+    <div class="eng-result-count"
+         id="engResultCount"
+         aria-live="polite">
+    </div>
 
 
-  <!-- ACADEMIC COMMITMENT -->
+    <!-- AUTOMATIC ACTIVITY CARDS -->
+
+    <div class="eng-activity-grid"
+         id="engGrid">
+
+      {% for activity in site.engagement %}
+
+      <article
+        class="eng-card"
+        data-date="{{ activity.date | date: '%Y-%m-%d' }}"
+        data-year="{{ activity.date | date: '%Y' }}"
+        data-category="{{ activity.category | default: 'Community Service' | escape }}"
+        data-partner="{{ activity.partner | escape }}">
+
+        <a class="eng-image-link"
+           href="{{ activity.url | relative_url }}"
+           aria-label="{{ activity.title | escape }}">
+
+          <div class="eng-card-image">
+
+            {% if activity.image %}
+
+              {% if activity.image contains '://' %}
+
+                <img
+                  src="{{ activity.image | escape }}"
+                  alt="{{ activity.title | escape }}"
+                  loading="lazy">
+
+              {% else %}
+
+                <img
+                  src="{{ activity.image | relative_url }}"
+                  alt="{{ activity.title | escape }}"
+                  loading="lazy">
+
+              {% endif %}
+
+            {% else %}
+
+              <div class="eng-placeholder">
+
+                <i class="fa-solid fa-handshake"
+                   aria-hidden="true"></i>
+
+              </div>
+
+            {% endif %}
+
+          </div>
+
+        </a>
+
+
+        <div class="eng-card-body">
+
+          <span class="eng-category">
+
+            {{ activity.category | default: "Community Service" | escape }}
+
+          </span>
+
+
+          <h3>
+
+            <a href="{{ activity.url | relative_url }}">
+
+              {{ activity.title | escape }}
+
+            </a>
+
+          </h3>
+
+
+          <div class="eng-meta">
+
+            {% if activity.date %}
+
+            <div>
+
+              <i class="fa-solid fa-calendar-days"
+                 aria-hidden="true"></i>
+
+              {{ activity.date | date: "%d %B %Y" }}
+
+            </div>
+
+            {% endif %}
+
+
+            {% if activity.location %}
+
+            <div>
+
+              <i class="fa-solid fa-location-dot"
+                 aria-hidden="true"></i>
+
+              {{ activity.location | escape }}
+
+            </div>
+
+            {% endif %}
+
+
+            {% if activity.partner %}
+
+            <div>
+
+              <i class="fa-solid fa-building-columns"
+                 aria-hidden="true"></i>
+
+              {{ activity.partner | escape }}
+
+            </div>
+
+            {% endif %}
+
+          </div>
+
+
+          <div class="eng-description">
+
+            {% if activity.description %}
+
+              {{ activity.description | strip_html | truncatewords: 25 | escape }}
+
+            {% else %}
+
+              {{ activity.content | strip_html | truncatewords: 25 | escape }}
+
+            {% endif %}
+
+          </div>
+
+
+          <a class="eng-read-more"
+             href="{{ activity.url | relative_url }}">
+
+            Read more
+
+            <i class="fa-solid fa-arrow-right"
+               aria-hidden="true"></i>
+
+          </a>
+
+        </div>
+
+      </article>
+
+      {% endfor %}
+
+    </div>
+
+
+    <!-- EMPTY COLLECTION -->
+
+    <div class="eng-empty"
+         id="engEmpty"
+         hidden>
+
+      <i class="fa-solid fa-folder-open"
+         aria-hidden="true"></i>
+
+      <h3>Activity Documentation</h3>
+
+      <p>
+        Community engagement activities and
+        supporting documentation will be added
+        to this archive.
+      </p>
+
+    </div>
+
+
+    <!-- NO SEARCH RESULTS -->
+
+    <div class="eng-empty"
+         id="engNoResults"
+         hidden>
+
+      <i class="fa-solid fa-magnifying-glass"
+         aria-hidden="true"></i>
+
+      <h3>No matching activities</h3>
+
+      <p>
+        Try another keyword, year, or category.
+      </p>
+
+    </div>
+
+
+    <noscript>
+
+      <p>
+        Enable JavaScript to use activity
+        statistics, search, and filters.
+      </p>
+
+    </noscript>
+
+  </section>
+
+
+  <!-- =====================================
+       ACADEMIC COMMITMENT
+  ====================================== -->
 
   <section class="eng-commitment">
 
-    <h3>
+    <div class="eng-section-eyebrow">
+      Academic Commitment
+    </div>
 
-      <i class="fa-solid fa-hand-holding-heart"
-         aria-hidden="true"></i>
-
-      Scholarship for Society
-
-    </h3>
+    <h3>Scholarship for Society</h3>
 
     <p>
-      As part of my commitment to the Three Pillars
-      of Higher Education in Indonesia
-      (<em>Tridharma Perguruan Tinggi</em>),
-      community engagement seeks to extend academic
-      knowledge beyond the classroom and scholarly
-      publications, empowering communities and
-      contributing to meaningful social impact.
+      Community engagement represents a commitment
+      to extending academic knowledge beyond the
+      classroom and scholarly publications.
+      Through collaborative and evidence-based
+      initiatives, I seek to contribute to public
+      understanding, community empowerment,
+      institutional development, and sustainable
+      social transformation.
     </p>
 
   </section>
@@ -947,6 +1047,7 @@ description: "Community engagement, public education, community service, and ins
 
 
 <script>
+
 (function () {
 
   "use strict";
@@ -984,7 +1085,7 @@ description: "Community engagement, public education, community service, and ins
     document.getElementById("engResultCount");
 
 
-  /* SORT ACTIVITIES: NEWEST FIRST */
+  /* SORT ACTIVITIES */
 
   cards.sort(function (a, b) {
 
@@ -1062,7 +1163,7 @@ description: "Community engagement, public education, community service, and ins
   controls.hidden = false;
 
 
-  /* GENERATE YEAR FILTER */
+  /* YEAR FILTER */
 
   Array.from(years)
     .sort(function (a, b) {
@@ -1083,7 +1184,7 @@ description: "Community engagement, public education, community service, and ins
     });
 
 
-  /* GENERATE CATEGORY FILTER */
+  /* CATEGORY FILTER */
 
   Array.from(categories)
     .sort()
@@ -1100,7 +1201,7 @@ description: "Community engagement, public education, community service, and ins
     });
 
 
-  /* SEARCH AND FILTER ACTIVITIES */
+  /* SEARCH AND FILTER */
 
   function filterActivities() {
 
@@ -1204,7 +1305,9 @@ description: "Community engagement, public education, community service, and ins
         image.complete &&
         image.naturalWidth === 0
       ) {
+
         replaceImage();
+
       }
 
     }
@@ -1232,4 +1335,5 @@ description: "Community engagement, public education, community service, and ins
   filterActivities();
 
 })();
+
 </script>
