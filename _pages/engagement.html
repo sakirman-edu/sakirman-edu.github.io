@@ -522,6 +522,13 @@ description: "Community engagement, public education, academic service, and inst
 
 }
 
+
+.eng-photo-gallery { margin: 20px 0 30px; }
+.eng-photo-gallery .eng-card-body { padding: 13px 15px; }
+.eng-photo-gallery .eng-card h3 { font-size: 14px; margin: 0; overflow-wrap: anywhere; }
+.eng-photo-gallery .eng-card-image img { cursor: zoom-in; }
+.eng-photo-search { width: 100%; padding: 10px 13px; color: #eee; background: #353535; border: 1px solid var(--eng-border); border-radius: 7px; margin-bottom: 12px; }
+
 </style>
 
 
@@ -581,7 +588,7 @@ description: "Community engagement, public education, academic service, and inst
             id="engTotalActivities">0</span>
 
       <div class="eng-stat-label">
-        Documented Activities
+        Documentation Photos
       </div>
 
     </div>
@@ -776,6 +783,41 @@ description: "Community engagement, public education, academic service, and inst
       institutions.
     </p>
 
+
+
+    <!-- AUTOMATIC PHOTO GALLERY -->
+    {% assign photo_count = 0 %}
+    {% capture photo_cards %}
+      {% assign static_photos = site.static_files | sort: 'path' | reverse %}
+      {% for photo in static_photos %}
+        {% assign photo_prefix = photo.path | slice: 0, 19 %}
+        {% assign photo_ext = photo.extname | downcase %}
+        {% if photo_prefix == '/images/engagement/' %}
+          {% if photo_ext == '.jpg' or photo_ext == '.jpeg' or photo_ext == '.png' or photo_ext == '.webp' or photo_ext == '.gif' %}
+            {% assign photo_count = photo_count | plus: 1 %}
+            {% assign photo_title = photo.basename | replace: '_', ' ' | replace: '-', ' ' %}
+            <article class="eng-card">
+              <a class="eng-image-link" href="{{ photo.path | relative_url | uri_escape }}" target="_blank" rel="noopener" aria-label="View photo: {{ photo_title | escape }}">
+                <div class="eng-card-image">
+                  <img src="{{ photo.path | relative_url | uri_escape }}" alt="{{ photo_title | escape }}" loading="lazy">
+                </div>
+              </a>
+              <div class="eng-card-body">
+                <span class="eng-category">Activity Documentation</span>
+                <h3>{{ photo_title | escape }}</h3>
+              </div>
+            </article>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+    {% if photo_count > 0 %}
+      <div class="eng-photo-gallery" id="engPhotoGallery">
+        <input class="eng-photo-search" id="engPhotoSearch" type="search" placeholder="Search photographs..." aria-label="Search photographs">
+        <div class="eng-result-count" id="engPhotoCount" aria-live="polite">{{ photo_count }} photographs</div>
+        <div class="eng-activity-grid" id="engPhotoGrid">{{ photo_cards }}</div>
+      </div>
+    {% endif %}
 
     <!-- SEARCH AND FILTER -->
 
@@ -1059,6 +1101,21 @@ description: "Community engagement, public education, academic service, and inst
     return;
   }
 
+  const photoGrid = document.getElementById("engPhotoGrid");
+  const photos = photoGrid ? Array.from(photoGrid.querySelectorAll(".eng-card")) : [];
+  const photoSearch = document.getElementById("engPhotoSearch");
+  if (photoSearch) {
+    photoSearch.addEventListener("input", function () {
+      const keyword = photoSearch.value.trim().toLowerCase();
+      let visible = 0;
+      photos.forEach(function (photo) {
+        photo.hidden = !photo.textContent.toLowerCase().includes(keyword);
+        if (!photo.hidden) visible++;
+      });
+      document.getElementById("engPhotoCount").textContent = "Showing " + visible + " of " + photos.length + " photographs";
+    });
+  }
+
   const cards = Array.from(
     grid.querySelectorAll(".eng-card")
   );
@@ -1136,22 +1193,22 @@ description: "Community engagement, public education, academic service, and inst
 
   document.getElementById(
     "engTotalActivities"
-  ).textContent = cards.length;
+  ).textContent = photos.length;
 
   document.getElementById(
     "engTotalPartners"
-  ).textContent = partners.size;
+  ).textContent = partners.size || "\u2014";
 
   document.getElementById(
     "engTotalYears"
-  ).textContent = years.size;
+  ).textContent = years.size || "\u2014";
 
 
   /* EMPTY COLLECTION */
 
   if (cards.length === 0) {
 
-    empty.hidden = false;
+    empty.hidden = photos.length > 0;
     controls.hidden = true;
     resultCount.textContent = "";
 
