@@ -529,6 +529,20 @@ description: "Community engagement, public education, academic service, and inst
 .eng-photo-gallery .eng-card-image img { cursor: zoom-in; }
 .eng-photo-search { width: 100%; padding: 10px 13px; color: #eee; background: #353535; border: 1px solid var(--eng-border); border-radius: 7px; margin-bottom: 12px; }
 
+
+/* Full-screen photograph viewer */
+#engViewer { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#111; color:white; z-index:999999; }
+#engViewer::backdrop { background:#111; }
+#engViewer[open] { display:grid; grid-template-rows:52px minmax(0,1fr) 44px; }
+.eng-view-toolbar { display:flex; align-items:center; justify-content:center; gap:10px; padding:6px; }
+#engViewer button { background:#292929; color:white; border:1px solid #666; border-radius:6px; padding:7px 14px; cursor:pointer; font-size:18px; margin:0; }
+#engViewer button:disabled { opacity:.35; cursor:default; }
+.eng-view-stage { overflow:auto; display:grid; place-items:center; min-height:0; }
+#engViewerImage { display:block; width:94vw; height:100%; max-width:none; max-height:none; object-fit:contain; margin:0; border:0; }
+#engViewerImage.eng-zoomed { width:188vw; height:170vh; cursor:zoom-out; }
+#engViewerCaption { text-align:center; padding:8px; font-size:13px; overflow:auto; margin:0; }
+.eng-photo-gallery .eng-image-link { cursor:zoom-in; }
+
 </style>
 
 
@@ -1088,6 +1102,18 @@ description: "Community engagement, public education, academic service, and inst
 </div>
 
 
+
+<dialog id="engViewer" aria-label="Full-size photograph viewer">
+  <div class="eng-view-toolbar">
+    <button type="button" id="engPrev" aria-label="Previous photograph">&#10094;</button>
+    <button type="button" id="engZoom" aria-label="Toggle zoom" aria-pressed="false">Zoom +</button>
+    <button type="button" id="engNext" aria-label="Next photograph">&#10095;</button>
+    <button type="button" id="engClose" aria-label="Close viewer">&times;</button>
+  </div>
+  <div class="eng-view-stage"><img id="engViewerImage" alt=""></div>
+  <p id="engViewerCaption" aria-live="polite"></p>
+</dialog>
+
 <script>
 
 (function () {
@@ -1103,6 +1129,65 @@ description: "Community engagement, public education, academic service, and inst
 
   const photoGrid = document.getElementById("engPhotoGrid");
   const photos = photoGrid ? Array.from(photoGrid.querySelectorAll(".eng-card")) : [];
+
+  /* Full-screen lightbox: initialise before the empty-collection return. */
+  const viewer = document.getElementById("engViewer");
+  const viewerImage = document.getElementById("engViewerImage");
+  const viewerCaption = document.getElementById("engViewerCaption");
+  const prev = document.getElementById("engPrev");
+  const next = document.getElementById("engNext");
+  const zoom = document.getElementById("engZoom");
+  let activePhotos = [], activeIndex = 0, previousFocus, oldOverflow;
+  function showPhoto() {
+    const link = activePhotos[activeIndex];
+    const image = link.querySelector("img");
+    viewerImage.src = link.href;
+    viewerImage.alt = image.alt;
+    viewerCaption.textContent = image.alt + " | " + (activeIndex + 1) + " / " + activePhotos.length;
+    viewerImage.classList.remove("eng-zoomed");
+    zoom.textContent = "Zoom +";
+    zoom.setAttribute("aria-pressed", "false");
+    viewerImage.parentElement.scrollTo(0, 0);
+    prev.disabled = next.disabled = activePhotos.length < 2;
+  }
+  function movePhoto(step) {
+    if (!activePhotos.length) return;
+    activeIndex = (activeIndex + step + activePhotos.length) % activePhotos.length;
+    showPhoto();
+  }
+  photos.forEach(function(card) {
+    const link = card.querySelector(".eng-image-link");
+    link.addEventListener("click", function(event) {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof viewer.showModal !== "function") return;
+      event.preventDefault();
+      activePhotos = photos.filter(function(p) { return !p.hidden; }).map(function(p) { return p.querySelector(".eng-image-link"); });
+      activeIndex = activePhotos.indexOf(link);
+      previousFocus = link;
+      oldOverflow = document.body.style.overflow;
+      showPhoto();
+      viewer.showModal();
+      document.body.style.overflow = "hidden";
+    });
+  });
+  prev.addEventListener("click", function() { movePhoto(-1); });
+  next.addEventListener("click", function() { movePhoto(1); });
+  zoom.addEventListener("click", function() {
+    const enlarged = viewerImage.classList.toggle("eng-zoomed");
+    zoom.textContent = enlarged ? "Zoom -" : "Zoom +";
+    zoom.setAttribute("aria-pressed", String(enlarged));
+  });
+  document.getElementById("engClose").addEventListener("click", function() { viewer.close(); });
+  viewer.addEventListener("keydown", function(event) {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      movePhoto(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  });
+  viewer.addEventListener("close", function() {
+    document.body.style.overflow = oldOverflow || "";
+    if (previousFocus) previousFocus.focus();
+  });
+
   const photoSearch = document.getElementById("engPhotoSearch");
   if (photoSearch) {
     photoSearch.addEventListener("input", function () {
